@@ -90,13 +90,13 @@ The power connection for the Raspberry Pi has 2 different connections depending 
 
 |  |  |
 | --- | --- |
-| Rev. A/B/C | Rev. D |
+| ![](../../../_files/v01-wire-guide/elec1-layout.jpg)  Rev. A/B/C | ![](../../../_files/v01-wire-guide/elec-layout1-revd.png)  Rev. D |
 
 Orientation for the ADXL Pi PCB (Rev. D):
 
 |  |  |
 | --- | --- |
-| Raspberry Pi 3B+ | Raspberry Pi Zero 2W |
+| ![](../../../_files/adxl-tool/adxl-mount2.jpg)  Raspberry Pi 3B+ | ![](../../../_files/adxl-tool/rpizero2w-mounting.png)  Raspberry Pi Zero 2W |
 
 **IMPORTANT: Note the polarity of the screw terminal on the PCB**
 

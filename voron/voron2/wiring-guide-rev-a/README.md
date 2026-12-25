@@ -274,7 +274,7 @@ Raspberry Pi Connections
 
 | Rev A - Kits with 2 USB cables | Rev B/C - Kits with 1 USB cable, Power PCB, and power cable |
 | --- | --- |
-| Rev A Power USB & USB Data Cables | Rev B/C Power PCB & USB Data Cables |
+| ![](../../../_files/v2-wire-guide/s14-rpiusb.png)  Rev A Power USB & USB Data Cables  ![](../../../_files/v2-wire-guide/s14-rpiusb2.png) | ![](../../../_files/v2-wire-guide/s14-rpipcb.png)  Rev B/C Power PCB & USB Data Cables  ![](../../../_files/v2-wire-guide/s14-rpipcb2.png) |
 
 Rev A  USB cables to the Raspberry Pi.
 

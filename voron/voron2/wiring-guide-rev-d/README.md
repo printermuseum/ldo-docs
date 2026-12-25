@@ -248,7 +248,7 @@ Before wiring, the first thing you need to do is identify whether you receive th
 
 | Incorrect Cable | Correct Cable |
 | --- | --- |
-|  |  |
+| ![](../../../_files/incorrect-xy-endstop-cable-1.jpg) | ![](../../../_files/correct-xy-endstop-cable.jpg) |
 
 In this step, we will connect the endstop cables to the Leviathan controller board and the toolhead cable.
 

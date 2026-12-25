@@ -15,7 +15,7 @@ The first thing you need to do before you start wiring is identify whether the X
 
 |  |  |
 | --- | --- |
-| **Incorrect Cable** | **Correct Cable** |
+| ![](../../_files/incorrect-xy-endstop-cable-1.jpg)  **Incorrect Cable** | ![](../../_files/correct-xy-endstop-cable.jpg)  **Correct Cable** |
 
 ## Repinning the X Endstop Connector
 
@@ -31,7 +31,7 @@ Let's start with the X endstop cable. We will need to remove the wire from posit
 
 |  |  |  |
 | --- | --- | --- |
-|  | The retension tab needs to be pressed down so the wire can be pulled out. |  |
+| ![](../../_files/1-1.jpg) | ![](../../_files/retention-tab.jpg)  The retension tab needs to be pressed down so the wire can be pulled out. | ![](../../_files/1-3.jpg) |
 
 #### Step 2: Restoring the Rentention Tab
 
@@ -39,7 +39,7 @@ Before reinserting the wire, we need to restore the retention tab to its origina
 
 |  |  |
 | --- | --- |
-|  |  |
+| ![](../../_files/1-4.jpg) | ![](../../_files/1-5.jpg) |
 
 ### Step 3: Repining
 
@@ -47,13 +47,13 @@ Insert the wire into pin 2. Note the orientation of the retention tab. After ins
 
 |  |  |
 | --- | --- |
-|  |  |
+| ![](../../_files/1-6.jpg) | ![](../../_files/1-7.jpg) |
 
 ### Comparison
 
 |  |  |
 | --- | --- |
-| **Incorrect Connection** | **Correct Connection** |
+| ![](../../_files/1-00.jpg)  **Incorrect Connection** | ![](../../_files/1-8.jpg)  **Correct Connection** |
 
 ## Repinning the Y Endstop Connector
 
@@ -61,7 +61,7 @@ We now need to repin Y endstop cable. Using the same method as the X endstop cab
 
 |  |  |
 | --- | --- |
-| **Incorrect Connection** | **Correct Connection** |
+| ![](../../_files/2-1.jpg)  **Incorrect Connection** | ![](../../_files/2-7.jpg)  **Correct Connection** |
 
 ## Continuity testing
 

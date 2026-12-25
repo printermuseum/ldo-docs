@@ -614,9 +614,9 @@ guides/rail-grease-guide/README.md	2393	8ef007085be7217ce2bd0133d068167c4f2a9ddf
 guides/rail-grease-guide/index.html	3525	83147dbcd01a399e7bb4eaa6dbd27401c4a7d75eba522458813ca6a759b1aba8	https://docs.ldomotors.com/guides/rail-grease-guide	2026-12-25T01:53:19Z	the shop
 guides/uk25-terminal-guide/README.md	2570	a4b16df70e26749436d33d3cbac63fde3cc51c4d5273df08e8c66a578a555841	-	-	made from the page
 guides/uk25-terminal-guide/index.html	3951	0c03859b4bd58fc31ecd7b1eabd03c9f95c6e98efa4065a3d86e7bdfed9ba75a	https://docs.ldomotors.com/guides/uk25-terminal-guide	2026-12-25T01:53:22Z	the shop
-guides/xy-endstop-cable-reconnecting-guide/README.md	3342	c1fd3cd7c9ee9af5fb440fa4d3cdc213d2818ff56ebd8180f0b88d7534ea2eb6	-	-	made from the page
+guides/xy-endstop-cable-reconnecting-guide/README.md	3738	f1c4aa6b3d4eedac32ce3e3ddecd5151a4c84d530b34b4b3000fca26ae3f110f	-	-	made from the page
 guides/xy-endstop-cable-reconnecting-guide/index.html	6168	8ecd9786d841e82f20ef6c4b5b21a64dab6ebc2f440eba479d1bc478ead0ef40	https://docs.ldomotors.com/guides/xy-endstop-cable-reconnecting-guide	2026-12-25T01:53:25Z	the shop
-home/README.md	2032	ec265e4e81f11ccfdb3e71ea035d9c44b8a401cbe3e4e1db458ae5bccd2e1508	-	-	made from the page
+home/README.md	2422	fcaa9a43f0f4d3097a68f72deab5e1970432e0062aa7613595b76e1a25f12f1e	-	-	made from the page
 home/index.html	4730	bf1124ed3848bb705a79f5711efb07a73d638058c7e127c68d9e23c9f242b0bb	https://docs.ldomotors.com/home	2026-12-25T01:53:29Z	the shop
 micron/bom/README.md	840	1e2f966254cf95c3b0dbb21431a43605bad477fade98158a28a029b80071446e	-	-	made from the page
 micron/bom/index.html	2398	d94d576f85e818e2dce7b84b3f78139ef32831979e8a52d157f6e04fad28cd87	https://docs.ldomotors.com/micron/bom	2026-12-25T01:53:32Z	the shop
@@ -710,13 +710,13 @@ voron/voron-trident/printed-part-guide-rev-a/README.md	7561	f31e44edaefe9299ff87
 voron/voron-trident/printed-part-guide-rev-a/index.html	10123	86ab30be884bf4cf533753022880fbb08a7eb2b28c17a6f2428683a3d9df01ea	https://docs.ldomotors.com/voron/voron-trident/printed-part-guide-rev-a	2026-12-25T01:58:57Z	the shop
 voron/voron-trident/printed-part-guide-rev-c/README.md	7986	be2644864701ecb5fb59bb297a0343e4a398c8279e65a894974be4e2c5ae9317	-	-	made from the page
 voron/voron-trident/printed-part-guide-rev-c/index.html	10626	c328ac6eba27b59e08dbdd46dd8fba9947ec328e3ceb69c87179778d637c7938	https://docs.ldomotors.com/voron/voron-trident/printed-part-guide-rev-c	2026-12-25T01:59:00Z	the shop
-voron/voron-trident/printed-part-guide-rev-d/README.md	9528	3aa1be1b12cca4bd26110d27b9973088ce83623abe29eedb533448022a09b90d	-	-	made from the page
+voron/voron-trident/printed-part-guide-rev-d/README.md	10385	4ac63e213881cf03ec1ecdafae0c91f7ef06ec259766493a4fdf02da1139617a	-	-	made from the page
 voron/voron-trident/printed-part-guide-rev-d/index.html	14102	de20433e6e6c33b762a62f2a268ece4091e21b2eef6e6cc1a8edbab3724e448d	https://docs.ldomotors.com/voron/voron-trident/printed-part-guide-rev-d	2026-12-25T01:59:03Z	the shop
 voron/voron-trident/wiring-guide-250-rev-a/README.md	27105	4433bcd234d1c7d5114d1b1f1fc26e016a99c133b330d2ebc9c686bd9854f87c	-	-	made from the page
 voron/voron-trident/wiring-guide-250-rev-a/index.html	33884	bedc2c05b6ac9af1d45a6724d373f0accbb1dfc84e19d2c2ced1788ebbea03aa	https://docs.ldomotors.com/voron/voron-trident/wiring-guide-250-rev-a	2026-12-25T01:59:09Z	the shop
 voron/voron-trident/wiring-guide-rev-a/README.md	27487	5ff3437c2a0cbe2a0a379fb7e8b27061bb3ef79398b373531e44ab3188b1777d	-	-	made from the page
 voron/voron-trident/wiring-guide-rev-a/index.html	34328	f98176da96c18d08b78137e3db4a50da5f743badd7967c2d5cb58885c0514d0a	https://docs.ldomotors.com/voron/voron-trident/wiring-guide-rev-a	2026-12-25T01:59:13Z	the shop
-voron/voron-trident/wiring-guide-rev-d/README.md	23567	aa2f3c02448e972f02b2faedfd97921d46e628c10eb47ef2292354b3bad39c0d	-	-	made from the page
+voron/voron-trident/wiring-guide-rev-d/README.md	23669	57fcd15779a459df340097352b424ff2c1e413b7233c835506fe3dd531bfe990	-	-	made from the page
 voron/voron-trident/wiring-guide-rev-d/index.html	30180	03d3d33dc561cf6c3d32766be55d5baf6ebd5e6382577705b072abec2dcb7ba4	https://docs.ldomotors.com/voron/voron-trident/wiring-guide-rev-d	2026-12-25T01:59:16Z	the shop
 voron/voron01/README.md	6070	c51482a4ad798f6f893680c2355e8652b51db39fe7ad5cec589dc45aca2c7602	-	-	made from the page
 voron/voron01/bom/README.md	1972	1f6bb1757a5cd3bb603710d4969ef6a0d08a54c31062d518cc283cbcdb627e2c	-	-	made from the page
@@ -738,7 +738,7 @@ voron/voron01/printed-part-guide-rev-a/README.md	4257	6633ff18a343f1266486b262e2
 voron/voron01/printed-part-guide-rev-a/index.html	5877	c94e0381f928d95235112cbbc1c604651fc6ec264ee50eded50d267ee3481f27	https://docs.ldomotors.com/voron/voron01/printed-part-guide-rev-a	2026-12-25T01:55:46Z	the shop
 voron/voron01/printed-part-guide-rev-e/README.md	6729	6aa886f298180a030fac980eb4940dbd3ea68ff3ad117f04ce1b727f962417cb	-	-	made from the page
 voron/voron01/printed-part-guide-rev-e/index.html	8936	9142658e15bf86c3dc53924be24dc20eafb0667d486a386e18220b907b3e06c0	https://docs.ldomotors.com/voron/voron01/printed-part-guide-rev-e	2026-12-25T01:55:49Z	the shop
-voron/voron01/wiring-guide-rev-a/README.md	5586	672e5c1f3a243c90e57a2dc6d57fb21b0b15849dc672a2244b79892c87dbcc46	-	-	made from the page
+voron/voron01/wiring-guide-rev-a/README.md	5802	0aa6879a42fe2e5abd43b5557b59b75c3e4198d07834167dad49f76fab847191	-	-	made from the page
 voron/voron01/wiring-guide-rev-a/index.html	7984	f8858fcb61c5ea2fe4b936b20c890e82fba3af7e017359ddd2af101a58322e00	https://docs.ldomotors.com/voron/voron01/wiring-guide-rev-a	2026-12-25T01:55:52Z	the shop
 voron/voron01/wiring-guide-rev-e/README.md	12074	1e7fa9d92dec29153b69a3e13fe60c50f9bf501eaeccfa593478f15bf02b07ac	-	-	made from the page
 voron/voron01/wiring-guide-rev-e/index.html	15610	3447c648f655509ab668aef61446f0736247b1d4270414b4ca70f8a43ac4361c	https://docs.ldomotors.com/voron/voron01/wiring-guide-rev-e	2026-12-25T01:55:55Z	the shop
@@ -798,13 +798,13 @@ voron/voron2/printed-part-guide-rev-a/README.md	7913	28e068fc63442363e07c592125e
 voron/voron2/printed-part-guide-rev-a/index.html	10632	892b23edacdbb4c2ab7541b67ae0ccfccd41264a3c81117577d537ea09a4ba3c	https://docs.ldomotors.com/voron/voron2/printed-part-guide-rev-a	2026-12-25T01:57:22Z	the shop
 voron/voron2/printed-part-guide-rev-c/README.md	8314	55a6e388ee23e2500bea5a1539c95173641fce7026d2e51209079587f70890ed	-	-	made from the page
 voron/voron2/printed-part-guide-rev-c/index.html	11085	dad5552aaf7d5a606f5dc6ee8878f353b8020c4e389bc6611df7bc12e0579c54	https://docs.ldomotors.com/voron/voron2/printed-part-guide-rev-c	2026-12-25T01:57:25Z	the shop
-voron/voron2/printed-part-guide-rev-d/README.md	9820	5b7847e59665a964a6a631077143c81449aa9e50a4235756c0353936dd0a4bf1	-	-	made from the page
+voron/voron2/printed-part-guide-rev-d/README.md	10647	d2da7ba6b4d9b63cf7d6dcd61237494178b9ae4403b1e9fa6ee1dc614dab1cb3	-	-	made from the page
 voron/voron2/printed-part-guide-rev-d/index.html	14622	83a9d6ad847edb2756eb4dbaa3ab2d0d33633c805672191989dfaad61cf2f158	https://docs.ldomotors.com/voron/voron2/printed-part-guide-rev-d	2026-12-25T01:57:28Z	the shop
-voron/voron2/wiring-guide-rev-a/README.md	20187	69fd720f299b897079eba67ee0fd8ad72cba490492dfa51745a00d9b9c20ce50	-	-	made from the page
+voron/voron2/wiring-guide-rev-a/README.md	20393	e6a636ba25b6652a422b2d74f8b4af239ba554b30d56108f44162e84f131f33c	-	-	made from the page
 voron/voron2/wiring-guide-rev-a/index.html	26488	9694acd4abee3a57ced6ad25cff39fd3b56e80064a394f7aa32dfafe4dae27b0	https://docs.ldomotors.com/voron/voron2/wiring-guide-rev-a	2026-12-25T01:57:31Z	the shop
 voron/voron2/wiring-guide-rev-c/README.md	34283	9300baaa1dbccd617a74c50ebd709adb75eed2d593ef0178655228d1c0d2081d	-	-	made from the page
 voron/voron2/wiring-guide-rev-c/index.html	42898	9a1255e143a3415d5a3061172a56b0cad08e793dde989e5339e242c6f29da5aa	https://docs.ldomotors.com/voron/voron2/wiring-guide-rev-c	2026-12-25T01:57:34Z	the shop
-voron/voron2/wiring-guide-rev-d/README.md	23674	0d33ed0c77d8aed1e149fe835ab9636b6bd49d1407879ba2ce038844977357bf	-	-	made from the page
+voron/voron2/wiring-guide-rev-d/README.md	23776	af426b1ca4bf9d012b3c9dc53b7ba24fe32fab38e13130ef6cfa50df80954b71	-	-	made from the page
 voron/voron2/wiring-guide-rev-d/index.html	30250	8bee7670c5e32067d3d08978052ba6c6fa06d6b536b9f4944d5222c530c10a09	https://docs.ldomotors.com/voron/voron2/wiring-guide-rev-d	2026-12-25T01:57:38Z	the shop
 voron/voronsw/README.md	4764	84f9f5261f3dd24f25337890c0a99ea55d165eff55f061ed118b05f082e4208c	-	-	made from the page
 voron/voronsw/bom/README.md	1611	a57ae6e398fd0e7ee2a293a1a2f392dd81517fb79564c0d593cfbc887e4650be	-	-	made from the page
