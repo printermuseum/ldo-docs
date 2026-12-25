@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Nitehawk-36 Toolboard - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/toolboard/nitehawk-36" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Nitehawk-36 Toolboard" property="og:title"/>
+<meta content="https://docs.ldomotors.com/toolboard/nitehawk-36" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Nitehawk-36 Toolboard</h1></header><p><img alt="nitehawk-36-title-img.jpg" src="../../_files/nitehawk/nitehawk-36-1.jpg" width="700"/></p>
+<h2 id="introduction">Introduction</h2>
+<p>Nitehawk-36 by LDO is a toolboard featuring RP2040 MCU, TMC2209 stepper drive, ADXL345 accelerometer, and USB port. Nitehawk-36's USB based connection method allows for a simple and easy setup compared to other CAN toolboards. The USB connnection also allows for a secondary USB port to connect your nozzle webcam or eddy current probe.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Convenient wiring</strong>, no more complicated and error prone breakout cables - nitehawk only requires 24V power and a USB connector to the RPI host.</li>
+<li><strong>USB Klipper connection</strong>, no additional software or hardware setup compared to CAN.</li>
+<li><strong>Secondary USB port</strong>, an onboard USB port allows you to connect a second USB device to your toolhead without running an additional umbilical cable.</li>
+<li><strong>Custom toolhead cable</strong>, a single combined USB data and power cable rated for drag chain use, but can also be used in umbilical configuration.</li>
+<li><strong>Convenient Input Shaping</strong>, run input shaper calibration at anytime with an onboard accelerometer.</li>
+<li><strong>Tacho enabled HEF</strong>, the hotend fan port is three pin tachometer compatible, allowing for additional diagnostics and safety.</li>
+</ul>
+<h2 id="system-overview">System Overview</h2>
+<p>The Nitehawk system consists of two PCBs and the Umbilical Cable. A simplified wiring diagram is shown below:</p>
+<ul>
+<li><strong>Nitehawk-36</strong>, this is the main PCB, which houses the MCU, stepper driver, fan drivers, and other circuits.</li>
+<li><strong>Umbilical Cable</strong>, this is a custom flex cable that is rated for drag chain use. It delivers 24V power to the main Nitehawk PCB while also carrying USB data.</li>
+<li><strong>USB Adapter</strong>, this simple PCB combines 24V power from the power supply and USB data from the Raspberry Pi into a unified connection to the main Nitehawk PCB via the Umbilical cable.</li>
+</ul>
+<p><img alt="nh36-revc-system-overview.jpg" src="../../_files/nitehawk/nh36-revc-system-overview.jpg" width="700"/></p>
+<h2 id="printed-parts">Printed Parts</h2>
+<h3 id="usb-adapter-mount">USB Adapter Mount</h3>
+<p><a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-36/blob/master/STLs/usb_adapter_mount.stl"><strong>USB Adapter Mount</strong></a>, this is the mount for the USB adapter PCB. It is designed to be used with a standard Voron DIN clip and can be <a class="is-external-link" href="https://ldomotors.autodesk360.com/g/shares/SHd38bfQT1fb47330c998ac29f1a99c8effa?mode=embed">mounted</a> in two different orientations. It also features a cover to reduce the chance of static discharge onto the PCB.</p>
+<h3 id="toolboard-mount">Toolboard Mount</h3>
+<p>The mount for your toolboard will depend on the toolhead and specifically the extruder which the PCB is typically mounted behind. The following lists some of the toolboard mounts that are designed specifically for, or are compatible with Nitehawk-36:</p>
+<ul>
+<li><a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-36/tree/master/STLs/Universal_Mount">Universal Mount</a>, a universal mount that allows the Nitehawk-36 to be mounted behind 36mm pancake motors at any orientation. Designed by <a class="is-external-link" href="https://github.com/orgs/MotorDynamicsLab/people/camerony">camerony</a>.</li>
+<li><a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-36/tree/master/STLs/Generic_O2_Mount">Generic Orbiter 2 Mount</a>, mounts the Nitehawk-36 to Orbiter 2. Should work on most toolheads.</li>
+<li><a class="is-external-link" href="https://github.com/jontek2/Voron-mods/tree/main/NH36-mount">Xol + O2 Mount</a>, a mount for the Xol toolhead with the Orbiter 2 extruder. Designed by <a class="is-external-link" href="https://github.com/jontek2">jontek2</a>.</li>
+<li><a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-36/tree/master/STLs/G2SA_WWG2_Mounts">G2SA and WWG2 Mounts</a>, mounts designed for <a class="is-external-link" href="https://github.com/tetsu97/Galileo2/tree/main/galileo2_standalone">Galileo Standalone (G2SA)</a> and <a class="is-external-link" href="https://github.com/tetsu97/WristWatch-G2-Extruder">WristWatch G2 (WWG2)</a> extruders. Design by <a class="is-external-link" href="https://github.com/bartlammers">Blamm</a> based on works from Tetsu.</li>
+<li><a class="is-external-link" href="https://github.com/DraftShift/StealthChanger/tree/main/UserMods/TheSin-/PCB36_Mount">Stealthchanger PCB36 Mount</a>, is a mounting system specifically designed for StealthChanger toolheads. Designed by <a class="is-external-link" href="https://github.com/TheSin-">ThessienDSD</a>.</li>
+<li><a class="is-external-link" href="https://www.printables.com/model/1160215-nitehawk-36-rigid-mount-for-bondtech-lgx-lite-v2">LGX Lite Rigid Mount</a>, a minified mount for the LGX Lite and LGX Lite V2. Designed by <a class="is-external-link" href="https://github.com/EllaFoxo">EllaFoxo</a>.</li>
+<li><a class="is-external-link" href="https://www.printables.com/model/1174397-picobilical-style-mount-for-nitehawk-36-voron-mini">Mini StealthBurner Rigid Mount</a>, a rigid mount for the mini stealthburner on Voron 0. Designed by <a class="is-external-link" href="https://github.com/EllaFoxo">EllaFoxo</a>.</li>
+<li><a class="is-external-link" href="https://www.printables.com/@Esoterical_306854/collections/2039742">PUG mounts</a>, a collection of <a class="is-external-link" href="https://www.printables.com/model/378567-pug-parametric-umbilical-gland">PUG</a> (printed umbilical gland) mounts for various extruders, compiled by <a class="is-external-link" href="https://www.printables.com/@Esoterical_306854">Esoterical</a>.</li>
+<li><a class="is-external-link" href="https://www.printables.com/model/1232560-nitehawk-36-sherpa-micro-toolboard-mount">Sherpa Micro Mount</a>, a mount for Sherpa Micro, with a hinged umbilical guide, designed by <a class="is-external-link" href="https://www.printables.com/@oceanduck_623026">oceanduck</a>.</li>
+<li><a class="is-external-link" href="https://github.com/kinematicdigit/Jabberwocky/tree/main/STLs/2.%20Extruder%20Front%20Cover">Jabberwocky Mount</a>, a mount for Jabberwocky toolheads.</li>
+<li><a class="is-external-link" href="https://github.com/Jadecky/Printer_Mods/tree/main/Micron/Micron/AntHead_NH36%20Mount">Anthead Mount</a>, a mount for the <a class="is-external-link" href="https://github.com/PrintersForAnts/AntHead">Anthead</a> toolhead, works with <a class="is-external-link" href="https://github.com/tetsu97/WristWatch-G2-Extruder">WristWatch G2 (WWG2)</a> extruders. Designed by <a class="is-external-link" href="https://github.com/Jadecky">Jakecky</a>.</li>
+</ul>
+<p>If you designed a mount for Nitehawk-36 and wish for it to be highlighted here, please contact a member of the LDO team on Discord!</p>
+<h3 id="designing-your-own-mount">Designing Your Own Mount</h3>
+<p>If you wish to design your own mount, we provide here some dimensions to reference:</p>
+<p><img alt="" src="../../_files/nitehawk/nh-36-mount-design-guide.png" width="700"/></p>
+<h2 id="klipper-config-files">Klipper Config Files</h2>
+<p>A Klipper Configuation can be found in the Nitehawk-36 github repo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-36/tree/master/Configs">here</a>. </p>
+<h2 id="port-and-pin-definitions">Port and Pin Definitions</h2>
+<p><img alt="nh36-revc-pinout.jpg" src="../../_files/nitehawk/nh36-revc-pinout.jpg" width="800"/></p>
+<table>
+<thead>
+<tr>
+<th><strong>Device/Port</strong></th>
+<th><strong>PCB Label</strong></th>
+<th><strong>Connector Type</strong></th>
+<th><strong>RP2040 Pin</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E Motor</td>
+<td>MOTOR</td>
+<td>JST-XH2.5 4P</td>
+<td>gpio23/24/25/0/1 (step/dir/ena/uart/tx)</td>
+<td>A stepper motor port for the extruder. Driven by a TMC2209 chip. The current sense resistor is 100 mΩ. Enable is active low</td>
+</tr>
+<tr>
+<td>Filament Sensor</td>
+<td></td>
+<td>JST-PH2.0 2P</td>
+<td>gpio3</td>
+<td>Connects to the filament sensor. Supports switch based sensors only.</td>
+</tr>
+<tr>
+<td>Probe</td>
+<td>PRB</td>
+<td>JST-PH2.0 3P</td>
+<td>gpio10</td>
+<td>Probe for bed leveling and/or Z sensing.</td>
+</tr>
+<tr>
+<td>X Endstop</td>
+<td>X-STOP</td>
+<td>JST-PH2.0 2P</td>
+<td>gpio13</td>
+<td>Connects to the X endstop. Supports switch based endstops only.</td>
+</tr>
+<tr>
+<td>Part Fan</td>
+<td>PCF</td>
+<td>JST-PH2.0 2P</td>
+<td>gpio6</td>
+<td>Connects to part cooling fan.</td>
+</tr>
+<tr>
+<td>Hotend Fan</td>
+<td>HEF</td>
+<td>JST-PH2.0 3P</td>
+<td>gpio5/16 (fan/tacho)</td>
+<td>Connects to hotend fan. The fan control pin is gpio5 and the tachometer sensor pin is gpio16.</td>
+</tr>
+<tr>
+<td>Aux. Port</td>
+<td>(P12)</td>
+<td>JST-PH2.0 2P (unpopulated)</td>
+<td></td>
+<td>This is an unpopulated port that can be optionally soldered with a PH2.0 connector. It can be used as an always-on 24V fan port.</td>
+</tr>
+<tr>
+<td>PCF Voltage Selector</td>
+<td></td>
+<td>2.0mm Jumper</td>
+<td></td>
+<td>Selects the supply voltage of the part fan. Selection of 24V or 5V.</td>
+</tr>
+<tr>
+<td>HEF Voltage Selector</td>
+<td></td>
+<td>2.0mm Jumper</td>
+<td></td>
+<td>Selects the supply voltage of the hotend fan. Selection of 24V or 5V.</td>
+</tr>
+<tr>
+<td>Probe Votage Selector</td>
+<td></td>
+<td>2.0mm Jumper</td>
+<td></td>
+<td>Selects the supply voltage of the probe port. Selection of 24V or 5V.</td>
+</tr>
+<tr>
+<td>USB Expansion Port</td>
+<td></td>
+<td>JST-ZH1.5 5P</td>
+<td></td>
+<td>Allows connection to a secondary USB device.</td>
+</tr>
+<tr>
+<td>Neopixel</td>
+<td></td>
+<td>JST-PH2.0 3P</td>
+<td>gpio7</td>
+<td>Connects to neopixel LEDs.</td>
+</tr>
+<tr>
+<td>Hotend Heater</td>
+<td>HE0</td>
+<td>E0506 Ferrule</td>
+<td>gpio9</td>
+<td>Connects to the hotend heater.</td>
+</tr>
+<tr>
+<td>Hotend Thermistor</td>
+<td>TH0</td>
+<td>JST-PH2.0 2P</td>
+<td>gpio29</td>
+<td>Connects to the hotend thermistor. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>Activity LED</td>
+<td>ACT</td>
+<td></td>
+<td>gpio8</td>
+<td>A small software controlled onboard LED. Active low.</td>
+</tr>
+<tr>
+<td>Accelerometer</td>
+<td></td>
+<td></td>
+<td>gpio27/18/20/19 (cs/clk/mosi/miso)</td>
+<td>ADXL345 accelerometer for input shaping. Controlled via software SPI.</td>
+</tr>
+<tr>
+<td>Toolhead Cable</td>
+<td></td>
+<td>XT30(2+2)</td>
+<td></td>
+<td>A USB port for toolhead.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="electrical-specifications"> Electrical Specifications</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Symbol</strong></th>
+<th><strong>Minimum</strong></th>
+<th><strong>Typical</strong></th>
+<th><strong>Maximum</strong></th>
+<th><strong>Unit</strong></th>
+<th><strong>Comments</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Supply Input</td>
+<td>V<sub>in</sub></td>
+<td>20</td>
+<td>24</td>
+<td>28</td>
+<td>V</td>
+<td>power input for the toolboard.</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>T<sub>env</sub></td>
+<td></td>
+<td></td>
+<td>65*</td>
+<td>°C</td>
+<td>operating ambient temperature</td>
+</tr>
+<tr>
+<td>5V Current</td>
+<td>I<sub>rpi</sub></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>A</td>
+<td>current output for the 5V buck converter.</td>
+</tr>
+<tr>
+<td>Fan Current</td>
+<td>I<sub>fan</sub></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>A</td>
+<td>current rating for each fan port (HEF and PCF).</td>
+</tr>
+</tbody>
+</table>
+<p>*This was previously incorrectly marked 85°C. Note that board temperature is also influenced by heat from the extruder motor and the onboard stepper drive. </p>
+<p>Note: The max wattage is 120W.</p>
+<p>Note: If the rated current of your stepper motor is 1A, we recommend setting it below 0.7A. If you need more than 0.7A, please add extra heat dissipation for your board.</p>
+<h2 id="operating-environment">Operating Environment</h2>
+<p>Nitehawk-36 has been tested to operate in enclosed printer environments with temperatures of up to 65°C. However, this is a nominal temperature rating of which many factors will influence the actual temperature on your toolboard:</p>
+<ol>
+<li><strong>Stepper Motor Current</strong>. Setting the current of the onboard TMC2209 to above 0.6A can raise the temperature of your toolboard. Additionally, heat from stepper motors running high current can be transferred to your toolboard if they are mounted close together.</li>
+<li><strong>High hotend Power</strong>. Using a high powered hotend and/or setting very high hotend temperatures in your prints can raise the temperature of your toolboard.</li>
+<li><strong>Enclosures</strong>. Enclosing your toolboard can worsen air convection and cause your toolboard to heat up over the span of a print.</li>
+<li><strong>Active Cooling</strong>. Using active cooling (i.e. fans) can help keep the temperature of your toolboard low. This can help conteract the other factors that heat up the toolboard.</li>
+</ol>
+<p>Note that elevated operating temperatures can reduce the lifespan of components (mosfets, power supplies, microcontrollers) on your toolboard. </p>
+<h2 id="umbilical-cable">Umbilical Cable</h2>
+<h3 id="connector-variants-toolboard-side">Connector Variants (Toolboard side)</h3>
+<p>The connector used at the toolboard side is Amass XT30(2+2)-F. You may encounter three variants. all variants are compatible with Nitehawk-36, Nitehawk-SB, and Orbitool Toolboards but have different form factors,</p>
+<ol>
+<li><strong>Fully Overmolded</strong>, this is the default version shipped with the Nitehawk-36 KIT <strong>Rev C</strong> and later. It offers good strain relief but does not have the same flexibility at the connector end as variants #2 or #3.
+<ul>
+<li>Note: This version is <strong>NOT</strong> included in the recall since it would have further delayed the replacement of the defective boards. We apologize for any confusion. We are working to produce more and will offer them at cost to existing customers once they become available.</li>
+</ul>
+</li>
+<li><strong>Partially Overmolded</strong>, this is the default version that is shipped with Nitehawk-SB and Voron kits. This version has a length of exposed wiring which allows the cable to bend easily at the toolboard side (needed when using Stealthburner + cable chains)</li>
+<li><strong>Potted</strong>, this variant shipped with the old Nitehawk-36 V1.2 and Nitehawk-SB kits. This variant has now been replaced by variant #1 and #2.</li>
+</ol>
+<p>*The rated bend radius of the cable is 28mm and the nominal remperature of the cable is 105C.</p>
+<p><img alt="nk36-cable-comparison.jpg" src="../../_files/nitehawk/nk36-cable-comparison.jpg" width="512"/></p>
+<h3 id="cable-pinout-toolboard-side">Cable Pinout (Toolboard Side)</h3>
+<p>The following shows the detailed pinout of the XT30 connector:</p>
+<p><img alt="nh36-cable-pinout-4.jpg" src="../../_files/nitehawk/nh36-cable-pinout-4.jpg" width="512"/></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pin #</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Colour</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>GND/Shielding</td>
+<td>Black</td>
+<td>Cable shielding and GND on the PCB share this pin.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>24V</td>
+<td>Red</td>
+<td>Provides 24V power to the toolboard.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D+</td>
+<td>Brown/Green</td>
+<td>USB Data +. This conductor may be brown or green depending on batch.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D-</td>
+<td>White</td>
+<td>USB Data -</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cable-pinout-adapter-side">Cable Pinout (Adapter Side)</h3>
+<p>Micro-Fit 3.0 is the connector used at the USB adapter side of the umbilical cable. This connector is fairly easy to crimp and allows for the cable to be easily shortened if needed. <strong>Never</strong> plug or unplug this connector when the machine is powered! Doing so may risk damage to the Nitehawk or your Host (Raspberry Pi). The following shows the detailed pinout of the connector:</p>
+<p><img alt="nh36-cable-pinout-3.jpg" src="../../_files/nitehawk/nh36-cable-pinout-3.jpg" width="512"/></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pin #</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Colour</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>NC/GND</td>
+<td></td>
+<td>This pin is not connected at the cable, but is connected to GND on the PCB.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NC/Shielding/GND</td>
+<td></td>
+<td>Cable shielding is connected to GND on the PCB. In newer versions this pin is not used.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GND</td>
+<td>Black</td>
+<td>In newer versions, GND and shielding share the same conductor.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D+</td>
+<td>Brown/Green</td>
+<td>USB Data +. This conductor may be brown or green depending on batch.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D-</td>
+<td>White</td>
+<td>USB Data -</td>
+</tr>
+<tr>
+<td>6</td>
+<td>24V</td>
+<td>Red</td>
+<td>Provides 24V power to the toolboard.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="firmware-setup-and-update">Firmware Setup and Update</h2>
+<p>The firmware for Nitehawk consists of two components: Katapult and Klipper. Katapult is a bootloader designed specifically for Klipper, it ensures that the software on the RP2040 MCU boots up smoothly and allows for easy updating of the Klipper firmware. You can learn more about Katapult <a class="is-external-link" href="https://github.com/Arksine/katapult">here</a>. Klipper is the main firmware that runs on the RP2040 MCU, you can learn more <a class="is-external-link" href="https://www.klipper3d.org/Installation.html#building-and-flashing-the-micro-controller">here</a>. </p>
+<p>Your Nitehawk will come shipped with both Katapult and Klipper installed. Ideally, you will only ever need to occasionally update the Klipper firmware and never have to touch Katapult. If the Katapult bootloader was erased or is not present for any reason, you can check this below Installing the Katapult Bootloader section for instructions on how to reupload Katapult. </p>
+<h3 id="hardware-setup">Hardware Setup</h3>
+<p>No special setup is required for installing either Klipper or Katapult. Nitehawk simply needs to be hooked up as it operates normally in your 3D printer, with the toolboard connected to your Klipper host device (e.g. Raspberry Pi) via the USB adapter board. You also need access to the two buttons (RESET and BOOT0) on the toolboard. Also ACT light are important later. Reference the photo below to find the buttons and the ACT light.</p>
+<p><img alt="nk36-revc-boot.jpg" src="../../_files/nitehawk/nk36-revc-boot.jpg" width="700"/></p>
+<h3 id="compiling-klipper-firmware">Compiling Klipper Firmware</h3>
+<p>The following instructions are for compiling and upload new Klipper firmware to your Nitehawk toolboard. You need to perform these steps if you want to update your klipper firmware to the newest version or if you are doing a fresh install and just uploaded Katapult (see the previous sections). Before compiling the firmware, you will need to have Klipper already installed on your host device (e.g. Raspberry Pi).</p>
+<ul>
+<li>Log on to your Klipper host via SSH, windows users can use <a class="is-external-link" href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">putty</a> or any other SSH client. Mac and Linux users can simply connect with the <code>ssh</code> command in their command line terminal. Run the following commands to open the firmware configuration interface:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/klipper
+make menuconfig
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>In the configurator, Enable extra low-level configuration options, choose Raspberry Pi RP2040, match the rest of the settings with the screenshot below:</p>
+<p><img alt="" src="../../_files/nitehawk/klipper-make-settings.png"/></p>
+<ul>
+<li>Most importantly, make sure you set the <code>16KiB  bootloader</code> offset. Otherwise you will erase the Katapult bootloader!</li>
+<li>Enter <code>Q</code> to quit and confirm with <code>Y</code>es when prompted to save. And run the following to generate the firmware file:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">make clean
+make
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>A firmware file called will now be generated and can be located in the directory <code>~/klipper/out</code>. You are now ready to upload this firmware to the Nitehawk toolboard. The recommended method is uploading via the <code>make flash</code> command.</p>
+<h3 id="uploading-klipper-via-make-flash">Uploading Klipper (via make flash)</h3>
+<ul>
+<li>Run <code>ls /dev/serial/by-id</code> to find the USB ID of your Nitehawk toolboard. The USB ID should have a format similar to this: <code>usb-Klipper_rp2040_1234567890000000-if00</code>.</li>
+<li>Run the following commands. This will install the <code>python</code>, <code>pip</code>, and the <code>pyserial</code> python module if it is not present. You may receive an <code>error: externally managed environment</code> when running the last command. This simply means <code>pyserial</code> has already been installed and you may move on to the next step.</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">sudo apt install python3 python3-pip
+pip install pyserial
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>Run the following commands to upload the firmware to the MCU directly:</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/klipper
+sudo service klipper stop
+make flash FLASH_DEVICE=/dev/serial/by-id/&lt;your USB ID&gt;
+sudo service klipper start
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<p>If you encounter any connection issues after flashing the new firmware, reboot your printer. Your toolboard should now have the newest firmware. If the flashing process failed, you may want to try using the the second method and <a class="is-external-link" href="https://docs.ldomotors.com/en/Toolboard/nitehawk-36#uploading-klipper-via-katapult">upload Klipper via Katapult</a></p>
+<h3 id="uploading-klipper-via-katapult">Uploading Klipper (via Katapult)</h3>
+<p>In this section we will use an alternative method to upload klipper firmware using the Katapult bootloader. If your toolboad is missing the Katapult bootloader for any reason, you should follow the <a class="is-external-link" href="https://docs.ldomotors.com/en/Toolboard/nitehawk-36#installing-the-katapult-bootloader">next section</a> to install it first.</p>
+<ul>
+<li>First we will check and install the Katapult package (if necessary):</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">test -e ~/katapult &amp;&amp; (cd ~/katapult &amp;&amp; git pull) || (cd ~ &amp;&amp; git clone https://github.com/Arksine/katapult) ; cd ~
+</code></pre>
+<p>To upload Klipper, we will use a Python script to communicate with the Katapult bootloader inside of the Nitehawk Toolboard. First, we will first need to setup a Python3 environment. Run the following:</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">virtualenv -p python3 ~/katapult-env
+~/katapult-env/bin/pip3 install pyserial
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>This creates a Python 3 environment in the location <code>~/katapult-env/</code> and installs the module <code>pyserial</code> which is required to run the upload script.</p>
+<ul>
+<li>Now we must force Nitehawk to enter the Katapult bootloader and obtain the USB serial address. Start by quickly double clicking the <strong>RESET</strong> button, you should see the <strong>ACT</strong> light blinking slowly.</li>
+<li>Next run <code>ls /dev/serial/by-id/</code>. You should see something like <code>usb-katapult_rp2040_A1234567898D1234-if00</code>- note that the address contains the word <code>katapult</code>. If not, this means either your Nitehawk did not have Katapult installed or you did not enter the Katapult bootloader properly. Copy the address down for the next step, do not exit the bootloader yet.</li>
+<li>Finally run the following but substituting the address with the one you obtained in the previous step. If everything was correct, you should see some write and verification progress followed by <code>Flash Success</code> at the end.</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">~/katapult-env/bin/python3 ~/katapult/scripts/flashtool.py -d /dev/serial/by-id/usb-katapult_rp2040_A1234567898D1234-if00
+</code></pre>
+<p>As a finally verification, run <code>ls /dev/serial/by-id/</code>. you should see a Klipper USB serial address in the form of <code>usb-Klipper_rp2040_E1234567A12D9835-if00</code>.</p>
+<h3 id="installing-the-katapult-bootloader">Installing the Katapult Bootloader</h3>
+<p>In this section we will compile and upload the Katapult Bootloader. Note that your Nitehawk toolboard normally ships with Katapult pre-installed and you only need to perform the following operations if Katapult was inadvertently overwritten or lost. </p>
+<ul>
+<li>Login to the Raspberry Pi. We will check and download the Katapult package (if necessary):</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">test -e ~/katapult &amp;&amp; (cd ~/katapult &amp;&amp; git pull) || (cd ~ &amp;&amp; git clone https://github.com/Arksine/katapult) ; cd ~
+</code></pre>
+<p>Now we will configure need to configure some options:</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/katapult
+make menuconfig
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>This will bring us to the configuration menu. Make sure to set the options as below:</p>
+<p><img alt="" src="../../_files/nitehawk/katapult-make-settings.png"/></p>
+<ul>
+<li>Enter <code>Q</code> to quit and confirm with <code>Y</code>es when prompted to save. next run the following command to compile and generate the Katapult binary files:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">make clean
+make
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>A binary file called <code>katapult.uf2</code> will now be created in the location <code>~/katapult/out/</code>. Our next job is to upload this file into the RP2040 MCU on the Nitehawk toolboard.</p>
+<ul>
+<li>We now need to reboot the Nitehawk toolboard into system boot mode. This is done in three steps:</li>
+</ul>
+<ol>
+<li>Press and hold both the <strong>RESET</strong> and <strong>BOOT0</strong> button.</li>
+<li>Release the <strong>RESET</strong> button</li>
+<li>Release the <strong>BOOT0</strong> button</li>
+</ol>
+<ul>
+<li>If done correctly, your Nitehawk should now have entered boot mode and become a sort of semi “thumbdrive”. Run the command <code>ls /dev/sda*</code> to confirm. You should see something like <code>/dev/sda/ dev/sda1</code>. If you get something like <code>ls: cannot access '/dev/sda*': No such file or directory</code> this means either Nitehawk didn't enter boot mode or there is a problem with the physical connection between the Raspberry Pi and Nitehawk.</li>
+<li>We are now finally ready to upload Katapult. Run following commands:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">sudo mkdir -p /mnt/pico
+sudo mount /dev/sda1 /mnt/pico
+sudo cp ~/katapult/out/katapult.uf2 /mnt/pico
+sudo sync
+sudo umount /mnt/pico
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>The above commands basically mount the Nitehawk as a storage drive and copies the katapult binary files into that drive. It then unmounts the drive. If everything went smoothly, you should now be able to see the <strong>ACT</strong> light located below the <strong>BOOT0</strong> button blink slowly. To double check that Katapult is installed, run <code>ls /dev/serial/by-id</code>. You should see something like: <code>usb-katapult_rp2040_A1234567898D1234-if00</code>which is USB serial address of Nitehawk running Katapult. A few small details to note here:</p>
+<ol>
+<li>You will only see this address when Nitehawk is in Katapult bootloader mode and <em><strong>not</strong></em> in system boot mode or when Nitehawk is normally running Klipper.</li>
+<li>You can force Nitehawk to enter the Katapult bootloader by quickly double clicking the <strong>RESET</strong> button on the toolboard. The <strong>ACT</strong> light blinks slowly in this mode as previously mentioned.</li>
+<li>You will need enter the Katapult bootloader and the Katapult USB serial address to upload Klipper.</li>
+<li>By following the above instructions, you will have uploaded Katapult but erased all other firmware, including any previously installed Klipper firmware.</li>
+<li>Exit the Katapult bootloader by single pressing the <strong>RESET</strong> button, normally you would enter Klipper firmware. Since you just erased Klipper, you will just re-enter the Katapult bootloader.</li>
+</ol>
+<ul>
+<li>you are now ready to compile and upload Klipper - see the previous section <a href="index.html#compiling-klipper-firmware">here</a>.</li>
+</ul>
+<h2 id="whats-included-in-the-kit">What's included in the kit?</h2>
+<table>
+<thead>
+<tr>
+<th>Items</th>
+<th>QTY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toolhead PCB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>USB Adapter PCB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>USB Umbilical Cable 2.15m</td>
+<td>1</td>
+</tr>
+<tr>
+<td>USB-A to USB-C Data Cable, 0.4m</td>
+<td>1</td>
+</tr>
+<tr>
+<td>24V Power Cable</td>
+<td>1</td>
+</tr>
+<tr>
+<td>USB Hookup Cable</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Self-Tapping Screw, M2x10</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Machine Screw, SHCS, M3x8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Machine Screw, SHCS, M3x12</td>
+<td>4</td>
+</tr>
+<tr>
+<td>MicroFit3 style Male Connector, 3x2pin</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MicroFit3 style Female Crimp Terminal</td>
+<td>8</td>
+</tr>
+<tr>
+<td>XH2.5 Female Connector, 4pin</td>
+<td>1</td>
+</tr>
+<tr>
+<td>XH2.5 Female Crimp Terminal</td>
+<td>8</td>
+</tr>
+<tr>
+<td>PH2.0 Female Connector, 2pin</td>
+<td>5</td>
+</tr>
+<tr>
+<td>PH2.0 Female Connector, 3pin</td>
+<td>3</td>
+</tr>
+<tr>
+<td>PH2.0 Female Crimp Terminal</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Ferrule, 1008</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Ferrule, 0508</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+</main></div></body>
+</html>

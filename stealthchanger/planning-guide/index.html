@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Stealthchanger Planning &amp; Printed Part Guide - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/stealthchanger/planning-guide" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Stealthchanger Planning &amp; Printed Part Guide" property="og:title"/>
+<meta content="https://docs.ldomotors.com/stealthchanger/planning-guide" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Stealthchanger Planning &amp; Printed Part Guide</h1></header><p>This guide is written to help you plan your Stealthchanger build. For newcomers to the Stealthchanger system, we recommend a thorough read through of this guide before starting any printing. The Stealthchanger system contains a huge number of variations and choices which are explained here, but a <a href="index.html#recommended-build-combo-for-first-time-stealthchanger-builds-using-ldo-kit">recommended build combo</a> is detailed at the end of this guide. </p>
+<h2 id="calibration">Calibration</h2>
+<p>Before starting any printing, <em><strong>fully calibrate your filament for shrinkage</strong></em>. This is critical to ensuring that the toolchanging mechanism fits smoothly. Read more <a class="is-external-link" href="https://github.com/DraftShift/StealthChanger/wiki/Printing">here</a>.</p>
+<h2 id="toolhead">Toolhead</h2>
+<p>While Stealthchanger is compatible with a huge range of toolheads, not all options are created equal. Which toolheads you plan to put in your Stealthchanger arguably has the biggest impact on the options available to you in the rest of the build. Let's take a look at what to consider when choosing toolheads:</p>
+<ol>
+<li>Size: the height, width, and depth of your toolhead of choice have a big influence on your build. Toolheads with narrow widths allow you to fit more toolheads in your Stealthchanger. Toolheads with a short height and slimmer depth allow you to use more compact docks (more on this later).</li>
+<li>Ease of docking is another important consideration. Usually due to the shape of the part fan cowling, some toolheads are more stable on their docks than others. This is important because the toolhead needs to dock and undock repeatedly and consistently from the same precise location in a multicolour print. The best toolheads for docking have magnets embedded in the cowling that attract to magnets in the docks.</li>
+</ol>
+<p>To check if your toolhead of choice is supported by the Stealthchanger system, simply check if a backplate for it is available <a class="is-external-link" href="https://github.com/DraftShift/StealthChanger/tree/main/STLs/Backplates">here</a>. </p>
+<h2 id="modular-dock-system">Modular Dock System</h2>
+<h3 id="dock-variations">Dock Variations</h3>
+<p>The <a class="is-external-link" href="https://github.com/DraftShift/ModularDock">Stealthchanger Modular Dock</a> system consists of a number of docks mounted at the top-front portion of the printer. Each toolhead has its own dock which it rests upon when not in use. Docks come in several variations: Standard, Short, Stubby, Crabby. </p>
+<ul>
+<li><strong>Standard</strong> — This is the standard dock that fits all toolheads. We recommend using this dock if this is your first Stealthchanger build.</li>
+<li><strong>Short</strong> — Short docks are not as “tall” as standard docks and thus take up less vertical (Z axis) space. Certain taller toolheads are not compatible with short docks. Short docks also require your gantry to move to extremely high Z heights when docking/undocking; if done improperly, this may take your Z MGN blocks off their rail. Use this type of dock with caution. To use short docks, print the <em>short</em> version of the front <a class="is-external-link" href="https://github.com/DraftShift/ModularDock/tree/main/STLs/Frame">frame parts</a>.</li>
+</ul>
+<p><img alt="" src="../../_files/stealthchanger/std-v-short-dock.png" width="384"/></p>
+<p><em>standard (left) vs short (right) dock frames</em></p>
+<ul>
+<li><strong>Stubby</strong> — Stubby docks are not as long as standard docks and thus take up less depth (Y space). Certain larger toolheads are not compatible with stubby docks. Stubby docks <em>cannot</em> be used with Doorbuffer as its short depth prevents most shuttles from reaching docked tools. To use stubby docks, select the toolhead of choice in the <a class="is-external-link" href="https://github.com/DraftShift/ModularDock/tree/main/STLs">Modular Dock STL</a> directory and print the <em>stubby</em> base.</li>
+</ul>
+<p><img alt="" src="../../_files/stealthchanger/std-v-stubby-dock.png" width="384"/></p>
+<p><em>stubby (left) vs standard (right) dock bases</em></p>
+<ul>
+<li><strong>Frameless (Crabby)</strong> — Frameless docks omit the front frame of the dock entirely. This sacrifices the rigidity of the dock slightly but allows easy manual manipulation of the tools and saves some printing time. Frameless docks are not recommended for first-time Stealthchanger builds.</li>
+</ul>
+<p>Note that these dock variations are not mutually exclusive: a dock can be both short and stubby; you can also have a frameless stubby dock. </p>
+<p>Also note that within the same printer, you cannot mix docks that are short with standard height docks, nor should you mix standard docks with stubby docks. </p>
+<h3 id="nozzle-blockers">Nozzle Blockers</h3>
+<p>Nozzle blockers are devices designed to combat filament ooze when the hotend is heated at its dock. There are two variations:</p>
+<ul>
+<li><strong>Cup Blocker</strong> — This style consists of a silicone pad (that you mold yourself with RTV high-temp silicone) that pushes against the hotend nozzle.</li>
+<li><strong>Spring Steel Style</strong> — This style consists of a piece of spring steel with a silicone pad at the end which also pushes against the nozzle. The LDO toolhead kit includes a custom molded spring steel blocker.</li>
+</ul>
+<p><img alt="" src="../../_files/stealthchanger/cup-v-spring-blocker.png" width="384"/></p>
+<p>cup (left) vs spring steel (right) blockers</p>
+<h2 id="crossbar-and-doorbuffer">CrossBar and Doorbuffer</h2>
+<p>The crossbar is simply a horizontal extrusion that is used to mount all your docks. In general, there are two ways to install this crossbar to your printer frame: </p>
+<ol>
+<li>Flush with the front frame. In this configuration, the crossbar is installed flush with the front of the printer frame. This configuration is only possible if the front idlers on your gantry do not extend into the front extrusions such as in the case of <a class="is-external-link" href="https://github.com/DraftShift/StealthChanger/tree/main/UserMods/BT123/MiniBFI%20%2B%20MicroBFI">mini BFI idlers</a>.</li>
+<li>Door Buffer install. In this configuration, a <a class="is-external-link" href="https://github.com/DraftShift/DoorBuffer">Door Buffer</a> printed frame is installed in front of the existing front frame of your printer. This extends the internal volume of the printer forward 20mm and acts as the anchor point for the crossbar. This is the recommended method of mounting your crossbar - not only does it allow you to run the standard V2.4 front idlers (or other idlers and even AWD setups) but also frees up 20mm of Y print space that would be used up by the docks.</li>
+</ol>
+<p><img alt="" src="../../_files/stealthchanger/door-buffer.png" width="384"/></p>
+<p><em>LDO variant door buffer</em></p>
+<h3 id="door-buffer-variations">Door Buffer variations</h3>
+<p>The <a class="is-external-link" href="https://github.com/DraftShift/DoorBuffer">Door Buffer</a> is an entirely printed frame with a few variations available depending on the door you are using with your printer:</p>
+<ul>
+<li><strong>Stock Door</strong> — If you are using the stock Voron2.4 door, simply print the <a class="is-external-link" href="https://github.com/DraftShift/DoorBuffer/tree/main/STL/Stock%20Voron">stock Door Buffer</a>.</li>
+<li><strong>LDO kit Door</strong> — If you are using the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/tree/main/STLs/LDO%20Door">LDO door</a> for Voron2.4, print the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOStealthChanger/tree/master/STLs/Door%20Buffer">LDO Door Buffer</a>.</li>
+<li><strong>Clicky-Clack Fridge Door</strong> — If you have a <a class="is-external-link" href="https://github.com/tanaes/whopping_Voron_mods/tree/main/clickyclacky_door">Clicky-Clack Fridge Door</a>, print the <a class="is-external-link" href="https://github.com/DraftShift/DoorBuffer/tree/main/STL/Clicky-Klack">Clicky-Clack Door Buffer</a>.</li>
+</ul>
+<h2 id="tophat">Tophat</h2>
+<p>The Stealthchanger Tophat extends the height of your printer by several hundred millimeters. This extra internal space allows the numerous umbilicals of the docked tools to array neatly and prevents any tangling or cause docking failures. The LDO Frame kit includes parts to build the extrusion tophat. A printed rear hinge can be found <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOStealthChanger/blob/master/STLs/LDO%20Tophat%20Hinge%20(1mm%20foam).stl">here</a>. The hinges use 625 bearings and M5x1mm spacers which are included in the kit. Use stock Voron panel clips or clips of your choice to secure the tophat panels. </p>
+<p><img alt="" src="../../_files/stealthchanger/tophat.png" width="512"/></p>
+<h2 id="sexball-probe">Sexball Probe</h2>
+<p>The sexball probe is a tool alignment probe based on the <a class="is-external-link" href="https://mods.vorondesign.com/details/t1DBVlcUBbdEK6habEsVzg">sexbolt mod</a>. The base block for the sexball probe is found <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOStealthChanger/blob/master/STLs/LDO%20SexBall%20Probe%20Block.stl">here</a>. Parts for this probe are included in the LDO Base kit.</p>
+<p><img alt="" src="../../_files/stealthchanger/sexball-probe.png" width="384"/></p>
+<h2 id="cable-management">Cable Management</h2>
+<p>The Stealthchanger team has dedicated <a class="is-external-link" href="https://github.com/DraftShift/CableManagement">GitHub repository</a> set up for cable management.</p>
+<h3 id="fanny-pack">Fanny Pack</h3>
+<p><a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/STLs/FannyPack">Fanny Pack</a> is a rear panel mounted electronics compartment (it replaces the stock <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/tree/Voron2.4/STLs/Exhaust_Filter">V2.4 Exhaust Filter</a>) that can be used to house the <a href="../../toolboard/nitehawk-hexa/index.html">Nitehawk Hexa</a> USB hub. The umbilicals start from here and enter the interior of the printer via the umbilical plate. The Stealthchanger base kit contains parts for the Fanny Pack.</p>
+<p><img alt="" src="../../_files/stealthchanger/fannypack.png" width="384"/></p>
+<h3 id="umbilical-management">Umbilical Management</h3>
+<p>Stealthchanger contributor N3MI has developed an excellent umbilical management system <a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/UserMods/N3MI-DG/Umbilical_plates_V2">here</a>. The system consists of an umbilical plate and umbilical restraints.</p>
+<ul>
+<li><a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/UserMods/N3MI-DG/Umbilical_plates_V2/STL/Plates"><strong>The Umbilical Plate</strong></a> replaces the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Exhaust_Filter/exhaust_filter_grill.stl">stock exhaust grill</a> to provide a stable anchor point for the umbilical cables and reverse bowden tube. A huge number of options are available for the umbilical plate; the LDO toolhead kit includes M12 cable glands for <em><strong>threaded</strong></em> umbilical plates.</li>
+<li><a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/UserMods/N3MI-DG/Umbilical_plates_V2/STL/TPU%20Umbilical"><strong>The Umbilical Restraints</strong></a> tame the umbilical cable by clipping a long spring steel to the umbilical cable and reverse bowden tube. 3D printed TPU clips are used to accomplish this. The LDO toolhead kit includes a 3x0.3mm spring steel run, so we recommend using the <em><strong>spring + 5mm cable version</strong></em> of the clips.</li>
+</ul>
+<h2 id="recommended-build-combo-for-first-time-stealthchanger-builds-using-ldo-kit">Recommended Build Combo For First-time Stealthchanger Builds using LDO kit</h2>
+<p>The following is a recommended set of options for first-time builders that will give you the biggest chance of success.</p>
+<ul>
+<li><strong>Toolhead</strong> — <a class="is-external-link" href="https://github.com/PrintersForAnts/AntHead">Anthead</a> and <a class="is-external-link" href="https://github.com/chirpy2605/voron/tree/main/V0/Yavoth">Yavoth</a> are highly recommended for Stealthchanger; they both provide excellent docking security with magnets embedded in cowls and are small and compact. Hotends and extruders are up to you. <strong>Important!</strong> <em>Print and fit your backplates to the CNC shuttle before starting your build</em>! The backplate is the most critical part to get right.</li>
+<li><strong>Modular Dock</strong> — Use the Standard Dock (non-stubby, non-short, with frame) that corresponds to your toolhead of choice. Use Spring Steel Blockers provided in the kit.</li>
+<li><strong>Doorbuffer and Crossbar</strong> — Print the Door Buffer of your choice and install the Crossbar in your door buffer.</li>
+<li><strong>Tophat</strong> — Having a Tophat is very critical for umbilical arrangement and by extension toolchanging reliability. Build the extrusion tophat as provided by the LDO Tophat kit.</li>
+<li><strong>Cable Management</strong> — Use <a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/STLs/FannyPack">Fanny Pack</a> along with <a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/UserMods/N3MI-DG/Umbilical_plates_V2">N3MI's Umbilical Management</a> mod to manage your umbilicals; parts for these are provided in the LDO Base kit and Toolhead kit.</li>
+</ul>
+</main></div></body>
+</html>

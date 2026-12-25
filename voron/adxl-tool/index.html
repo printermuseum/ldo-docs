@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO Input Shaper Toolkit for Klipper - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/adxl-tool" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO Input Shaper Toolkit for Klipper" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/adxl-tool" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO Input Shaper Toolkit for Klipper</h1></header><p>The LDO input shaper toolkit provides all the necessary parts for performing Klipper input shaper calibration with minimal hassle. For detailed information regarding Klipper input shaper functionality see this <a class="is-external-link" href="https://www.klipper3d.org/Measuring_Resonances.html">page</a>. The toolkit contains an easy to mount PCB containing the ADXL345 accelerometer as well as a lightweight FFC ribbon cable and RPI connector board for easy connection between the accelerometer and your Raspberry Pi. </p>
+<h2 id="mounting">Mounting</h2>
+<p>A small part can to be printed for mounting the accelerometer PCB onto various toolheads: </p>
+<ul>
+<li><a class="is-external-link" href="https://github.com/MotorDynamicsLab/InputShaperToolkit/blob/main/STLs/MiniAfterburnerADXLMount.stl">Mini Afterburner Mount</a> - for Voron 0.1</li>
+<li><a class="is-external-link" href="https://github.com/MotorDynamicsLab/InputShaperToolkit/blob/main/STLs/AfterburnerADXLMount.stl">Afterburner Mount</a> - for Afterburner (Voron 2.4, Trident, Switchwire)</li>
+<li><a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/blob/main/STLs/Stealthburner/ADXL345_Mounts/sb_adxl_mount_ldo_15mm_c_c.stl">Stealthburner Mount</a> - for Stealthburner (Voron 2.4, Trident, Switchwire)</li>
+</ul>
+<p>If a compatible mount is not available, or if you want to design your own mount, please refer to the following drawing:</p>
+<p><img alt="" src="../../_files/adxl-tool/pcb-outline.png" width="512"/></p>
+<p>Alternatively, you may also choose to mount the accelerometer using double sided tape. </p>
+<h2 id="wiring">Wiring</h2>
+<p>Wiring the input shaper tool is simple, and not intended to be wired permanently. First attach the FFC ribbon cable to each PCB: carefully pull up the black tab on the FFC connector, then insert the FFC ribbon cable and push the tab back in. Take care when pulling up the black tab! It is fragile and <strong>will break</strong> if pulled with excessive force. To make sure the polarity of the ribbon cable is correct, refer to the following picture:</p>
+<p>Note: The ribbon cable is NOT to be run in cable chains and should be connected directly for input shaping and removed afterwards.</p>
+<p><img alt="" src="../../_files/adxl-tool/ffc-polarity.jpg" width="512"/></p>
+<p>Check that the blue side of the FFC cable is oriented correctly</p>
+<p>Now install the smaller PCB onto your Raspberry Pi as follows:</p>
+<p><img alt="" src="../../_files/adxl-tool/rpi-mounting.jpg" width="512"/></p>
+<p>Mounting Orientation for Version 1 of the ADXL Pi PCB:</p>
+<p><img alt="" src="../../_files/adxl-tool/adxl-mount2.jpg" width="512"/></p>
+<p>Mounting Orientation for Version 2 of the ADXL Pi PCB:</p>
+<p><img alt="" src="../../_files/input-shaper-kit/pi-zero-2w.jpg" width="512"/></p>
+<p>Mounting Orientation for Version 3 of the ADXL PCB on Pi Zero 2W</p>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>Version 2 and higher integrates a 5V screw terminal into the Pi PCB. This screw terminal can be used to supply power to the Raspberry Pi instead the USB port (Micro on RPi3 and Type C on RPi4).</li>
+<li>Version 3 of the Pi PCB introduces a serial port connector, which users can optionally use to connect their Pi to a mainboard via serial communication (instead of USB). See the diagram below for detailed pinout.</li>
+</ul>
+<p><img alt="" src="../../_files/input-shaper-kit/adxl-circuit-diagram.jpeg" width="512"/></p>
+<p>ADXL PCB circuit diagram of Version 3, a serial port is available in the middle.</p>
+<h2 id="software-installation">Software Installation</h2>
+<p>Before you can start running input shaper calibration, you need to install a few software packages on your Raspberry Pi. Refer to the <a class="is-external-link" href="https://www.klipper3d.org/Measuring_Resonances.html#software-installation">software installation</a> section in the klipper input shaper documentation.</p>
+<h2 id="checking-the-setup">Checking the Setup</h2>
+<p>To test everything works correctly, run the command <code>ACCELEROMETER_QUERY</code> in your klipper console. If everything is correct, you should see some measurements from the accelerometer on the console output. </p>
+<h2 id="calibration">Calibration</h2>
+<p>The easiest way to perform calibration is to simply run the command <code>SHAPER_CALIBRATE</code> in your klipper console. Be sure to read the <a class="is-external-link" href="https://www.klipper3d.org/Measuring_Resonances.html#input-shaper-auto-calibration">corresponding section</a> in klipper's documentation for more details and advanced commands and settings.</p>
+</main></div></body>
+</html>

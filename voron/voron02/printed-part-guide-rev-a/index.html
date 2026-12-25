@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Printed Parts Guide (V0.2-S1 Kit Rev. A) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron02/printed-part-guide-rev-a" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Printed Parts Guide (V0.2-S1 Kit Rev. A)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron02/printed-part-guide-rev-a" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Printed Parts Guide (V0.2-S1 Kit Rev. A)</h1></header><p>Since printed parts are NOT included with the kit, we recommend taking advantage of the <a class="is-external-link" href="https://pif.voron.dev/">Voron Print It Forward program</a> if you are unable to print them for yourself.  They will provide the essential parts for a very reasonable cost to get your printer working.  </p>
+<p>Refer to the <strong>Part Printing Guidelines</strong> section of the official <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/Voron0.2/Manuals/VORON_V0.2_Assembly_Manual.pdf">assembly manual</a> for general print settings. To obtain the most up-to-date printed parts files, visit the Voron <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/tree/Voron0.2/STLs">GitHub repository</a>. Additionally, refer to the following directions for LDO kit-specific options:</p>
+<h2 id="colour-coding">Colour Coding</h2>
+<ul>
+<li>🟣 <strong>Purple</strong> - These are not optional and must be printed for our kit to work.</li>
+<li>🔵 <strong>Blue</strong> - These are optional parts/changes that improve fit, appearance, or quality of life.</li>
+<li>🟢 <strong>Green</strong> - These parts are already provided in our kit (or replaced by included hardware) and can be omitted.</li>
+</ul>
+<h2 id="printed-parts">Printed Parts </h2>
+<ul>
+<li>🟢 <strong>M2_Nut_Adapter</strong> - This part can be omitted: our kit includes custom machined linear rail nuts, which replace these.</li>
+<li>🟣 <strong>Kirigami</strong> - Our included Kirigami sub-kit includes WAGO terminals and a Neopixel front panel. Print the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/blob/main/STLs/Kirigami/Kirigami_LDO_Breakout_Mount.stl">breakout mount</a>, the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/blob/main/STLs/Kirigami/Stealth_Bed_Main_Body.stl">stealth bed front</a>, and <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/blob/main/STLs/Kirigami/%5Bc%5D_Stealth_Bed_Diffuser.stl">diffuser</a> (courtesy of MapleLeafMakers). You also need the printed parts from the original <a class="is-external-link" href="https://github.com/christophmuellerorg/voron_0_kirigami_bed/tree/master">Kirigami repository</a> for V0.2.</li>
+<li>🟢 <strong>Thumb_Nut</strong> - This part can be omitted; our kit includes 3 stainless steel thumb nuts.</li>
+<li>🟣 <strong>Picobilical</strong> - The Picobilical requires two printed parts: the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDO-Picobilical/blob/master/STLs/frame_cover_plate.stl">frame cover</a> and <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDO-Picobilical/blob/master/STLs/toolhead_spacer_v02.stl">toolhead spacer</a>. Strain relief parts in the original toolhead folder are no longer needed (<a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/Voron0.1/STLs/Toolheads/Mini_Afterburner/Strain_Relief_Body_x1.STL">Strain_Relief_Body</a> and <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/Voron0.1/STLs/Toolheads/Mini_Afterburner/Strain_Relief_Spacers_x2.STL">Strain_Relief_Spacers</a>).</li>
+<li>🟣 <strong>Electronics</strong> - Our kit ships with the Bigtreetech SKR Pico mainboard; print a <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/Voron0.1/STLs/Raspberry_Pi_3b_Mount_x1.stl">Raspberry Pi mount</a> to mount this PCB. If you bought our kit with a Raspberry Pi Zero 2W, it will come with a USB expander; the mount for that PCB is available <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/RPi_Zero_USB_Expander_Mount">here</a>.</li>
+<li>🔵 <strong>Power_Inlet</strong> - Our kits ship with 1.2mm AC inlets (1.2mm refers to panel thickness). The standard STL is designed for 1.0mm, which will fit but is slightly loose; you can optionally print <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Power_Inlet">this part</a> instead.</li>
+<li>🔵 <strong>Mornsun_PSU_Cover</strong> - Our kits ship with a Mornsun PSU, and we highly recommend using this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Mornsun_PSU_Cover">terminal cover</a> to prevent accidental electrical shocks.</li>
+<li>🟣 <strong>Toolhead</strong> - Our kits ship with E3D Revo Voron™ as standard. However, check with your vendor on which hotend (if any) is actually shipped. The corresponding STLs are <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/Voron0.2/STLs/Toolheads/Hotend_Mounts/Fan_Saver/%5Ba%5D_FS_Hotend_Mount_Revo_Voron.stl">here</a>.</li>
+<li>🔵 <strong>No-drop nut mod</strong> - This is a totally optional but <a class="is-external-link" href="https://github.com/VoronDesign/VoronUsers/tree/master/printer_mods/Zen3D/V0_1515_T-nut/">highly recommended mod</a>. The mod helps position hex nuts within aluminium extrusions and prevents them from sliding around freely.</li>
+<li>🔵 <strong>Slide-in nuts</strong> - Our kit now includes about 100 slide-in M3 nuts; they work with these <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Slide_In_Nut_Support">printed supports</a>. Use them when you forget a preload or need to install a new mod. Check out how to use them in this <a class="is-external-link" href="https://www.youtube.com/watch?v=l7EtO3c_hXk">video</a>.</li>
+<li>🔵 <strong>Detachable Spool Holder</strong> - This <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Detachable_Spool_Holder">optional mod</a> enables the arm of the spool holder to be completely detached and installed in two orientations (extended or collapsed). The collapsed configuration allows easy storage and transportation.</li>
+<li>🔵 <strong>Kirigami Bed Spacers</strong> - To ensure that the heated bed is correctly positioned on the Kirigami, these <a class="is-external-link" href="https://github.com/stvptrsn/Voron_Stuff/blob/main/Voron_0/Kirigami/Kirigami_Bed_Spacer.stl">spacers</a> designed by Steve can be used.</li>
+</ul>
+<h2 id="pre-arranged-slicer-plates">Pre-arranged Slicer Plates</h2>
+<p>For your convenience, we now provide pre-arranged slicer plates. These plates contain all the parts you need to build a printer from an LDO kit. All plates fit within a 250x250mm print space. Check out the plates <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Preset_Print_Plates">here</a>.</p>
+</main></div></body>
+</html>

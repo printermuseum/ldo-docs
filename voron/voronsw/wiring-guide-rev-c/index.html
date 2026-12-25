@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO Switchwire Kit Wiring Guide (Rev. C) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voronsw/wiring-guide-rev-c" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO Switchwire Kit Wiring Guide (Rev. C)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voronsw/wiring-guide-rev-c" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO Switchwire Kit Wiring Guide (Rev. C)</h1></header><p>This guide contains directions for wiring a Rev. C Voron Switchwire using the pre-cut, pre-terminated cables included in the LDO kit. <strong>Important!</strong> Mains wiring should only be performed by certified personnel trained in local regulations and safety standards. </p>
+<h2 id="pre-wired-items">Pre-Wired Items</h2>
+<p>The following items have been soldered to cables for your convenience. In theory, there is no need to solder or crimp anything:</p>
+<ul>
+<li>X Endstop</li>
+</ul>
+<p>The following items should have pre-cut lengths, labels, and crimped connectors:</p>
+<ul>
+<li>Heatbed Thermistor</li>
+<li>Part Cooling Fan</li>
+<li>Hotend Fan</li>
+<li>Z Probe</li>
+</ul>
+<p>Certain stepper motor cables are purposely left longer than needed for people with different setups. You may choose to cut them or leave them as is during wiring. </p>
+<h2 id="cable-routing-during-mechanical-assembly">Cable Routing during Mechanical Assembly</h2>
+<p>While much of the wiring can be done after the mechanical components of the printer are fully assembled, certain cables are much easier to route during assembly. We recommend reading this section before you begin assembling your printer in order to avoid any unnecessary disassembly.</p>
+<h3 id="abxz-motor-and-toolhead-cable-routing">A/B(X/Z) Motor and Toolhead Cable Routing</h3>
+<p>We recommend routing the XZ motor and toolhead cables at the same time you install the deck panels - the opening is too small to insert the connector directly through the deck opening. Note that the stepper motor cables have similar looking but <strong>different</strong> connectors on each end. The 6-pin PH connector should be situated <strong>above</strong> the deck panel while the 4-pin XH connector should be situated <strong>below</strong> the deck panel. There should be a single motor cable that is <strong>lengthier (70cm)</strong> than the others; route this cable through the left opening in the deck panel (when looking directly at the front of the printer). </p>
+<h3 id="y-carriage">Y Carriage</h3>
+<p>First let's prepare the Y cable chain: grab the shortest of the 3 cable chains (15 links, not including the end links). Fit the heatbed power cable and bed thermistor extension cable through the cable chain (keep in mind that you can open the links!). Make sure the following connectors are all <strong>on the same end of the cable chain</strong>: ring terminals (heatbed power), male JST XH (heatbed TH). Refer to the following pictures:</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/bed-cable-frame-end.jpg">/sws1-wire-guide/bed-cable-frame-end.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/bed-cable-bed-end.jpg">/sws1-wire-guide/bed-cable-bed-end.jpg</a></block-gallery>
+<p>Left: this side goes below deck. Right: this side connects to the heated bed.</p>
+<p>You are now free to install the Y cable chain once the Y carriage is assembled. Make sure the end with the connectors mentioned previously is attached to the Y carriage. Refer to the following picture for orientation:</p>
+<p><img alt="" src="../../../_files/sws1-wire-guide/bed-wire-orientation.jpg" width="512"/></p>
+<h3 id="heated-bed">Heated Bed</h3>
+<p>Before installing the heated bed onto its Y carriage, you will need to attach the bed thermistor to the underside of the heatbed PCB. Gather the following items:</p>
+<ul>
+<li><strong>Heatbed thermistor</strong>, this thermistor should have a bare glass bead tip instead of a metal barrel shroud (used in the hotend).</li>
+<li><strong>Polyimide Tape</strong>, the kit includes a few pieces of this clear yellow tape precut to a square shape.</li>
+<li><strong>Aluminium Tape</strong>, the kit includes a few pieces of aluminium tape precut to a square shape.</li>
+</ul>
+<p>Place the heatbed topside down. Look for a small circle just right of the center. Position the thermistor glass bead tip within this circle and orient the thermistor cable so that the connector is roughly around the top right corner of the heatbed. Apply a small amount of thermal paste to the thermistor tip (your hotend usually comes with a small bag of thermal paste) and then cover with a piece of aluminium tape and polyimide tape. Make sure that thermistor tip is in contact with the heatbed and also is not able to wiggle under the two layers of tape. Also take care not to cover over the hole at the center of the heatbed. Next use another piece of polyimide tape to fix the thermistor cable. Refer to the following picture for the final result:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/bed-pcb-wire-layout.jpg" width="512"/></p>
+<p>When attaching the power cables to the heatbed, check for signs of oxidation on the PCB pads. If the copper pads look tarnished or dull, use a piece of sandpaper and lightly sand the pads. To fasten each ring terminal to the pads, you will need an M3x8 screw and an M3 nyloc nut. <strong>Important!</strong> Make sure the ring terminal makes <strong>direct contact</strong> with the copper pad. If you plan on enclosing your printer, orient the ring terminals so that the cables face outwards. The final result should look like this:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/bed-terminal.jpg" width="512"/></p>
+<h3 id="toolhead-wiring">Toolhead Wiring</h3>
+<p>The following section covers cable routing/wiring related to the Stealthburner toolhead.</p>
+<h4 id="x-endstop-routing">X Endstop Routing</h4>
+<p>The X endstop cable comes with the plastic housing removed. We recommend waiting to install the plastic housing until after correctly routing the cable through the carriage frame. Refer to the following picture.</p>
+<p>The provided plastic housing is a 4-pin JST-XH connector; two of the pins are intentionally left unpopulated. Refer to the following picture to correctly insert the pins from the endstop cable into the plastic housing.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/xes-install.jpg">/sws1-wire-guide/xes-install.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/xes-pinout.jpg">/sws1-wire-guide/xes-pinout.jpg</a></block-gallery>
+<h4 id="insulating-the-z-probe">Insulating the Z Probe</h4>
+<p>Our kit comes with a small strip of fiberglass tape. This tape is used to help insulate the Z probe from radiative heat from the hotend. We recommend covering the front and sides of the probe with at least 2 layers of this tape. <em><strong>Do not</strong></em> <strong>cover the back or the bottom of the probe</strong>; if you have problems triggering the probe, try removing bits of the tape as it may be interfering with probe sensing. Optional: consider cutting an opening in the tape, around the LED of the Z probe - this will allow you to see the LED light up when the Z probe is triggered. </p>
+<p><img alt="" src="../../../_files/v2-wire-guide/v2-revc/probe-insulation.jpg" width="512"/></p>
+<h4 id="stealthburner-wiring">Stealthburner Wiring</h4>
+<p>This kit contains parts to build the Stealthburner + Clockwork 2 toolhead. A USB toolhead PCB is provided to greatly simplify wiring. The main toolhead PCB attaches to the sides of the Clockwork 2 extruder. Use two M3x8 screws to install the PCB to the Clockwork 2 extruder. Remember to place a <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/blob/master/Stealthburner_Toolhead_PCB/STLs/pcb_spacer.stl">spacer</a> between the PCB and the extruder.</p>
+<ol>
+<li>Connect the inductive probe or Klicky cable to the PROBE port. Note that for Klicky, the 24V pin is not connected. If using the TAP probe, make sure the probe PCB is compatible with 24V.</li>
+<li>Connect the hotend heater to the screw terminal connector - polarity does not matter here.</li>
+<li>Connect the hotend thermistor to the TH0 port.</li>
+<li>Connect the external thermistor to the port labelled CT. The chamber thermistor provided in the kit is labelled with “CT”. Remember to use <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/blob/master/Stealthburner_Toolhead_PCB/STLs/cable_cover_pcb_with_thermistor.stl">this cable cover</a> which comes with a holder for the chamber thermistor.</li>
+<li>Connect the extruder motor to the E MOTOR port located at the back of the PCB.</li>
+<li>Connect the X endstop to the XY endstop port (the Y and 5V pins are not connected).</li>
+<li>Attach the USB toolhead cable to the XT30(2+2) port - you should do this after installing the Clockwork 2 extruder onto the X carriage.</li>
+</ol>
+<p><img alt="" src="../../../_files/sws1-wire-guide/toolheadpcb-mapping.jpg" width="512"/></p>
+<p>The fan adapter PCB attaches to the rear of the Stealthburner main body. Use two M3x6 screws to install the PCB directly on the back of the 5015 fan. </p>
+<ol>
+<li>Connect the 5015 Blower Fan to the port P4. If you are using your own fan, use the polarity labelled on the PCB to crimp a 3-pin JST-PH2.0 connector to your fan cable.</li>
+<li>Connect the 4010 Axial Fan to the port P2. If you are using your own fan, use the polarity labelled on the PCB to crimp a 3-pin JST-PH2.0 connector to your fan cable.</li>
+<li>Connect the Neopixel Chain to the port P3.</li>
+<li>The 2x8 headers on the two PCBs connect to each other when you install the Stealthburner main body to the rest of the toolhead - this allows you to easily attach and detach the Stealthburner when performing maintenance or upgrades. Make sure the two headers line up properly each time they are connected.</li>
+</ol>
+<p><img alt="" src="../../../_files/v2-wire-guide/sb-fan-adapter-mapping.png" width="512"/></p>
+<h2 id="preparing-the-electronics">Preparing the Electronics</h2>
+<h3 id="the-mainboard-skr-mini-e3-v30">The Mainboard (SKR mini E3 V3.0)</h3>
+<p>In this step, we will prepare the SKR mini E3 V3.0 mainboard. </p>
+<ul>
+<li>Print and install the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/skr_mini_e3_mount.stl">bracket</a> for the SKR mini E3 V3.0 mainboard. Use M3x8 screws to directly thread into the plastic mount.</li>
+<li>Install a jumper on the <strong>right</strong> two pins, on the neopixel voltage selector. This selects 5V for the neopixel connector.</li>
+<li>Install a jumper on the Y DIAG pin; this will enable sensorless homing on the Y axis (bed). See <a href="../sensorless-cfg/index.html">here</a> for setting your Klipper configuration for sensorless homing.</li>
+</ul>
+<p><img alt="" src="../../../_files/sws1-wire-guide/skr-prep.jpg" width="512"/></p>
+<p>See a high resolution photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/SKR_Prep.jpg">here</a></p>
+<p>The jumpers used in the photo are green for illustrative purposes only. Remove any jumpers not shown in the photo.</p>
+<h3 id="the-raspberry-pi">The Raspberry Pi</h3>
+<p>Let's prepare the Raspberry Pi as well:</p>
+<ul>
+<li>Print the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/raspberry_pi_mount.stl">Raspberry Pi bracket</a>. Install the Raspberry Pi onto the bracket using M2x10 self-tapping screws.</li>
+<li>Remove the adhesive backing on the copper heatsink and apply it to the main processor on the Raspberry Pi.</li>
+<li>Install the Pi Adapter PCB onto the GPIO header of your Raspberry Pi. We will use this to supply 5V power to the Pi.</li>
+</ul>
+<p><img alt="" src="../../../_files/sws1-wire-guide/rpi-prep.jpg" width="512"/></p>
+<h3 id="the-dc-power-supplies">The DC Power Supplies</h3>
+<h4 id="5v-dc-power-supply">5V DC Power Supply</h4>
+<p>To save space, we've designed a printed bracket that mounts the 5V power supply sideways; print this part <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/rs25_vertical_mount.stl">here</a>.</p>
+<p><img alt="" src="../../../_files/sws1-wire-guide/5v-psu-setup.jpg" width="512"/></p>
+<h4 id="24v-power-supply-eu">24V Power Supply (EU)</h4>
+<p>If you received your kit from an EU reseller, you will likely receive the LMF350-23B24UH slim power supply. Print the mounting bracket <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/lmf350-23b24uh_mount.stl">here</a>. Use four M3x8 SHCS screws to mount the power supply to the brackets from the bottom side.</p>
+<p><img alt="" src="../../../_files/sws1-wire-guide/eu-psu-prep.jpg" width="512"/></p>
+<h4 id="24v-power-supply-non-eu">24V Power Supply (non-EU)</h4>
+<p>If you received the LM350-10B24 Power supply, print the normal mounting brackets.</p>
+<p>Remember to set the input voltage switch appropriate to your regional mains voltage (115V for North America).</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/us-psu-setup.jpg">/sws1-wire-guide/us-psu-setup.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/psu-switch.jpg">/sws1-wire-guide/psu-switch.jpg</a></block-gallery>
+<h3 id="wago-terminals">WAGO Terminals</h3>
+<p>WAGO terminals are provided in this kit to help with mains voltage wiring. Print the mount <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/wago_221-413_3x3_vertical_mount.stl">here</a>. The WAGO terminals are simply snapped into the printed part.</p>
+<p><img alt="" src="../../../_files/sws1-wire-guide/wago-setup.jpg" width="512"/></p>
+<h3 id="usb-adapter-pcb">USB Adapter PCB</h3>
+<p>Print the mounting bracket for the USB adapter PCB here. A printed cover is also available here. Use three M3x10 SHCS screws to install the cover onto the base - the screws thread directly into the plastic.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/usb-adapter.jpg">/sws1-wire-guide/usb-adapter.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/usb-adapter-covered.jpg">/sws1-wire-guide/usb-adapter-covered.jpg</a></block-gallery>
+<h3 id="the-ac-inlet">The AC Inlet</h3>
+<p>Your kit should include a pre-wired AC inlet. Double check that the wiring is correct; the final layout should be as follows:</p>
+<p>Take the inlet cable included in the kit and attach the wires using the above layout as a reference. When wired correctly, your live wire will be protected by a fuse, and the switch on the front side of the inlet will operate correctly (lights up when turned on).</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/v01-wire-guide/inlet-layout.png">/v01-wire-guide/inlet-layout.png</a><br/>
+<a href="../../../_files/v01-wire-guide/inletcomplete.jpg">/v01-wire-guide/inletcomplete.jpg</a></block-gallery>
+<h2 id="below-deck-wiring">Below Deck Wiring</h2>
+<h3 id="placement-of-the-electronics">Placement of the Electronics</h3>
+<ol>
+<li>Follow the Voron manual for placement locations of the SKR mini, power supplies, and Raspberry Pi.</li>
+<li>Cut the provided PVC wiring duct into two segments: a long segment that is the same width as the horizontal beams; and a remaining segment to place beside the SKR mini.</li>
+<li>Use VHB tape to mount the USB adapter between the SKR mini and 5V power supply.</li>
+<li>Mount the 3x3 WAGO terminal across from the 24V power supply. Use two M5x10 screws for mounting.</li>
+</ol>
+<p>For EU users, the power supply is mounted in approximately the same location; the rest of the guide will use the US PSU for illustration.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s1a-us-placement.jpg">/sws1-wire-guide/s1a-us-placement.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s1b-eu-placement.jpg">/sws1-wire-guide/s1b-eu-placement.jpg</a></block-gallery>
+<p>High-res images: <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S1a_US_Placement.jpg">US placement</a> | <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S1b_EU_Placement.jpg">EU placement</a>.</p>
+<h3 id="power-connections">Power Connections</h3>
+<h4 id="connecting-mains">Connecting Mains</h4>
+<p>Let's connect the AC mains wires. Connect each of the live (L, brown), neutral (N, blue), earth (GND, yellow/green) ends of the AC inlet cable to a separate WAGO terminal. Then connect the respective live, neutral, earth ends of the PSU cables from the WAGO terminals to the 24V and 5V power supplies. Make sure that the inlet cable is attached to the AC inlet before installing it to the machine (doing so afterwards can be very difficult)! Refer to the diagrams below (US, EU slim LMF350-23B24UH, and final connection):</p>
+<p>Double check, then triple check the connections. An incorrect connection will very likely damage or destroy your components.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s2-mapping-us.jpg">/sws1-wire-guide/s2-mapping-us.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s2-mapping-eu.jpg">/sws1-wire-guide/s2-mapping-eu.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s2-mains.jpg">/sws1-wire-guide/s2-mains.jpg</a></block-gallery>
+<p>Check the high res photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S2_Mains.jpg">here</a>.</p>
+<h4 id="dc-power">DC power</h4>
+<p>Double check all the mains connections and try powering up the power supplies. If everything is correct, the LEDs on both power supplies should turn on. Now we can wire up the DC power to the controller board and Raspberry Pi. Refer to the diagrams below (US, EU slim LMF350-23B24UH, and final result):</p>
+<p>Pay careful attention to the <strong>polarity</strong> of all the connections! Beware that inverting the 24V power can destroy your controller board!</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s3-mapping-us.jpg">/sws1-wire-guide/s3-mapping-us.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s3-mapping-eu.jpg">/sws1-wire-guide/s3-mapping-eu.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s3-dc-wiring.jpg">/sws1-wire-guide/s3-dc-wiring.jpg</a></block-gallery>
+<p>Check the high res photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S3_DC_Wiring.jpg">here</a>.</p>
+<h4 id="checking-the-power-connections">Checking the power connections</h4>
+<p>Before we proceed to the rest of the guide, let's check all the connections we've made so far. Check the following pictures for what the connection at the WAGO terminals looks like, along with the 24V power supply, 5V power supply, USB Adapter, Raspberry Pi, and SKR mini mainboard.</p>
+<ul>
+<li>Make sure <strong>only wires of the same colour are connected to the same terminal</strong>.</li>
+<li>Pay close attention to the polarity of the screw terminals at the 5V power supply, USB Adapter, Raspberry Pi, and SKR mini mainboard.</li>
+</ul>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/24v-psu-closeup.jpg">/sws1-wire-guide/24v-psu-closeup.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/5v-psu-closeup.jpg">/sws1-wire-guide/5v-psu-closeup.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/rpi-skr-closeup.jpg">/sws1-wire-guide/rpi-skr-closeup.jpg</a></block-gallery>
+<h3 id="heated-bed-fan-connections">Heated Bed &amp; Fan Connections</h3>
+<p>In this step, we will connect the heatbed and controller fan to the controller. </p>
+<ul>
+<li>Connect the black and white cable labelled <strong>BED TH</strong> to the <strong>THB</strong> connector on the SKR.</li>
+<li>Connect the black and red cable labelled <strong>BED HEAT</strong> to <strong>HB</strong> screw terminal. Check this <a class="is-external-link" href="https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3/blob/master/hardware/BTT%20SKR%20MINI%20E3%20V3.0/Hardware/BTT%20E3%20SKR%20MINI%20V3.0_PIN.pdf">pinout diagram</a> to ensure you are plugging in the correct screw terminal.</li>
+</ul>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s4-mapping.jpg">/sws1-wire-guide/s4-mapping.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s4-bed-wiring.jpg">/sws1-wire-guide/s4-bed-wiring.jpg</a></block-gallery>
+<p>Check the high res photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S4_Bed_Wiring.jpg">here</a>.</p>
+<h3 id="connecting-the-xyz-stepper-motors">Connecting the X/Y/Z Stepper Motors</h3>
+<p>In this step, we will connect the X, Y and Z Stepper Motors. The Z Stepper wires are routed from underneath the controller board. Note that the aluminium extrusions can be used as built-in wire ducts - simply tuck the cables into the slots of the extrusions. Finally, <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/3030_wire_clip.stl">printed wire clips</a> can be used to prevent the cables from dangling out of the extrusion slot. Refer to the following diagram:</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s5-mapping.jpg">/sws1-wire-guide/s5-mapping.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s5-stepper.jpg">/sws1-wire-guide/s5-stepper.jpg</a></block-gallery>
+<p>Check the high res photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S5_Stepper.jpg">here</a>.</p>
+<h3 id="usb-connections">USB Connections</h3>
+<p>In this step, we make all the USB connections:</p>
+<ul>
+<li>Use the angled micro USB cable to connect the SKR mini to the Raspberry Pi.</li>
+<li>Use the USB C to USB A cable to connect the USB Adapter to the Raspberry Pi.</li>
+<li>Connect the Toolhead Cable to the Microfit port on the USB adapter.</li>
+</ul>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s6-mapping.jpg">/sws1-wire-guide/s6-mapping.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s6-usb.jpg">/sws1-wire-guide/s6-usb.jpg</a></block-gallery>
+<p>Check the high res photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S6_USB.jpg">here</a>.</p>
+<h3 id="connecting-the-lcd-pcb-fan-and-led-cable">Connecting the LCD, PCB Fan, and LED Cable</h3>
+<p>In this step, we will connect the LCD panel and the LED strip cable. </p>
+<ul>
+<li>Use the provided FFC ribbon cable (30cm length) to make the connection between the touch panel LCD and Raspberry Pi. Both sides of the FFC cable are the same, but pay careful attention to the orientation when seating it into the LCD and RPI. Double check your connection and read about setting up the touchscreen in this <a href="../../../guides/btt-43-rotate-guide/index.html#ffc-cable-orientation">guide</a>.</li>
+<li>Use VHB tape to install the 6020 fan in the location shown in the photo below. Plug the fan cable into the <strong>FAN0</strong> port of the SKR mini mainboard. As with the stepper motor cables, the fan cable can be tucked into the extrusion slot for neater cable management.</li>
+<li>Route the LED cable through the same hole as the X stepper cable and install it into the <strong>FAN1</strong> port of the SKR mini mainboard.</li>
+</ul>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sws1-wire-guide/s7-mapping.jpg">/sws1-wire-guide/s7-mapping.jpg</a><br/>
+<a href="../../../_files/sws1-wire-guide/s7-lcd-fan-led.jpg">/sws1-wire-guide/s7-lcd-fan-led.jpg</a></block-gallery>
+<p>Check the high res photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/S7_LCD_Fan_LED.jpg">here</a>.</p>
+<h3 id="final-touch-ups">Final Touch-ups</h3>
+<p>With all the connections completed, we can now cover the wire ducts and tie up any exposed bundles of wire. </p>
+<block-gallery thumbnailsize="512"><a href="../../../_files/sws1-wire-guide/s8-finale.jpg">/sws1-wire-guide/s8-finale.jpg</a></block-gallery>
+<p>High resolution final photo available <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Images/WiringGuide/S1/High_Res_Final.jpg">here</a>.</p>
+<p>Congratulations! You have now finished wiring your Switchwire!</p>
+<h2 id="software-setup">Software Setup</h2>
+<p>Now that you have completed hardware wiring, it is time to move on to software setup. The following sections outline resources you can use to finish setting up software for your printer. Many of the instructions below are derived from the official Voron documentation site which you can visit <a class="is-external-link" href="https://docs.vorondesign.com/build/software/">here</a>. </p>
+<h3 id="raspberry-pi-os-setup">Raspberry Pi OS Setup</h3>
+<p>We first need to install an operating system onto your Raspberry Pi. The easiest way to do this is to use their <a class="is-external-link" href="https://www.raspberrypi.com/software/">official imager</a>. </p>
+<ol>
+<li>Download and run the <a class="is-external-link" href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>.</li>
+<li>Under <strong>Advanced options</strong>, enable SSH, set a username and password, and enter your WIFI info.</li>
+<li>Under <strong>Operating System</strong> choose <strong>Raspberry Pi OS (other)</strong> -&gt; <strong>Raspberry Pi OS Lite (32bit)</strong>.</li>
+<li>Insert the SD card provided in the kit and choose it under storage. Click <strong>Write</strong> and wait for the Imager to finish writing the data into the SD card.</li>
+<li>Remove the SD card from your computer and insert it into the Raspberry Pi.</li>
+</ol>
+<h3 id="remotely-accessing-your-raspberry-pi-via-ssh">Remotely Accessing Your Raspberry Pi via SSH</h3>
+<p>Many of the following steps below require you to remotely run commands on your Raspberry Pi via SSH. If you are on Windows, <a class="is-external-link" href="https://www.putty.org/">putty</a> is the go-to tool. If you are on macOS, you can simply run ssh on your Terminal. For more info about remotely accessing your Raspberry Pi using SSH, read this <a class="is-external-link" href="https://www.makeuseof.com/how-to-ssh-into-raspberry-pi-remote/">article</a>.</p>
+<h3 id="klipper-and-web-interface-setup">Klipper and Web Interface Setup </h3>
+<p>On your Raspberry Pi, you will need to install Raspberry Pi OS Lite, Klipper, and a web interface to manage your printer. The most popular options for a web interface are <a class="is-external-link" href="https://docs.fluidd.xyz/">Fluidd</a> and <a class="is-external-link" href="https://docs-os.mainsail.xyz/">Mainsail</a> - both are great options with similar controls, you can't go wrong picking either of them. To make installation a breeze, we recommend using KIAUH, which is a script that helps you install Klipper, Fluidd/Mainsail and any other dependencies that may be required. </p>
+<ol>
+<li>Follow the instructions on the <a class="is-external-link" href="https://github.com/th33xitus/kiauh">KIAUH GitHub page</a>.</li>
+<li>Use KIAUH to install Klipper, then Moonraker, then Fluidd or Mainsail, then KlipperScreen.</li>
+</ol>
+<h3 id="setting-up-the-touch-screen">Setting up the Touch Screen</h3>
+<p>If you followed the previous step with KIAUH, then KlipperScreen should be successfully installed. Read this <a href="../../../guides/btt-43-rotate-guide/index.html">guide</a> for information on touchscreen setup and instructions for rotating screen orientation.</p>
+<h3 id="mainboard-firmware-setup">Mainboard Firmware Setup</h3>
+<p>Next, you need to install Klipper firmware onto your SKR mini e3 V3.0 mainboard - this allows the main Klipper software on your Raspberry Pi to talk to and control your mainboard. </p>
+<ol>
+<li>Follow the instructions on the Voron <a class="is-external-link" href="https://docs.vorondesign.com/build/software/miniE3_v30_klipper.html">docs site</a> to install Klipper Firmware to the SKR.</li>
+<li>Run <code>ls /dev/serial/by-id/</code> on your Raspberry Pi using SSH. You should see a string of text like <code>usb-Klipper_stm32fG0_12345678900DB0D8-if00</code>. This is the MCU path for the SKR, copy it for later use.</li>
+</ol>
+<h3 id="klipper-configuration">Klipper Configuration</h3>
+<p>With software and firmware both successfully installed, we can now move on to adding Klipper configuration files. These configuration files basically tell Klipper how our printer is wired. It also contains other useful data such as custom macros, tuning values, and so on. </p>
+<ol>
+<li>Open your printer's web interface by entering your Raspberry Pi's IP address in any browser. Initially, you will see an error message indicating a missing “printer.cfg” file.</li>
+<li>If you followed our wiring guide, you can use our <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/Firmware/printer.cfg">pre-made configuration file</a>. Download the configuration file and upload it via the Mainsail/Fluidd web interface. In Mainsail, go to Machine (Wrench icon). In Fluidd, go to Configuration ( {…} icon ). Both web interfaces allow you to upload by directly dragging and dropping the files onto their webpage. Rename the configuration file to <code>printer.cfg</code>.</li>
+<li>Edit the printer.cfg file, under the <code>[mcu]</code> section, replace <code>{REPLACE WITH YOUR SERIAL}</code> with the SKR MCU path you obtained in the previous steps.</li>
+</ol>
+<h3 id="initial-printer-setup-and-tuning">Initial Printer Setup and Tuning</h3>
+<p>With all the configuration files in place, you should now be able to use Fluidd/Mainsail to perform basic controls on your 3D printer. However, there are still a few more steps you should follow before starting your first print. Follow the <a class="is-external-link" href="https://docs.vorondesign.com/build/startup/">initial startup guide</a> on the Voron documentation site.</p>
+</main></div></body>
+</html>

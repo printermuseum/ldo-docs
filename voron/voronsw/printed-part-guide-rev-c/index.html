@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rev. C Printed Parts Guide (Voron Switchwire Kit) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voronsw/printed-part-guide-rev-c" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Rev. C Printed Parts Guide (Voron Switchwire Kit)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voronsw/printed-part-guide-rev-c" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Rev. C Printed Parts Guide (Voron Switchwire Kit)</h1></header><p>Refer to the <strong>Part Printing Guidelines</strong> section of the official <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/Manuals/Assembly_Manual_SW.pdf">assembly manual</a> for general print settings. For the latest parts files, visit the Voron <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire">GitHub repository</a>. If you do not have the means to print your own parts in ABS, the <a class="is-external-link" href="https://pif.voron.dev/">Voron Print It Forward program</a> is a great option to obtain the parts at a very reasonable cost. If you do plan on printing the parts, refer to the following directions for LDO kit-specific options:</p>
+<h2 id="colour-coding">Colour Coding</h2>
+<ul>
+<li>🟣 <strong>Purple</strong> - These are not optional and must be printed for our kit to work.</li>
+<li>🔵 <strong>Blue</strong> - These are optional parts/changes that improve fit, appearance, or quality of life.</li>
+<li>🟢 <strong>Green</strong> - These parts are already provided in our kit (or replaced by included hardware) and can be omitted.</li>
+</ul>
+<h2 id="main-printed-parts">Main Printed Parts </h2>
+<ul>
+<li>🟣 <strong>Cable Chain Parts</strong> - Our cable chains use the same 2-hole configuration as igus cable chains. When printing parts that interface with cable chains, always use the <em><strong>igus</strong></em> version instead of <em><strong>generic</strong></em> (e.g. <em>z_bearing_block_right_igus</em> instead of <em>z_bearing_block_right_generic</em>).</li>
+<li>🟣 <strong>grill_rear_left</strong> - Our kits ship with 1.2mm AC inlets with integrated switches. We recommend printing <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/Grills/grill_rear_left.stl">this part</a> instead of the original <em>grill_rear_left</em> or <em>grill_rear_left_filtered</em>.</li>
+<li>🔵 <strong>3030_wire_clip</strong> - We recommend printing about 6-9 of these <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/3030_wire_clip.stl">clips</a>, which come in handy for cable management.</li>
+<li>🟢 <strong>foot_tpu</strong> - Rubber compressor feet are provided in the kit; no need to print this <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/foot_tpu_x4.stl">part</a>.</li>
+<li>🔵 <strong>heatbed_terminals_cover</strong> - We designed an <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/heatbed_terminal_cover.stl">alternative part</a> that allows heatbed cables to extend both backwards and sideways.</li>
+<li>🟣 <strong>y_belt_anchor</strong> - Our printer will use sensorless Y homing; print the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Gantry/Y_Axis/y_belt_anchor_sensorless.stl"><em>y_belt_anchor_sensorless</em></a> file instead of the normal <em>y_belt_anchor</em>.</li>
+<li>🔵 <strong>Counterweight Wheel</strong> - Print this optional <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/counterweight_wheel.stl">wheel</a> and fit it over your counterweight idler bearings to help prevent the kevlar cable from slipping off.</li>
+<li>🟣 <strong>WAGO Mount</strong> - Our kit includes 3 WAGO terminals for wiring mains wires. Print this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/wago_221-413_3x3_vertical_mount.stl">mount</a> to fix the WAGOs onto an extrusion (use 2 M5x10 screws).</li>
+<li>🟣 <strong>Controller Mount</strong> - Our kit ships with the Bigtreetech SKR mini E3; the corresponding PCB mount is <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/skr_mini_e3_mount.stl">skr_mini_e3_mount</a>.</li>
+<li>🟣 <strong>5V PSU Mount</strong> - Our kit requires the 5V switching power supply to be mounted vertically; a custom mount for this purpose can be found <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/rs25_vertical_mount.stl">here</a>.</li>
+<li>🟣 <strong>24V PFC Mount</strong> - EU users may receive the LMF350-23B24UH slim power supply; a mount for this power supply can be found <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/lmf350-23b24uh_mount.stl">here</a>. All other users should use the standard 24V power supply mount parts <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/PS_2020_Mount_x2.stl">here</a> and <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Switchwire/blob/master/STL/Electronics/PS_3030_Mount_x2.stl">here</a>.</li>
+<li>🟣 <strong>LED Splitter Mount</strong> - Our kits ship with LED strips and an LED splitter PCB. Print this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/led_pcb_mount.stl">part</a> to mount the splitter PCB to the side panel.</li>
+</ul>
+<h2 id="stealthburner-toolhead">Stealthburner Toolhead</h2>
+<p>Rev.C kits are designed to work with <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner">Voron Stealthburner</a> toolheads. The kit also includes the <a href="../../../toolboard/nitehawk-sb/index.html">Nitehawk toolboard</a> for easy wiring. Follow the instructions below to ensure you print the correct parts for this kit:</p>
+<ul>
+<li>🟣 <strong>Stealthburner</strong> - This kit works with a full Voron Stealthburner <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/tree/main/STLs/Stealthburner">toolhead</a>. Also bundled is the E3D® Voron Revo. However, check with your vendor on which hotend (if any) is actually shipped. Make sure to use the Voron Revo printhead <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/tree/main/STLs/Stealthburner/Printheads/revo_voron">here</a>.</li>
+<li>🟣 <strong>Clockwork 2</strong> - This kit ships with parts to build a standard Clockwork 2 extruder. Parts for the Clockwork 2 are found <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/tree/main/STLs/Clockwork2.5">here</a>.</li>
+<li>🟣 <strong>Nitehawk Toolboard</strong> - Our kit includes the Nitehawk toolboard, which will work with standard Clockwork 2 parts (or Galileo 2 if you purchased this mod). In particular, you will need the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/blob/master/Stealthburner_Toolhead_PCB/STLs/pcb_spacer.stl">PCB spacer</a> and the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/blob/master/Stealthburner_Toolhead_PCB/STLs/cable_cover_pcb_with_thermistor.stl">toolhead cover</a>.</li>
+<li>🟣 <strong>USB Adapter Mount</strong> - The USB adapter works in conjunction with the Nitehawk toolboard. This <a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-SB/blob/master/STLs/usb_adapter_mount.stl">part</a> works as the mount for the USB adapter. Use 3 M3x10 SHCS screws to install the cover onto the base - the screws thread directly into the plastic.</li>
+</ul>
+<h2 id="touch-panel">Touch Panel</h2>
+<p>Our kits now ship with BigTreeTech 4.3" touch panels. Follow the instructions below to ensure you print the correct parts for this kit:</p>
+<ul>
+<li>🟣 <strong>Grill Front Left</strong> - The front left grill has been modified to mount the touch panel. The part can be obtained <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/Grills/grill_front_left_for_touch_panel.stl">here</a>.</li>
+<li>🟣 <strong>Grill Mid Section</strong> - This modified <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/Grills/front_grill_midsection.stl">front mid-section grill</a> removes the old 12864 LCD mount feature. An optional <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/Grills/front_grill_logo_insert.stl">insert</a> can also be printed and fits into the middle of the grill.</li>
+<li>🟣 <strong>Touch Panel Case</strong> - The touch panel case consists of three parts: the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/TouchPanel/touch_panel_case.stl">case</a>, the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/TouchPanel/touch_panel_mounting_plate.stl">mounting plate</a>, and the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronSW/blob/s1/STLs/TouchPanel/button_cap.stl">button cap</a>.</li>
+<li>🔵 <strong>Steppy Keychain</strong> - Last but not least, your kit comes with the <a class="is-external-link" href="https://github.com/LDOMotors/steppy">Steppy mascot</a> keychain kit; you will need these printable parts.</li>
+</ul>
+</main></div></body>
+</html>

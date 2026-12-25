@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Unicorn Chasing Kit - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/unicorn" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Unicorn Chasing Kit" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/unicorn" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Unicorn Chasing Kit</h1></header><p><img alt="unicorn-chasing-kit.jpg" src="../../_files/rethonance/unicorn-chasing-kit.jpg" width="700"/></p>
+<h2 id="introduction">Introduction</h2>
+<p>The <strong>Unicorn Chasing Kit</strong> is a resonance compensation toolkit centred around two core components: the Rethonance Nozzle, a V6-compatible nozzle with a built-in ADXL345 accelerometer and the Rethonance Hub, a magnetic, bed-mountable board that consolidates connectivity for ADXL sensors, motor thermistors, and a GPIO extension port — all over a single USB connection. Together, they provide a convenient way for users to precisely measure resonance at where it actually matters - the nozzle.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>V6 Compatibility</strong>, the Rethonance Nozzle is compatible with any hotend that accepts V6 hotends.</li>
+<li><strong>USB Klipper connection</strong>, the Rethonance Hub connects to the Raspberry Pi via standard USB connection, making setup easy and quick.</li>
+<li><strong>Dual ADXL ports</strong>, the Rethonance Nub allows for two ADXL boards to be connected simultaneously.</li>
+<li><strong>4X Thermistor ports</strong>, useful for monitoring motor temperature or chamber temperature.</li>
+<li><strong>GPIO extension port</strong>, an extension port that allows users to expand the functionality of the Rethonance Hub.</li>
+</ul>
+<h2 id="system-overview">System Overview</h2>
+<p>The Unicorn Chasing Kit consists of the Rethonance Nozzle and Hub along with related cables. A simplified wiring diagram is shown below:</p>
+<ul>
+<li><strong>Rethonance Nozzle</strong>, This is the nozzle accelerometer that can be screwed on to the hotend.</li>
+<li><strong>Rethonance Hub</strong>, This is a bed mountable board with an onboard STM32G0B1 microcontroller. The hub connects acts as an intermediary between the Rethonance Nozzle and Raspberry Pi. It features two accelerometer ports as well as four thermistor ports and an extension port.</li>
+<li><strong>FFC Cable</strong>, this is a standard FFC flex cable that connects the Rethonance Nozzle to the Hub. The cable is lightweight so as to not affect resonance readings. It is also low cost and easily replaceable if needed.</li>
+<li><strong>USB A to C Cable</strong>, this standard USB cable connects the Rethonance Hub to the Raspberry Pi.</li>
+</ul>
+<p><img alt="system-diagram.png" src="../../_files/rethonance/system-diagram.png" width="700"/></p>
+<h2 id="printed-parts">Printed Parts</h2>
+<p>The Rethonance Hub is designed to be installed on a simple printed mount. The mount allows the hub to be easily placed and removed on the heatbed as needed. The mount includes three magnets that allow it to be latched to the flex plate when in operation. The printed parts are available in here <a class="is-external-link" href="https://github.com/MotorDynamicsLab/Rethonance/tree/master/STLs">https://github.com/MotorDynamicsLab/Rethonance/tree/master/STLs</a>. The CAD file for the Hub is also available on github to allow anyone to design custom mounting solutions. </p>
+<h2 id="klipper-config-files">Klipper Config Files</h2>
+<p>A Klipper Configuation can be found in the Rethonance github repo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/Rethonance/tree/master/Configs">here</a>. Most ports in the configuration file are commented out, remember to enable any port that you want to use. </p>
+<h2 id="hub-port-and-pin-definitions"> Hub Port and Pin Definitions</h2>
+<p><img alt="hub-port-pin-definition.jpg" src="../../_files/rethonance/hub-port-pin-definition.jpg" width="700"/></p>
+<table>
+<thead>
+<tr>
+<th><strong>Device/Port</strong></th>
+<th><strong>PCB Label</strong></th>
+<th><strong>Connector Type</strong></th>
+<th><strong>MCU Pin</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accelerometer Port 1</td>
+<td>ACCEL1</td>
+<td>FFC 0.5mm 8P</td>
+<td>PA1/PA5/PA7/PA6/PB0    (cs/clk/mosi/miso/therm)</td>
+<td>Accelerometer for input shaping. Controlled via hardware (spi1_PA6_PA7_PA5) or software SPI.</td>
+</tr>
+<tr>
+<td>Accelerometer Port 2</td>
+<td>ACCEL2</td>
+<td>FFC 0.5mm 8P</td>
+<td>PB13/PB10/PB11/PB2/PB12  (cs/clk/mosi/miso/therm)</td>
+<td>Accelerometer for input shaping. Controlled via hardware (spi2_PB2_PB11_PB10) or software SPI.</td>
+</tr>
+<tr>
+<td>Thermistor 1</td>
+<td>TH1</td>
+<td>JST-XH 2P</td>
+<td>PA4</td>
+<td>Connect to the thermistor. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>Thermistor 2</td>
+<td>TH2</td>
+<td>JST-XH 2P</td>
+<td>PA0</td>
+<td>Connect to the thermistor. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>Thermistor 3</td>
+<td>TH3</td>
+<td>JST-XH 2P</td>
+<td>PA2</td>
+<td>Connect to the thermistor. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>Thermistor 4</td>
+<td>TH4</td>
+<td>JST-XH 2P</td>
+<td>PA3</td>
+<td>Connect to the thermistor. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>SPI Port</td>
+<td>SPI</td>
+<td>JST-XH 6P</td>
+<td>PB6/PB3/PB5/PB4 (cs/clk/mosi/miso)</td>
+<td>Auxiliary SPI port, for use with any SPI device.</td>
+</tr>
+<tr>
+<td>Extension Port</td>
+<td>EXT</td>
+<td>JST-XH 2x10P</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Activity LED</td>
+<td>ACT</td>
+<td>N/A</td>
+<td>PD0</td>
+<td>A small software controlled onboard LED. Active low.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="accel-port-pinout-and-compatibility">ACCEL Port Pinout and Compatibility</h3>
+<p><img alt="accel-port-pinout.jpg" src="../../_files/rethonance/accel-port-pinout.jpg" width="700"/></p>
+<p>The following pinout is common amongst the Rethonance Hub, Rethonance V6 Nozzle, Rethonance Revo Nozzle, and the original LDO Input Shaper Kit. </p>
+<table>
+<thead>
+<tr>
+<th>Pin #</th>
+<th><strong>Name</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SCK</td>
+<td>SPI clock line</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MOSI</td>
+<td>SPI master out slave in line</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MISO</td>
+<td>SPI master in slave out line</td>
+</tr>
+<tr>
+<td>4</td>
+<td>INT2</td>
+<td>ADXL345 int2 signal</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TH/INT1</td>
+<td>Thermistor / ADXL345 int1 signal*</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CS</td>
+<td>SPI chip select line</td>
+</tr>
+<tr>
+<td>7</td>
+<td>3V3</td>
+<td>3V3 Supply (Supplied by Hub)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GND</td>
+<td>Ground</td>
+</tr>
+</tbody>
+</table>
+<p>*int1 signal is only available in the original LDO input shaper board. Other boards use this pin as a thermistor signal</p>
+<h3 id="ffc-orientation">FFC Orientation</h3>
+<p>The following shows the orientation in which the kit supplied ribbon cable should be inserted:</p>
+<p><img alt="ffc.jpg" src="../../_files/rethonance/ffc.jpg"/></p>
+<p>The FFC connector used in this kit allows you to insert the cable in either orientation (with the blue stiffener facing either up or down). The pinout is designed so that seating the ribbon cable in the wrong orientation will not result in any damage to the electronics. If you use an ribbon cable not supplied by the kit, simply keep trying different orientations until the LED on the Rethonance Nozzle lights up. </p>
+<h3 id="recommended-ffc-cable-specifications">Recommended FFC Cable Specifications</h3>
+<p>The kit provides a 400mm length FFC cable. Follow the below specifications if you need to purchase a new one or a longer cable.</p>
+<table>
+<thead>
+<tr>
+<th colspan="2">FFC Specifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pitch</td>
+<td>0.5mm</td>
+</tr>
+<tr>
+<td>Positions</td>
+<td>8P</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>2 (exposed contacts on opposite sides)*</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>&lt; 1000mm</td>
+</tr>
+</tbody>
+</table>
+<p>*Type 1 FFC cables are also useable, but you will need to insert one end of the cable in a different orientation. Refer to the section above about orientation. </p>
+<h2 id="firmware-setup-and-update">Firmware Setup and Update</h2>
+<p>The firmware for the Rethonance Hub consists of two components: Katapult and Klipper. Katapult is a bootloader designed specifically for Klipper, it ensures that the software on the STM32 MCU boots up smoothly and allows for easy updating of the Klipper firmware. You can learn more about Katapult <a class="is-external-link" href="https://github.com/Arksine/katapult">here</a>. Klipper is the main firmware that runs on the STM32 MCU, you can learn more <a class="is-external-link" href="https://www.klipper3d.org/Installation.html#building-and-flashing-the-micro-controller">here</a>. </p>
+<p>Your Rethonance Hub will come shipped with both Katapult and Klipper installed. Ideally, you will only ever need to occasionally update the Klipper firmware and never have to touch Katapult. If the Katapult bootloader was erased or is not present for any reason, you can check this <a class="is-external-link" href="https://docs.ldomotors.com/en/Toolboard/nitehawk-sb#installing-the-katapult-bootloader">section</a> for instructions on how to reupload Katapult. </p>
+<h3 id="hardware-setup">Hardware Setup</h3>
+<p>No special setup is required for installing either Klipper or Katapult. Rethoance Hub simply needs to be hooked up as it operates normally in your 3D printer. You also need access to the two buttons (RESET and BOOT0) on the board. Also note the position of the ACT LED, which will be important later. Reference the photo below to find the buttons and LEDs.</p>
+<p><img alt="act.jpg" src="../../_files/rethonance/act.jpg" width="700"/></p>
+<h3 id="compiling-klipper-firmware">Compiling Klipper Firmware</h3>
+<p>The following instructions are for compiling and upload new Klipper firmware to your Rethonance Hub. You need to perform these steps if you want to update your klipper firmware to the newest version or if you are doing a fresh install and just uploaded Katapult (see the previous sections). Before compiling the firmware, you will need to have Klipper already installed on your host device (e.g. Raspberry Pi).</p>
+<ul>
+<li>Log on to your Klipper host via SSH, windows users can use <a class="is-external-link" href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">putty</a> or any other SSH client. Mac and Linux users can simply connect with the <code>ssh</code> command in their command line terminal. Run the following commands to open the firmware configuration interface:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/klipper
+make menuconfig
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>In the configurator, Enable extra low-level configuration options, choose STMicroelectronics STM32/STM32G0B1, match the rest of the settings with the screenshot below:</li>
+</ul>
+<p><img alt="" src="../../_files/rethonance/klipper-menuconfig.png" width="700"/></p>
+<ul>
+<li>Most importantly, make sure you set the <code>8KiB  bootloader</code> offset. Otherwise you will erase the Katapult bootloader!</li>
+<li>Enter <code>Q</code> to quit and confirm with <code>Y</code>es when prompted to save. And run the following to generate the firmware file:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">make clean
+make
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>A firmware file called will now be generated and can be located in the directory <code>~/klipper/out</code>. You are now ready to upload this firmware to the Rethonance Hub. The recommended method is uploading via the <code>make flash</code> command.</li>
+</ul>
+<h3 id="uploading-klipper-via-make-flash">Uploading Klipper (via make flash)</h3>
+<ul>
+<li>Run <code>ls /dev/serial/by-id</code> to find the USB ID of your Rethonance Hub. The USB ID should have a format similar to this: <code>usb-Klipper_stm32g0b1xx_1234567890000000-if00</code>.</li>
+<li>Run the following commands. This will install the <code>python</code>, <code>pip</code>, and the <code>pyserial</code> python module if it is not present. You may receive an <code>error: externally managed environment</code> when running the last command. This simply means <code>pyserial</code> has already been installed and you may move on to the next step.</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">sudo apt install python3 python3-pip
+pip install pyserial
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>Run the following commands to upload the firmware to the MCU directly:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/klipper
+sudo service klipper stop
+make flash FLASH_DEVICE=/dev/serial/by-id/&lt;your USB ID&gt;
+sudo service klipper start
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<ul>
+<li>If you encounter any connection issues after flashing the new firmware, reboot your printer. Your frame PCB should now have the newest firmware. If the flashing process failed, you may want to try using the the second method and upload Klipper via Katapult</li>
+</ul>
+<h3 id="uploading-klipper-via-katapult">Uploading Klipper (via Katapult)</h3>
+<p>In this section we will use an alternative method to upload klipper firmware using the Katapult bootloader. If your Rethonance Hub is missing the Katapult bootloader for any reason, you should follow the next section to install it first.</p>
+<ul>
+<li>First we will check and install the Katapult package (if necessary):</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">test -e ~/katapult &amp;&amp; (cd ~/katapult &amp;&amp; git pull) || (cd ~ &amp;&amp; git clone https://github.com/Arksine/katapult) ; cd ~
+</code></pre>
+<ul>
+<li>To upload Klipper, we will use a Python script to communicate with the Katapult bootloader inside of the Rethonance. First, we will first need to setup a Python3 environment. Run the following:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">virtualenv -p python3 ~/katapult-env
+~/katapult-env/bin/pip3 install pyserial
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>This creates a Python 3 environment in the location <code>~/katapult-env/</code> and installs the module <code>pyserial</code> which is required to run the upload script.</li>
+<li>Now we must force the MCU to enter the Katapult bootloader and obtain the USB serial address. Start by quickly double clicking the <strong>RESET</strong> button, you should see the <strong>ACT</strong> light blinking slowly.</li>
+<li>Next run <code>ls /dev/serial/by-id/</code>. You should see something like <code>usb-katapult_rp2040_A1234567898D1234-if00</code>- note that the address contains the word <code>katapult</code>. If not, this means either your Rethonance Hub did not have Katapult installed or you did not enter the Katapult bootloader properly. Copy the address down for the next step, do not exit the bootloader yet.</li>
+<li>Finally run the following but substituting the address with the one you obtained in the previous step. If everything was correct, you should see some write and verification progress followed by <code>Flash Success</code> at the end.</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">~/katapult-env/bin/python3 ~/katapult/scripts/flashtool.py -d /dev/serial/by-id/usb-katapult_rp2040_A1234567898D1234-if00
+</code></pre>
+<ul>
+<li>As a finally verification, run <code>ls /dev/serial/by-id/</code>. you should see a Klipper USB serial address in the form of <code>usb-Klipper_rp2040_E1234567A12D9835-if00</code>.</li>
+</ul>
+<h3 id="installing-the-katapult-bootloader">Installing the Katapult Bootloader</h3>
+<p>In this section we will compile and upload the Katapult Bootloader. Note that your Rethonance Hub normally ships with Katapult pre-installed and you only need to perform the following operations if Katapult was inadvertently overwritten or lost. </p>
+<ul>
+<li>Login to the Raspberry Pi. We will check and download the Katapult package (if necessary):</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">test -e ~/katapult &amp;&amp; (cd ~/katapult &amp;&amp; git pull) || (cd ~ &amp;&amp; git clone https://github.com/Arksine/katapult) ; cd ~
+</code></pre>
+<ul>
+<li>Now we will configure need to configure some options:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/katapult
+make menuconfig
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>This will bring us to the configuration menu. Make sure to set the options as below:</li>
+</ul>
+<p><img alt="" src="../../_files/rethonance/katapult-menuconfig.png" width="700"/></p>
+<ul>
+<li>Enter <code>Q</code> to quit and confirm with <code>Y</code>es when prompted to save. next run the following command to compile and generate the Katapult binary files:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">make clean
+make
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>A binary file called <code>katapult.bin</code> will now be created in the location <code>~/katapult/out/</code>. Our next job is to upload this file into the STM32G0B1 MCU.</li>
+<li>We now need to reboot the MCU into system boot mode. This is done in three steps:</li>
+</ul>
+<ol>
+<li>Press and hold both the <strong>RESET</strong> and <strong>BOOT0</strong> button.</li>
+<li>Release the <strong>RESET</strong> button</li>
+<li>Release the <strong>BOOT0</strong> button</li>
+</ol>
+<ul>
+<li>If done correctly, your Rethonance Hub should now have entered DFU mode. Run the command <code>lsusb</code> to confirm. You should see something like <code>Bus 001 Device 023: ID 0483:df11 STMicroelectronics STM Device in DFU mode</code>. If you did not get the previous output, this means either MCU didn't enter DFU mode or there is a problem with the physical connection between the Raspberry Pi and Rethonance Hub.</li>
+<li>We are now finally ready to upload Katapult. Run following commands:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">sudo apt install dfu-util
+sudo dfu-util -a 0 -s 0x08000000:leave -D ~/katapult/out/katapult.bin
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p> If everything went smoothly, you should now be able to see the <strong>ACT</strong> light located below the <strong>BOOT0</strong> button blink slowly. To double check that Katapult is installed, run <code>ls /dev/serial/by-id</code>. You should see something like: <code>usb-katapult_stm32g0b1xx_A1234567898D1234-if00</code>which is USB serial address of Rethonance Hub running Katapult. A few small details to note here:</p>
+<ol>
+<li>You will only see this address when the Rethonance Hub is in Katapult bootloader mode and <em><strong>not</strong></em> in system boot mode or when the Rethonance Hub is normally running Klipper.</li>
+<li>You can force the Rethonance Hub to enter the Katapult bootloader by quickly double clicking the <strong>RESET</strong> button on the board. The <strong>ACT</strong> light blinks slowly in this mode as previously mentioned.</li>
+<li>You will need enter the Katapult bootloader and the Katapult USB serial address to upload Klipper.</li>
+<li>By following the above instructions, you will have uploaded Katapult but erased all other firmware, including any previously installed Klipper firmware.</li>
+<li>Exit the Katapult bootloader by single pressing the <strong>RESET</strong> button, normally you would enter Klipper firmware. Since you just erased Klipper, you will just re-enter the Katapult bootloader.</li>
+</ol>
+<ul>
+<li>you are now ready to compile and upload Klipper - see the previous section <a class="is-external-link" href="https://docs.ldomotors.com/en/Toolboard/nitehawk-sb#compiling-klipper-firmware">here</a>.</li>
+</ul>
+</main></div></body>
+</html>

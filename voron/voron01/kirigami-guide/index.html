@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Kirigami Installation Guide - LDO Documentation</title>
+<meta content="Guide for installing the kirigrami bed mount into a Voron 0" name="description"/>
+<link href="https://docs.ldomotors.com/voron/voron01/kirigami-guide" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Kirigami Installation Guide" property="og:title"/>
+<meta content="Guide for installing the kirigrami bed mount into a Voron 0" property="og:description"/>
+<meta content="https://docs.ldomotors.com/voron/voron01/kirigami-guide" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Kirigami Installation Guide</h1><p>Guide for installing the kirigrami bed mount into a Voron 0</p></header><h2 id="installation-on-an-existing-v0">Installation on an existing V0</h2>
+<p>Coming Soon</p>
+<h2 id="installation-during-a-v0-build">Installation during a V0 Build</h2>
+<p>Coming Soon</p>
+<h2 id="kirigami-wiring">Kirigami Wiring</h2>
+<h3 id="preparing-the-cable-chain-and-cables">Preparing the Cable Chain and Cables</h3>
+<p>Let us first prepare the cable chain and cables for installation. Note that the cable chain contains two different ends. The longer end can bend both ways, whereas the shorter end can only bend one way. You will want to attach the longer end to the Kirigami bed frame and attach the other shorter end to the printer frame. </p>
+<p><img alt="" src="../../../_files/kirigami/chain-end-locations.jpg"/></p>
+<p>Now detach both ends of the cable chain and install them to their respective locations (You may have already done this by following the official Voron manual). </p>
+<p><img alt="" src="../../../_files/kirigami/chain-end-installed-on-kirigami.jpg"/></p>
+<p>If you didn’t follow the manual and preinstall the chain ends; or if you installed them incorrectly, don’t worry. The Kirigami bed frame makes it very easy to install/uninstall the cable chain. We also provide <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/STLs/Chain_Anchor_Skirt.stl">this mod</a> that provides attachment points for the cable chain inside the skirts. </p>
+<p><img alt="" src="../../../_files/kirigami/cable-chain-skirt-anchor.jpg"/></p>
+<h3 id="checking-the-chain-length">Checking the Chain Length</h3>
+<p>Before proceeding, now is a good time to check the length of the cable chain. Move the kirigami all the way to the top and attach the cable chain to its two ends. Add extra lengths as needed, if the chain is too short. Conversely, you should also check if the chain is too long. No part of the chain should be above the horizontal extrusion, see photo below:</p>
+<p><img alt="" src="../../../_files/kirigami/chain-height-check.jpg"/></p>
+<h3 id="running-the-cables">Running the Cables</h3>
+<p>With the ends detached, we will now run the bed cables through the cable chain. There are three cables: </p>
+<ul>
+<li>Bed thermistor extension cable (included separately in V0 kits)</li>
+<li>Bed heater extension cable (included separately in V0 kits)</li>
+<li>Bed Neopixel cable (included in all kirigami kits)</li>
+</ul>
+<p>Note that both the neopixel and bed thermistor have their plastic connector housing removed on one side, Do <strong>NOT</strong> install the housing yet! This is done so that you can easily run the cables through the cable chain.</p>
+<p><img alt="" src="../../../_files/kirigami/cable-ends-labelled.jpg"/></p>
+<p><img alt="" src="../../../_files/kirigami/chain-ends-labelled.jpg"/></p>
+<p>Note that we have labelled the ends of cables and cable chain with A and B. Our goal is to run the cables through so that all A ends of the cables are at the A end of the cable chain and vice versa. We recommend running the cables in this order: </p>
+<ol>
+<li>Bed heater extension cable</li>
+<li>Bed Neopixel cable</li>
+<li>Bed thermistor extension cable</li>
+</ol>
+<p><img alt="" src="../../../_files/kirigami/a-side-cable-run.jpg"/></p>
+<h3 id="installing-the-connector-housing">Installing the Connector Housing</h3>
+<p>With all the cables run through the cable chain. We can now install the connector housing to the thermistor cable and Neopixel cable:</p>
+<ul>
+<li>There is no polarity for thermistor, so you can install the JST-XH 2pin housing with either polarity.</li>
+<li>For the Neopixel cable, we added colour coded heat shrinks to each wire. The red cable end is 5V, the white cable end is DATA, and black is GND. If you are using an SKR Mini E3 or SKR Pico as the mainboard, you can refer to the following photo to install the housing.</li>
+</ul>
+<p><img alt="" src="../../../_files/kirigami/neopixel-housing-installed.jpg"/></p>
+<h3 id="installing-the-cable-chain-to-the-kirigami-frame">Installing the Cable Chain to the Kirigami Frame</h3>
+<p>We can now attach the chain to the pre-installed chain end on the Kirigami. Next, we will install the cable ends to their respective locations. Refer to the photos below</p>
+<p><img alt="" src="../../../_files/kirigami/chain-cables-installed-to-wago.jpg"/></p>
+<p><img alt="" src="../../../_files/kirigami/kirigami-neopixel-cable-installed.jpg"/></p>
+<p><img alt="" src="../../../_files/kirigami/neopixel-ziptied.jpg"/></p>
+<h3 id="wiring-the-heatbed-to-the-kirigami-frame">Wiring the Heatbed to the Kirigami Frame</h3>
+<p>Finally, we can finish wiring by connecting the heater leads and thermistor of the heatbed to the kirigami frame</p>
+<p><img alt="" src="../../../_files/kirigami/final-wiring.jpg"/></p>
+</main></div></body>
+</html>

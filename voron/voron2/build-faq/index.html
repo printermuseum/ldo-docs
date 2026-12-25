@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO V2.4 Kit Build Notes - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron2/build-faq" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO V2.4 Kit Build Notes" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron2/build-faq" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO V2.4 Kit Build Notes</h1></header><h2 id="build-notes">Build Notes</h2>
+<p>This build note will help identify variations from the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/de7e89de1908e525d6d10eda453298bd9cc83d3b/Manual/Assembly_Manual_2.4r2.pdf">Official Voron V2.4 Assembly Manual</a> as of July 18, 2023, to avoid issues changes to the official manual such as page number changes we recommend using our link to the correct version for these notes. We tried our best to capture all of the changes.  Please let us know of other changes you discover via our channel #ldo_motors on the <a class="is-external-link" href="https://discord.com/channels/460117602945990666/710952853514223617">Voron Discord Server</a>  </p>
+<p><strong>NOTE: Due to the tight tolerances of the extrusions and roll-in t-nuts it is advisable to either test fit before assembly to identify the sides of the extrusions that fits the best or to pre-load the t-nuts into the extrusions.</strong>  </p>
+<p><strong>PAGE 19</strong> The brass M5 Precision Spacer are used in place of the M5 Shim. This will be for all M5 Shims in the guide unless noted.  </p>
+<p><strong>Page 29-30</strong> This is a good time to install the deck supports. The LDO deck panel has a 4mm nominal thickness, use <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Panel_Mounting/deck_support_4mm_x8.stl">deck_support_4mm</a> instead of its 3mm counterpart. </p>
+<p><strong>PAGE 39</strong> Follow the <a href="../wiring-guide-rev-d/index.html#connecting-steppers">Connecting Steppers</a> according to the wiring guide.</p>
+<p><strong>PAGE 54</strong> Remove the protective plastic film from the bed.  After applying the magnetic sheet, carefully trim the holes for mounting the bolts on Page 59.</p>
+<p><strong>PAGE 55</strong> SKIP The heater pad is already pre-applied. For LDO Rev. C or later kits please refer to this section in the <a href="../wiring-guide-rev-c/index.html#wiring-the-bed-heater">V2.4 Rev. C Wiring Guide</a> or the <a href="../wiring-guide-rev-d/index.html#wiring-the-bed-heater">V2.4 Rev. D Wiring Guide</a>.</p>
+<p><strong>PAGE 56</strong> SKIP The heater fuse is already pre-installed</p>
+<p><strong>PAGE 57</strong> Use the M4x6 BHCS that should already be attached to the bed.</p>
+<p><strong>PAGE 59</strong> Use M3x20 SHCS rather than the M3x16 SHCS since the bed and spacers are thicker</p>
+<p><strong>PAGE 88</strong> Do not use the holes on the ends of the rails, use the second ones from the ends</p>
+<p><strong>Page 104</strong> Use the black M5 Washer instead of the M5 Shim cause it looks nicer.</p>
+<p><strong>PAGE 114-116</strong> We recommend completing steps on page 115-116 then use the rubber rail stopper under the Z joints mid rail.  This will allow you to set the Gantry on page 114 on the joints without the need for long zipties.</p>
+<p><strong>PAGE 129-130</strong> If you are building Clockwork 2 double-check that you have the correct X-Carriage and follow the instructions in the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/blob/main/Manual/Assembly_Manual_SB.pdf">Stealthburner manual.</a></p>
+<p><strong>PAGE 143</strong> We recommend you <a href="../wiring-guide-rev-d/index.html#insulating-the-z-probe">insulated the inductive probe</a> prior to installation.</p>
+<p><strong>PAGE 145</strong> SKIP The kit does not use hall effect endstops</p>
+<p><strong>PAGE 146-147</strong> The V2.4r 2 Kit supports the build of the Stealthburner + Clockwork 2. Follow the assembly of <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/blob/main/Manual/Assembly_Manual_SB.pdf">Stealthburner manual</a>  </p>
+<ol>
+<li>For Rev. A and B Kits with one piece Afterburner toolhead PCB follow our <a class="is-external-link" href="https://www.ldomotion.com/p/guide/Voron-Stealthburner-Clockwork-2-LDO-Toolhead-PCB-Revised">guide here.</a></li>
+<li>For Rev. C Kits with the two piece Stealthburner toolhead PCB, follow the <a class="is-external-link" href="https://www.ldomotion.com/p/guide/Voron-Stealthburner-Kit-Revision-C">guide here.</a></li>
+</ol>
+<p><strong>PAGE 149</strong>  The kit wiring differs from the manual please refer to the <a href="../wiring-guide-rev-d/index.html">LDO wiring guide</a>. The kit does not use a 5V PSU.</p>
+<p><strong>PAGE 150</strong> Use the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/beefy_raspberry_bracket.stl">LDO Beefy Raspberry Pi Mount</a>  （Ps: it does not apply for rev D kits）</p>
+<p><strong>PAGE 152</strong> SKIP The kit does not use a 5V PSU</p>
+<p><strong>PAGE 156</strong> Use the 1.0mm AC inlets with integrated switches <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Skirts/power_inlet_IECGS_1mm.stl">plug panel</a>. Please refer to the <a href="../wiring-guide-rev-d/index.html">LDO wiring guide</a>.</p>
+<p><strong>PAGE 158-160</strong> Use the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/nozzle_probe_ldo.stl">LDO Z endstop printed part</a> and PCB. See the <a href="../wiring-guide-rev-a/index.html#wiring-the-z-endstop">wiring guide</a> for your specific printer for details</p>
+<ol>
+<li><strong>PAGE 159</strong> Follow only the installation of the 5mm Shaft</li>
+</ol>
+<p><strong>PAGE 162</strong> SKIP The kit uses the X/Y Endstop PCB board</p>
+<p><strong>PAGE 163</strong> Follow only the step for the XY Endstop board</p>
+<p><strong>PAGE 169</strong> SKIP The kit does not use a support bracket.</p>
+<p><strong>PAGE 170-171</strong> Refer to the <a href="../wiring-guide-rev-d/index.html#preparing-the-mainboard-ldo-voron-leviathan-board">wiring guide</a> for Leviathan and electronics general placement </p>
+<p><strong>PAGE 172</strong> SKIP The kit does not use a 5V PSU</p>
+<p><strong>PAGE 174-178</strong> Follow the instruction in the <a class="is-external-link" href="https://ldomotion.com/p/guide/VORON-Leviathan-V12">LDO guide</a> for configuring the Leviathan controller board</p>
+<p><strong>PAGE 182-183</strong> SKIP The kit uses a combined inlet and other changes. See the wiring guide for your specific printer for details</p>
+<p><strong>PAGE 186-189</strong> SKIP See the <a href="../wiring-guide-rev-d/index.html">wiring guide</a> for details</p>
+<p><strong>PAGE 190</strong> SKIP The kit uses the Leviathan to supply the 5v power for the Raspberry PI. Depending on revision of the kit it maybe either be powered by USB or a PCB power adapter.  </p>
+<p><strong>PAGE 191</strong> Depending on the revision of the kit please refer to the <a href="../wiring-guide-rev-d/index.html">LDO wiring guide</a> and follow the appropriate steps</p>
+<p><strong>PAGE 192-193</strong> SKIP The kit uses different electrical components. See the wiring guide for your specific printer for details</p>
+<p><strong>PAGE 194-195</strong> When running wires in the cable chain, it is important to keep the wires loose.  Pulling the wires tight inside the cable chain will result to excessive wire fatigue and possible pre-mature wire breaks.</p>
+<p><strong>PAGE 196</strong> SKIP The kit uses a toolhead PCB. For the one piece Afterburner toolhead PCB and two piece Stealthburner PCB see the wiring <a href="../wiring-guide-rev-a/index.html#wiring-the-toolhead-pcb">Toolhead PCB section</a> and <a href="../../toolhead-harness/index.html">LDO Toolhead Wiring Kit</a> </p>
+<p><strong>PAGE 205-209</strong> SKIP The kit uses different electrical components. See the wiring guide for your specific printer for details</p>
+<p><strong>PAGE 214-216 &amp; 220-221</strong> Depending on the kit revision the screen instuctions will differ</p>
+<ol>
+<li>For Rev. A please follow the manual</li>
+<li>For Rev C/D please use The BigTreeTech touchscreen, print the mount from <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronTrident/tree/master/STLs/BTT%20Pi%20TFT4.3%20Mount">here</a> and wiring <a href="../wiring-guide-rev-c/index.html#ethernet-and-lcd">here.</a></li>
+</ol>
+<p><strong>PAGE 234</strong> Use the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/z_belt_cover_a_led.stl">alternate Z-belt cover</a> if you routed the LED wires through the Z-motor opening. </p>
+<p><strong>PAGE 250-253 &amp; 256</strong> SKIP Please follow our guide for  <a class="is-external-link" href="https://ldomotion.com/guides/nevermore-v5-duo---v24">Nevermore mod here</a> </p>
+</main></div></body>
+</html>

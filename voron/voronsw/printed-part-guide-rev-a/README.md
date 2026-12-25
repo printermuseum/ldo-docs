@@ -1,0 +1,23 @@
+<!-- Archive copy, not the original page. -->
+> Archive copy of https://docs.ldomotors.com/voron/voronsw/printed-part-guide-rev-a from 2026-12-25. Text and pictures belong to LDO Motors.
+
+# Rev. A Printed Parts Guide (Voron Switchwire Kit) - LDO Documentation
+
+Since printed parts are NOT included with the kit, it is recommended get them from through the [Voron Print It Forward program](https://pif.voron.dev/) if you are unable to print them for yourself.  They will provide the essential parts for a very reasonable cost to get your printer working.
+
+Refer to the **Part Printing Guidelines** section of official [assembly manual](https://github.com/VoronDesign/Voron-Switchwire/blob/master/Manuals/Assembly_Manual_SW.pdf) for general print settings. To obtain the most up to date printed parts files, visit the Voron [Github repository](https://github.com/VoronDesign/Voron-Switchwire). Additionally, refer to the following directions for LDO kit specific options:
+
+* **Cable Chain Parts** - Our cable chains use the same 2 hole configuration as igus cable chains. When printing parts that interface with cable chains, always use the ***igus*** version instead of ***generic*** (e.g. *z\_bearing\_block\_right\_igus* instead of *z\_bearing\_block\_right\_generic*).
+* **grill\_rear\_left** - Our kits ship with 1.2mm AC inlets with integrated switches. We recommend printing [this part](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/Grills/grill_rear_left.stl) instead of the original *grill\_rear\_left or grill\_rear\_left\_filtered.*
+* **3030\_wire\_clip** - We recommend printing about 6-9 of these clips, which come in handy for cable management.
+* **y\_carriage\_drill\_guide** - No need to print this part - our Y carriage comes pre-drilled with the necessary holes.
+* **foot\_tpu** - Rubber compressor feet are provided in the kit, no need to print this part.
+* **heatbed\_terminals\_cover** - We designed an [alternative part](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/heatbed_terminal_cover.stl) that allows for heatbed cables extend both backwards and sideways.
+* **y\_belt\_anchor** - Our printer will use sensorless y homing, print the [*y\_belt\_anchor\_sensorless*](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/y_belt_anchor_sensorless.stl) file instead of the normal *y\_belt\_anchor*.
+* **Toolhead** - RevA kits ship with Phaetus® Dragonfly BMO as standard. However, check with your vendor on which hotend (if any) is actually shipped. The STL files for dragonfly BMO can be found [here](https://github.com/VoronDesign/Voron-Trident/tree/bf77e86d631e2ebdfb915433ab8eb98f0faa2785/STLs/Gantry/X_Axis/X_Carriage/Toolheads/Dragonfly_BMO).
+* **Toolhead PCB** - Our kit includes a slightly modified [hartk toolhead PCB](https://github.com/VoronDesign/Voron-Hardware/tree/master/Afterburner_Toolhead_PCB),  use the [STLs](https://github.com/VoronDesign/Voron-Hardware/tree/master/Afterburner_Toolhead_PCB/STLs) for the toolhead PCB instead of the standard clockwork parts. In particular, you will need the [modified motor mount](https://github.com/VoronDesign/Voron-Hardware/tree/master/Afterburner_Toolhead_PCB/STLs/Clockwork) and [pcb spacer](https://github.com/VoronDesign/Voron-Hardware/blob/master/Afterburner_Toolhead_PCB/STLs/Clockwork/pcb_spacer.stl) (and optionally the [toolhead cover](https://github.com/VoronDesign/Voron-Hardware/blob/master/Afterburner_Toolhead_PCB/STLs/Clockwork/Covers/pcb_cover_stock_afterburner.stl)).
+* **Counterweight Wheel** - Print this optional [wheel](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/counterweight_wheel.stl) and fit it over your counterweight idler bearings to help prevent the kevlar cable from slipping off.
+* **WAGO Mount** - Our kit includes 3 WAGO terminals for wiring mains wires. Print this [mount](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/wago_221-413_3x3_vertical_mount.stl) to fix the WAGOs onto an extrusion (use 2 M5x10 screws).
+* **Breakout PCB Mount** - This [part](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/toolhead_breakout_pcb_mount.stl) works with the toolhead breakout PCB. Use 4 M2x10 self-tapping screws to attach the PCB to the part. Use VHB tape at the base of the mount to attach it to the deck panel.
+* **Controller Mount** - Our kit ships with the Bigtreetech SKR mini e3, the corresponding pcb mount is skr\_mini\_e3\_mount.
+* **LED Splitter Mount** - Our kits ship with LED strips and an LED splitter PCB. print this [part](https://github.com/MotorDynamicsLab/LDOVoronSW/blob/main/STLs/led_pcb_mount.stl) to mount the splitter PCB to the side panel.

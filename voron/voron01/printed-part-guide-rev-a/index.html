@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Printed Parts Guide (V0.1 Kit Rev. A/B/C) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron01/printed-part-guide-rev-a" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Printed Parts Guide (V0.1 Kit Rev. A/B/C)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron01/printed-part-guide-rev-a" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Printed Parts Guide (V0.1 Kit Rev. A/B/C)</h1></header><p>Since printed parts are NOT included with the kit, it is recommended get them from through the <a class="is-external-link" href="https://pif.voron.dev/">Voron Print It Forward program</a> if you are unable to print them for yourself.  They will provide the essential parts for a very reasonable cost to get your printer working.  </p>
+<p>Refer to the <strong>Part Printing Guidelines</strong> section of official <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/Voron0.1/Manuals/Assembly_Manual_0.1.pdf">assembly manual</a> for general print settings. To obtain the most up to date printed parts files, visit the Voron <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0">github repository</a>. Additionally, refer to the following directions for LDO kit specific options:</p>
+<h2 id="colour-coding">Colour Coding</h2>
+<ul>
+<li>Purple - These are not optional and must be printed for our kit to work.</li>
+<li>Blue - These are optional parts/changes that improve fit, appearance, or quality of life.</li>
+</ul>
+<h2 id="printed-parts">Printed Parts </h2>
+<ul>
+<li><strong>Panels</strong> - All tophat panels have the standard 2mm nominal thickness (use standard tophat STLs). All other panels are 3mm nominal thickness (use the For_3mm_Panels\ STL files)</li>
+<li><strong>M2_Nut_Adapter</strong> - This part can be omitted: our kit includes custom machined linear rail nuts, which replace these.</li>
+<li><strong>T8_Nut_Block</strong> - Print the "18mmx24mmOD" Version.</li>
+<li><strong>Thumb_Nut</strong> - This part can be omitted, our kit includs 3 stainless steel thumb nuts (no, not the crappy wing nut kind).</li>
+<li><strong>Strain_Relief_Spacers</strong> - Check the extruder motor you received in the kit, print the shorter (17mm) <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/STLs/Spacers/Strain_Relief_Spacer_36STH17_x2.stl">spacer</a> if you received LDO-36STH17 and longer (20mm) <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/STLs/Spacers/Strain_Relief_Spacer_36STH20_x2.stl">spacer</a> if you received LDO-36STH20.</li>
+<li><strong>Strain_Relief</strong> - A small mod by cmrny is available <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/STLs/Spacers/Strain_Relief_36STHxx.stl">here</a> that provides better support and strain relief for the toolhead cables.</li>
+<li><strong>Power_Inlet</strong> - Our kits ship with 1.2mm AC inlets (1.2mm refers to panel thickness). The standard STL is designed for 1.0mm, which will fit but is slightly loose, you can optionally print <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/STLs/Power_Inlet">this part</a> instead.</li>
+<li><strong>Toolhead</strong> - Our kits ship with Phaetus® Dragonfly BMO as standard. However, check with your vendor on which hotend (if any) is actually shipped. The corresponding STLs are <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/tree/Voron0.1/STLs/Toolheads/Mini_Afterburner/Dragonfly_BMO_Toolhead_DD">here</a>.  Separate partially threaded M3x35 SHCS screws are included for mounting the toolhead.</li>
+<li><strong>No-drop nut mod</strong> - This is a totally optional, but <a class="is-external-link" href="https://github.com/VoronDesign/VoronUsers/tree/master/printer_mods/Zen3D/V0_1515_T-nut/">highly recommened mod</a>. The mod provides a way to place and position nuts within aluminium extrusions securely.</li>
+<li><strong>Split Rear Panel</strong> - Certain Rev C. and all later kits ship with a split rear panel. This allows for users to optionally have an open electronics compartment while keeping the the print chamber fully enclosed. To securely hold the bottom rear panel, remember to print an extra <em>3mm_middle_clip</em> (for a total of 10 instead of 9) and preload an extra nut in the same slot as the filament holder. See here for <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/Images/split_rear_panel_cad.png">concept image</a>.</li>
+<li><strong>Detachable Spool Holder</strong> - This <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/main/STLs/Detachable_Spool_Holder">optional mod</a> enables the arm of the spool holder to be completely detatched and installed in two orientations (extended or collapsed). The collapsed configuration allows easy storage and transportation.</li>
+</ul>
+<h2 id="other-notes">Other Notes</h2>
+<ul>
+<li>After printing the <em>[a]_Mid_Body</em> Part of the toolhead, check the filament path and use the included 2mm drill bit to clean up this path as needed.</li>
+</ul>
+<p>Happy Printing!</p>
+</main></div></body>
+</html>

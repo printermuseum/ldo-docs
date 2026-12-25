@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO V0.1 Kit Wiring Guide (Rev. A/B/C/D) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron01/wiring-guide-rev-a" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO V0.1 Kit Wiring Guide (Rev. A/B/C/D)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron01/wiring-guide-rev-a" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO V0.1 Kit Wiring Guide (Rev. A/B/C/D)</h1></header><p>This guide contains directions for wiring a Voron V0.1 using the pre-cut, pre-terminated cables included in the LDO kit. Currently, these directions are only compatible with a direct-feed toolhead setup (sorry bowden folks!). <strong>Important!</strong> Mains wiring should only be performed by certified personnel trained in local regulations and safety standards. If during any step of this guide, you find the images to be unclear, you can always view the high resolution source files <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/tree/main/Images/WiringGuide">here</a>. </p>
+<h2 id="pre-wired-items">Pre-Wired Items</h2>
+<p>The following items have been soldered to cables for your convenience. In theory, there is no need to solder or crimp anything, unless you wish to add connectors in the middle:</p>
+<ul>
+<li>X, Y, Z endstops</li>
+<li>Print Fan</li>
+<li>Hotend Fan</li>
+</ul>
+<p>The following items should have pre-cut lengths, labels, and crimped connectors:</p>
+<ul>
+<li>Hotend Cartridge</li>
+<li>Hotend Thermistor</li>
+<li>Heatbed (with thermal fuse wired in series)</li>
+<li>Heatbed Thermistor (connector housing not installed so the cables can be run through drag chain)</li>
+</ul>
+<p>The following cables are labelled and crimped with connectors:</p>
+<ul>
+<li>AC to 24V PSU</li>
+<li>24V PSU to 5V PSU</li>
+<li>24V PSU to SKR</li>
+<li>5V PSU to Raspberry Pi
+<ul>
+<li>USB Micro Power Cable (Rev. A/B/C)</li>
+<li>GPIO Power Cable (Rev. D)</li>
+</ul>
+</li>
+</ul>
+<p>Currently, stepper motor cables are <strong>not</strong> pre-cut to length (The extruder motor cable should be just long enough). They are purposely left longer than needed for people with different setups. You may choose to cut them or leave them as is during wiring. </p>
+<h2 id="wiring-the-power-supplies">Wiring The Power Supplies</h2>
+<h3 id="preparing-the-ac-inlet">Preparing The AC Inlet</h3>
+<p>Your kit should include a pre-wired AC inlet. Double check that the wiring correct, the final layout should be as follows:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/inlet-layout.png"/></p>
+<p>Take the inlet cable included in the kit and attach the wires using the above layout as reference. When wired correctly, your live wire will be protected by a fuse, and the switch on the front side of the inlet will operate correctly (lights up when turned on). </p>
+<p><img alt="" src="../../../_files/v01-wire-guide/inletcomplete.jpg"/></p>
+<h3 id="preparing-the-power-supply">Preparing the Power Supply</h3>
+<p>The 24V power supply unit that comes with the kit contains a switch on the side to select between 115V or 230V. <strong>Flick the switch to the correct value</strong> before powering it on! Failing to do so can destroy the power supply!</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/psu4.png"/></p>
+<h3 id="placing-the-power-supplies">Placing The Power Supplies</h3>
+<p>Follow the official manual for how to place the 24V and 5V power supplies. Cut an approximately 16cm long section of PVC wiring duct and place it like this:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/psu1.jpg"/></p>
+<p>Use VHB tape to stick the PVC duct onto the bottom panel</p>
+<p>Let's go over how the power supplies will be wired:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/psu-layout-c.png"/></p>
+<p>Install the AC inlet and complete the wiring of the power supplies, the end result should look something similar to this:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/psu2.jpg"/></p>
+<p>Finally, cover up the PVC duct and PSU.</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/psu3.jpg"/></p>
+<h2 id="wiring-the-electronics">Wiring The Electronics</h2>
+<h3 id="placing-the-controllers">Placing the Controllers</h3>
+<p>First let's place the SKR main board, Raspberry Pi, and the remaining PVC duct. Our layout is slightly different from the official assembly manual:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec-layout.jpg"/></p>
+<p>Make sure to leave enough clearance at the bottom side for the USB cable.</p>
+<h3 id="connecting-to-power">Connecting to Power</h3>
+<p>First, let's connect the power supply, the USB cable, and heatbed cables, the layout is as follows:</p>
+<p>The power connection for the Raspberry Pi has 2 different connections depending on the kit revision. </p>
+<ul>
+<li>Using Micro USB for Rev. A/B/C</li>
+<li>Using GPIO connection Rev. D to the ADXL Pi PCB (ADXL not included)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../../_files/v01-wire-guide/elec1-layout.jpg"/><br/><br/>Rev. A/B/C</td>
+<td><img alt="" src="../../../_files/v01-wire-guide/elec-layout1-revd.png"/><br/><br/>Rev. D</td>
+</tr>
+</tbody>
+</table>
+<p>Orientation for the ADXL Pi PCB (Rev. D):  </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../../_files/adxl-tool/adxl-mount2.jpg"/><br/><br/>Raspberry Pi 3B+</td>
+<td><img alt="" src="../../../_files/adxl-tool/rpizero2w-mounting.png"/><br/><br/>Raspberry Pi Zero 2W</td>
+</tr>
+</tbody>
+</table>
+<p><strong>IMPORTANT: Note the polarity of the screw terminal on the PCB</strong></p>
+<p>The result: (All following example photos will show only the Micro USB power connection for the Raspberry Pi 3B+)</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec1-complete.jpg"/></p>
+<h3 id="y-z-endstops">Y, Z Endstops</h3>
+<p>Now connect the Y and Z Endstops, make sure that you used the cutouts reserved for each respective endstop cable in the panels. </p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec2-layout.jpg"/></p>
+<p>The result:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec2-complete.jpg"/></p>
+<h3 id="toolhead-connections">Toolhead Connections</h3>
+<p>Run the bundle of toolhead cables through the motor panel and straight into the top end of the PVC duct. Our layout will look like this:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec3-layout.jpg"/></p>
+<p>Be especially careful with the hotend fan connection, as it is easy to insert either pin into the wrong place (double check with the manual). The end result should look like this:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec3-complete.jpg"/></p>
+<h3 id="a-b-z-motors">A, B, Z Motors</h3>
+<p>Finally we connect the remaining motor cables. The motor cables are longer than needed, you may choose to cut them or leave them as is (we cut ours). Also don't forget the bowden tube. </p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec4-layout.jpg"/></p>
+<p>After connecting all the wires, you can now cover up the PVC duct. Wiring is now complete!</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/elec4-complete.jpg"/></p>
+<p>Voila!</p>
+<p>Updates:</p>
+<p>Rev C: Removed Bed GND wire</p>
+<p>Rev D: Add GPIO Power Wire and ADXL Pi PCB</p>
+</main></div></body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Voron 2.4 Kit Addendum &amp; Errata - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron2/kit-errata" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Voron 2.4 Kit Addendum &amp; Errata" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron2/kit-errata" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Voron 2.4 Kit Addendum &amp; Errata</h1></header><h2 id="rapido-hotend-considerations">Rapido Hotend Considerations </h2>
+<p>It has been reported that the Rapido hotend (by Phaetus) draws a large amount of current during initial heat-up. If you are using this hotend with our kit, please consider swapping the bed and hotend connections at the Octopus side. Modifications need to be made in order to achieve this:</p>
+<ul>
+<li>Modify the SSR signal cable connector from spade terminal to ferrule.</li>
+<li>Modify the Hotend breakout cable connector from ferrule to spade terminal.</li>
+<li>Connect the SSR signal cable to <strong>HE0/PA2</strong> on the Octopus. Pay attention to polarity: Red is <strong>+</strong> and Black is <strong>-</strong>.</li>
+<li>Connect the Hotend breakout cable to <strong>BED_OUT</strong> on the Octopus. Once again, pay attention to polarity!</li>
+<li>Modify the klipper configuration file, under <code>[extruder]</code> change <code>heater_pin</code> to <strong>PA1</strong> under <code>[heater_bed]</code> change <code>heater_pin</code> to <strong>PA2</strong>.<br/>
+ </li>
+</ul>
+<p><img alt="" src="../../../_files/v2-wire-guide/rapidowiring.png"/></p>
+<h2 id="klicky-probe-rev-a-first-batch">Klicky Probe (Rev. A first Batch)</h2>
+<p>The klicky probe sub kit ships with a pre-crimped cable that connects to the toolhead PCB. The first batch of Rev. A kits shipped with cables that are too short. If you do not plan to use the klicky probe mod, this will not affect you. If you plan to use the klicky probe mod, check the cable length first - it should be around 18cm. If the cable much shorter than 18cm, You received an incorrect length cable. </p>
+<h2 id="build-plate-considerations">Build Plate Considerations</h2>
+<ul>
+<li>Our build plate and bed spacers are both thicker than specified in the BOM. As a result, the M3x16 screws specified in the manual will not work, use M3x20 instead.</li>
+<li>Some of our early kits are missing short M5x6 screws for fastening the build plate to the earth wire. If you cannot find any short M5 screws around, we recommend using a M5x10 and 2 to 3 washers to offset the extra height. Just make sure that the connector comes <strong>into direct contact</strong> with the Aluminium build plate.</li>
+</ul>
+</main></div></body>
+</html>

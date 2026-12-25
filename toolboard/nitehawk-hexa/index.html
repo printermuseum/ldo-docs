@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Nitehawk Hexa - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/toolboard/nitehawk-hexa" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Nitehawk Hexa" property="og:title"/>
+<meta content="https://docs.ldomotors.com/toolboard/nitehawk-hexa" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Nitehawk Hexa</h1></header><p><img alt="nitehawk-hexa-3.jpg" src="../../_files/hexa/nitehawk-hexa-3.jpg" width="1024"/></p>
+<h2 id="introduction">Introduction</h2>
+<p>Nitehawk Hexa is a 6+1 port USB hub adapter purpose-built for USB-based toolboards. It integrates the capabilities of six Nitehawk USB adapters, a USB 2.0 hub, and a 24V power splitter into a single, compact PCB. Nitehawk Hexa is the ideal solution for multi-toolhead 3D printers such as IDEX or toolchanger systems, offering a clean and reliable way to manage power and communication across multiple toolboards.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Convenient wiring</strong>, use a single 24V power cable (included) and standard USB C cable upstream to handle power + traffic of up to 6 downstream toolboards.</li>
+<li><strong>Plug and play</strong>, functions just like a normal USB hub — no additional software, drivers, or configuration required.</li>
+<li><strong>Extra USB-A port</strong>, an extra USB A port downstream allows you to plug in any standard USB device (webcam, flash drive, Arduino etc.)</li>
+<li><strong>30A current rating</strong>, engineered for demanding setups with up to six heated toolheads. Features a high-current screw terminal rated for 30A and dedicated power/ground planes on the PCB to support heavy loads safely.</li>
+<li><strong>Dedicated power protection</strong>, each downstream port includes its own data line protection and a replaceable fuse. The upstream USB-C input is protected by standard USB ESD protection circuitry.</li>
+</ul>
+<h2 id="system-overview">System Overview</h2>
+<p>Nitehawk Hexa system allows you to hook up multiple toolheads with minimal cabling required, as shown in the diagram below:</p>
+<p><img alt="hexa-system-overview-3.jpg" src="../../_files/hexa/hexa-system-overview-3.jpg" width="700"/></p>
+<ul>
+<li>A: Nitehawk Hexa, the Hexa toolboard.</li>
+<li>B: Power Cable, this 24V power cable is included with the Nitehawk Hexa kit and is rated to carry 30A of current.</li>
+<li>C: USB Cable, this is a standard USB-C cable which handles all upstream traffic with the Klipper host (e.g. Raspberry Pi)</li>
+<li>D: Toolboard &amp; Umbilical Cable, connect up to 6 toolboards.</li>
+</ul>
+<h2 id="pcb-port-definitions">PCB &amp; Port Definitions</h2>
+<h3 id="pcbport-diagram">PCB/Port Diagram</h3>
+<p><img alt="hexa-pinout-2.jpg" src="../../_files/hexa/hexa-pinout-2.jpg" width="1024"/></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Device/Port</strong></td>
+<td><strong>PCB Label</strong></td>
+<td><strong>Connector Type</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>Power Input</td>
+<td>+24V/GND</td>
+<td>Screw terminal (M4)</td>
+<td>Power input for the Hexa and all downstream devices. Connect to a power supply that can handle the current required for your downstream devices. SV5.5-4 Spade terminals are recommended for connecting to this port.</td>
+</tr>
+<tr>
+<td>Upstream USB Port</td>
+<td></td>
+<td>USB-C</td>
+<td>This port should be connected to your Klipper host (typically a Raspberry Pi). A standard USB-C to USB-A cable capable of USB2.0 High Speed signal rate should be used.</td>
+</tr>
+<tr>
+<td>Downstream Umbilical Port</td>
+<td>1/2/3/4/5/6</td>
+<td>Microfit 3.0 2x3</td>
+<td>Connects to a Klipper USB toolboard via an umbilical cable. The umbilical cable is typically provided with the toolboard. If making your own cable, be sure to reference the umbilical port pinout. Always de-power your printer before plugging or unplugging any umbilical ports!</td>
+</tr>
+<tr>
+<td>Umbilical Port Fuse</td>
+<td></td>
+<td></td>
+<td>Each umbilical port features its own fuse circuit. Replaceable in case of blown fuse</td>
+</tr>
+<tr>
+<td>USB Activity Light</td>
+<td></td>
+<td></td>
+<td>Flashes when activity is detected on the corresponding downstream port</td>
+</tr>
+<tr>
+<td>Aux USB port</td>
+<td></td>
+<td>USB-A</td>
+<td>Connect any standard USB device to this port (e.g. webcam, flash drive, Arduino). This port contains a resettable fuse.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="umbilical-port-pinout">Umbilical Port Pinout</h3>
+<p><img alt="hexa-umbilical-pinout-1.jpg" src="../../_files/hexa/hexa-umbilical-pinout-1.jpg" width="700"/></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pin #</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Shielding/GND</td>
+<td>Cable shielding or GND can be connected to this pin*</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shielding/GND</td>
+<td>Cable shielding or GND can be connected to this pin</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Shielding/GND</td>
+<td>Cable shielding or GND can be connected to this pin</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D+</td>
+<td>USB Data +</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D-</td>
+<td>USB Data -</td>
+</tr>
+<tr>
+<td>6</td>
+<td>24V</td>
+<td>Outputs 24V power to the toolboard</td>
+</tr>
+</tbody>
+</table>
+<p>*Pins 1, 2, 3 are all interconnected to the same net on the PCB, only one or more of these pins need to be connected to the umbilical cable.</p>
+<h3 id="toolboard-compatibility">Toolboard Compatibility</h3>
+<p>The following toolboards have full plug-and-play compatibility with Nitehawk Hexa and require <strong>no modifications or repinning</strong> of the umbilical cable to work.</p>
+<ul>
+<li>Nitehawk-SB</li>
+<li>Nitehawk-36</li>
+<li>Orbitool 2</li>
+<li>Orbitool 3</li>
+</ul>
+<p>In theory, Hexa will work with any Klipper toolboards using USB communications. However, It is up to the user to make sure the pinout of the umbilical cable matches that of the Hexa. Always double check your pinout and wiring before first powering your devices!</p>
+<h2 id="electrical-specifications">Electrical Specifications</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parameter</strong></td>
+<td><strong>Symbol</strong></td>
+<td><strong>Minimum</strong></td>
+<td><strong>Typical</strong></td>
+<td><strong>Maximum</strong></td>
+<td><strong>Unit</strong></td>
+<td><strong>Comments</strong></td>
+</tr>
+<tr>
+<td>Input Voltage</td>
+<td>V<sub>in</sub></td>
+<td>22</td>
+<td>24</td>
+<td>26</td>
+<td>V</td>
+<td>input voltage at the screw terminal</td>
+</tr>
+<tr>
+<td>Input Current</td>
+<td>I<sub>in</sub></td>
+<td></td>
+<td></td>
+<td>30</td>
+<td>A</td>
+<td>input current at the screw terminal</td>
+</tr>
+<tr>
+<td>Output Voltage (umbilical port)</td>
+<td>V<sub>out</sub></td>
+<td></td>
+<td>=V<sub>in</sub></td>
+<td></td>
+<td>V</td>
+<td>output voltage of each umbilical port</td>
+</tr>
+<tr>
+<td>Output Current (per umbilical port)</td>
+<td>I<sub>out</sub></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>A</td>
+<td>output current of each umbilical port</td>
+</tr>
+<tr>
+<td>Output Voltage (USB-A port)</td>
+<td>V<sub>usb</sub></td>
+<td>4.6</td>
+<td>5</td>
+<td>5.08</td>
+<td>V</td>
+<td>output voltage of the USB-A port</td>
+</tr>
+<tr>
+<td>Output Current (USB-A port)</td>
+<td>I<sub>usb</sub></td>
+<td></td>
+<td></td>
+<td>1.5</td>
+<td>A</td>
+<td>output current of the USB-A port</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>T<sub>env</sub></td>
+<td></td>
+<td></td>
+<td>55*</td>
+<td>°C</td>
+<td>operating ambient temperature</td>
+</tr>
+</tbody>
+</table>
+<p>*It is not recommended to install Nitehawk Hexa in the heated chamber of a 3D printer. </p>
+<h2 id="printed-parts">Printed Parts</h2>
+<h3 id="mounts">Mounts</h3>
+<ul>
+<li><a class="is-external-link" href="https://github.com/MotorDynamicsLab/Nitehawk-Hexa/blob/master/STLs/nitehawk_hexa_basic_mount.stl">Hexa Basic Mount</a>, A basic mount that can be combined with <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Electronics_Bay/pcb_din_clip_x3.stl">PCB DIN clips</a> to install onto DIN rails.</li>
+<li><a class="is-external-link" href="https://github.com/DraftShift/CableManagement/blob/main/STLs/FannyPack/STLs/brackets/main/%5Ba%5D_hexa_bracket_v1.3.stl">StealthChanger FannyPack</a>, A bracket for Hexa is available for a back mounted enclosure and cable management system called <a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/STLs/FannyPack">Fanny Pack</a>.</li>
+</ul>
+<h3 id="designing-your-own-mount">Designing Your Own Mount</h3>
+<p>If you wish to design your own mount, we provide here a CAD outline:</p>
+<p><img alt="" src="../../_files/hexa/pcb-outline.png" width="700"/></p>
+<h2 id="power-cable-wiring">Power Cable Wiring</h2>
+<p>The Hexa Kit includes a power cable with wires and crimp terminals that is specifically rated for up to 30A of continuous current. If you wish to use your own cables, please check the power requirements of all your toolheads combined carefully before proceeding. A simple rule of thumb would be to assume the hotends of all your toolheads are simultaneously on at full power and sum up their current draw. One should also make sure the output terminals on the power supply can handle the max. current draw as well.</p>
+<p><img alt="hexa-cable-closeup.png" src="../../_files/hexa/hexa-cable-closeup.png" width="512"/></p>
+<p>Improper sizing of the the wiring and crimp terminals can result in voltage drops at the Hexa and excessive heating (or melting!) of the power cable. </p>
+<h2 id="fuse-replacement">Fuse Replacement</h2>
+<p>The fuses used in for each downstream port are 2-SMD square end block type with 5A current rating. Replacements can be found in the following sources: </p>
+<ul>
+<li><a class="is-external-link" href="https://www.digikey.com/en/products/detail/littelfuse-inc/0452005-MRL/700842">Digikey</a></li>
+<li><a class="is-external-link" href="https://www.lcsc.com/product-detail/Disposable-fuses_Littelfuse-0452005-MRL_C66503.html">LCSC</a></li>
+<li><a class="is-external-link" href="https://www.mouser.com/ProductDetail/Littelfuse/0452005.MRL?qs=YKoktUZms5L7WyjElTw5Yw%3D%3D">Mouser</a></li>
+</ul>
+</main></div></body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LCP300-24D5 - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/psu/lcp300-24d5" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LCP300-24D5" property="og:title"/>
+<meta content="https://docs.ldomotors.com/psu/lcp300-24d5" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LCP300-24D5</h1></header><h2 id="description">Description</h2>
+<p>The LCP300-24D5 is a compact, fully enclosed 300W dual-output power supply for 3D printing applications. Featuring power factor correction and gallium nitride technology, the LCP300-24D5 provides 24V and 5V outputs with an efficiency of over 90%.</p>
+<p><img alt="lcp300-24d5-web01.jpg" src="../../_files/psu/lcp300-24d5-web01.jpg" width="768"/></p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Dual output voltage: 24VDC (x3) and 5VDC (x1)</li>
+<li>Highly compact (120×95×35mm) and fully enclosed</li>
+<li>GaN technology with PFC and efficiency of up to 91%</li>
+<li>Overload, overvoltage, and temperature protection</li>
+<li>Wide AC input range: 100-240VAC</li>
+<li>Dual AC input terminals, supporting AC parallel connection</li>
+</ul>
+<h2 id="model-breakdown">Model Breakdown</h2>
+<p><img alt="lcp300-24d5-modelbreakout.jpg" src="../../_files/psu/lcp300-24d5-modelbreakout.jpg" width="512"/></p>
+<h2 id="electrical-specifications">Electrical Specifications</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Specification</th>
+<th>5V</th>
+<th>24V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="7"><strong>Output</strong></td>
+<td>Max Current</td>
+<td>5A</td>
+<td>11.45A</td>
+</tr>
+<tr>
+<td>Max Power</td>
+<td>25W</td>
+<td>300W</td>
+</tr>
+<tr>
+<td>Ripple &amp; Noise (Max)<sup>2</sup></td>
+<td>150mVp-p</td>
+<td>360mVp-p</td>
+</tr>
+<tr>
+<td>Line Regulation</td>
+<td>±1%</td>
+<td>±1%</td>
+</tr>
+<tr>
+<td>Load Regulation</td>
+<td>±5%</td>
+<td>±2%</td>
+</tr>
+<tr>
+<td>Start-up / Rise Time<sup>3</sup></td>
+<td colspan="2">3000ms/115VAC，≤100ms/220VAC</td>
+</tr>
+<tr>
+<td>Hold-up Time<sup>4</sup></td>
+<td colspan="2">≥8.3ms at full load</td>
+</tr>
+<tr>
+<td rowspan="7"><strong>Input</strong></td>
+<td>Voltage Range</td>
+<td colspan="2">100 - 240VAC</td>
+</tr>
+<tr>
+<td>Frequency Range</td>
+<td colspan="2">50-60Hz</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td colspan="2">≥91%</td>
+</tr>
+<tr>
+<td>AC Current</td>
+<td colspan="2">3.5A/115VAC  2A/230VAC</td>
+</tr>
+<tr>
+<td>Inrush Current</td>
+<td colspan="2">≤50A/220VAC cold start</td>
+</tr>
+<tr>
+<td>Leakage Current</td>
+<td colspan="2">≤0.75mA, 240VAC/50Hz</td>
+</tr>
+<tr>
+<td>L/N Terminal Current<sup>5</sup></td>
+<td colspan="2">12A Max</td>
+</tr>
+<tr>
+<td rowspan="6"><strong>Protection Features</strong></td>
+<td>Overload Protection</td>
+<td colspan="2">≥110% of rated output power</td>
+</tr>
+<tr>
+<td></td>
+<td colspan="2">5.2-6A (5V), 13-17A (24V), output voltage shuts off; recovers automatically after fault removal</td>
+</tr>
+<tr>
+<td>Overvoltage Protection</td>
+<td colspan="2">≥135% of rated output voltage</td>
+</tr>
+<tr>
+<td></td>
+<td colspan="2">Output voltage shuts off; recovers automatically after fault removal</td>
+</tr>
+<tr>
+<td>Temperature Protection</td>
+<td colspan="2">When enclosure surface temperature exceeds 110°C</td>
+</tr>
+<tr>
+<td></td>
+<td colspan="2">Output voltage stops until temperature drops below 80°C</td>
+</tr>
+<tr>
+<td rowspan="4"><strong>Environmental Conditions</strong></td>
+<td>Operating Temperature</td>
+<td colspan="2">-20~40℃</td>
+</tr>
+<tr>
+<td>Operating Humidity</td>
+<td colspan="2">10~90%</td>
+</tr>
+<tr>
+<td>Storage Temperature &amp; Humidity</td>
+<td colspan="2">-30~85℃/ 5~90%</td>
+</tr>
+<tr>
+<td>Vibration</td>
+<td colspan="2">10-500Hz, 2G, 10 minutes/cycle, 60 minutes in each X, Y, and Z direction</td>
+</tr>
+<tr>
+<td rowspan="7"><strong>Safety &amp; Compliance</strong></td>
+<td>High Voltage Resistance</td>
+<td colspan="2">2.5KVAC</td>
+</tr>
+<tr>
+<td>Insulation Resistance</td>
+<td colspan="2">≥100MΩ</td>
+</tr>
+<tr>
+<td>EMC Immunity</td>
+<td colspan="2">Compliant with EN/IEC: EN55032, EN55035</td>
+</tr>
+<tr>
+<td>Harmonic Standards</td>
+<td colspan="2">Compliant with IEC61000-3-2, IEC61000-3-3</td>
+</tr>
+<tr>
+<td>LVD</td>
+<td colspan="2">Compliant with EN IEC 62368-1</td>
+</tr>
+<tr>
+<td>FCC</td>
+<td colspan="2">Compliant with FCC 47 CFR Part 15 Subpart B<br/>ANSI C63.4:2014</td>
+</tr>
+<tr>
+<td>WEEE</td>
+<td colspan="2">Compliant with Directive 2012/19/EU</td>
+</tr>
+<tr>
+<td rowspan="3"><strong>Others</strong></td>
+<td>Dimensions</td>
+<td colspan="2">120.0mm (L) * 95.0 mm (W) * 35.0 mm (H)</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td colspan="2">132x105x39mm</td>
+</tr>
+<tr>
+<td>MTBF</td>
+<td colspan="2">50000h (25℃)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes</strong></p>
+<ol>
+<li>
+<p>Unless otherwise specified, all specifications are measured under 230VAC input, rated load, and 25°C ambient temperature.</p>
+</li>
+<li>
+<p>Ripple and noise measurement: Measured at the end of the output cable, with a 0.1μF ceramic capacitor and a 47μF electrolytic capacitor.</p>
+</li>
+<li>
+<p>Start-up time: The time from when power is applied to the input until the output voltage rises to 90% of its rated value. Rise time: The time required for the power supply to reach its rated output value from a no-power state.</p>
+</li>
+<li>
+<p>Hold-up time: The duration from when the AC input is cut off to when the output drops below 5% of the standard value.</p>
+</li>
+<li>
+<p>L/N terminal current: Refers to AC voltage interface, where a single input is used to distribute one output. The maximum current the AC voltage interface can withstand is 12A.</p>
+</li>
+</ol>
+<h2 id="wiring-connections">Wiring &amp; Connections</h2>
+<h3 id="ac-mains-input">AC (Mains) Input</h3>
+<p>The LCP300-24D5 accepts a wide input range from 100-240VAC. No input voltage selection switch required. </p>
+<p>The LCP300-24D5 features dual AC input terminals. Each terminal is capable of carrying currents of up to 12A. This allows for additional AC loads to be daisy chained through the power supply, greatly simplifying wiring. </p>
+<p>The input connectors use M3 barrier terminals. SV2-3 or equivalent fork spade terminals are recommended for wiring.</p>
+<p><img alt="ac-input-e.jpg" src="../../_files/psu/ac-input-e.jpg" width="768"/></p>
+<h3 id="output-terminals">Output Terminals</h3>
+<p>The LCP300-24D5 features three 24VDC output terminals and a single 5VDC output. The 5V output is generated using an internal step-down buck converter from the 24V rail.</p>
+<p>A total combined output of 300W is possible. However, at maximum output, the power supply can become significantly hot, and external airflow directed at the casing is recommended in this situation.</p>
+<p>The output connectors use standard screw terminals. While bare stripped wires can be used, it is highly recommended to use ferrules. Ferrules up to size VE1508 can be used.</p>
+<p><img alt="output-terminals-01.jpg" src="../../_files/psu/output-terminals-01.jpg" width="768"/></p>
+<h2 id="drawings-and-dimensions">Drawings and Dimensions</h2>
+<p>A 3D CAD model is provided <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOPowerSupply/tree/master/LCP300-24D5/CAD">here</a>.</p>
+<p><img alt="" src="../../_files/%E7%94%B5%E6%BA%90%E5%B0%BA%E5%AF%B82.jpg" width="768"/></p>
+</main></div></body>
+</html>

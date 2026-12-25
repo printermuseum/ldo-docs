@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Thermistors for Klipper - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/guides/klipper-thermistor" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Thermistors for Klipper" property="og:title"/>
+<meta content="https://docs.ldomotors.com/guides/klipper-thermistor" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Thermistors for Klipper</h1></header><p>The following page details tips and tricks for configuring common thermistors in Klipper:</p>
+<p>The product photos are for reference only, please first rely on the packaging of the thermistor for proper identification.  </p>
+<h2 id="ntc100k-b3950">NTC100K B3950</h2>
+<p>One of the most prolific thermistors used. If you are using one of these thermistors, we recommend using the following custom profile:</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">[thermistor Trianglelab-NTC100K-B3950]
+temperature1: 25
+resistance1: 103180
+temperature2: 150
+resistance2: 1366.2
+temperature3: 250
+resistance3: 168.6
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>For more information, see this <a class="is-external-link" href="https://github.com/Klipper3d/klipper/issues/4054#issuecomment-830721715">github discussion</a>. </p>
+<h2 id="semitec-104nt-4-r025h42g">Semitec 104NT-4-R025H42G</h2>
+<p>This is the default thermistor profile from Klipper which is now included with the latest version. A custom profile is <strong>NOT</strong> required.  The information here is just for your reference. The datasheet can be found <a class="is-external-link" href="https://atcsemitec.co.uk/wp-content/uploads/2019/01/Semitec-NT-4-Glass-NTC-Thermistor.pdf">here</a>.</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">[thermistor ATC Semitec 104NT-4-R025H42G]
+temperature1: 25
+resistance1: 100000
+temperature2: 160
+resistance2: 1074
+temperature3: 300
+resistance3: 82.78
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="cmfb103f3950fant">CMFB103F3950FANT</h2>
+<p>In our Toolhead PCBs, we use an NTC10K SMT thermistor. The datasheet can be found <a href="../../_files/klipper-thermistor/cmfb103f3950fant.pdf">here</a>.</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">[thermistor CMFB103F3950FANT]
+temperature1: 0.0
+resistance1: 32116.0
+temperature2: 40.0
+resistance2: 5309.0
+temperature3: 80.0
+resistance3: 1228.0
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+</main></div></body>
+</html>

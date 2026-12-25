@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO V0.1-S1 Kit Wiring Guide (Rev. E) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron01/wiring-guide-rev-e" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO V0.1-S1 Kit Wiring Guide (Rev. E)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron01/wiring-guide-rev-e" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO V0.1-S1 Kit Wiring Guide (Rev. E)</h1></header><p>This guide contains directions for wiring up a Voron 0S1 using the pre-made cables included in the LDO kit. <strong>Important!</strong> Mains wiring should only be performed by certified personnel trained in local regulations and safety standards. If during any step of this guide, you find the images to be unclear, you can always view the high resolution source files <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/tree/main/Images/WiringGuide">here</a>. </p>
+<h2 id="wiring-the-kirigami-bed">Wiring The Kirigami Bed</h2>
+<p>The V0S1 kit includes a Kirigami bed mount as well as necessary cables to conveniently install or remove the heated bed. The Kirigami kit also includes a neopixel front light that provides controllable RGB lighting. Follow the guide <a href="../kirigami-guide/index.html#kirigami-wiring">here</a> for wiring up the Kirigami heated bed. </p>
+<h2 id="wiring-the-picobilical-toolhead-pcb">Wiring the Picobilical Toolhead PCB</h2>
+<p>The toolhead can be wired up as soon as you finish assembling it. The following diagram shows the approximate wiring path you can use for routing each of the toolhead components. </p>
+<ul>
+<li>Note the labelled ADXL port - this port is used for input shaping but should be left unplugged except for when you need to perform <a href="../../../guides/adxl-tool/index.html">input shaper tuning</a>.</li>
+<li>If you find the E motor cable to be too long: make sure that the motor wire is oriented upwards, the motor can then be wrapped around from the left or right side of the motor body before being plugged in.</li>
+<li>The 14pin umbilical cable can be plugged in at the very end of the printer build. It can also be unplugged any time you need to perform maintenance on the toolhead. But make sure to <strong>unpower the printer</strong> first!</li>
+</ul>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/picobilical-toolhead-mapping.png"/></p>
+<h2 id="wiring-the-deck-panel">Wiring The Deck Panel</h2>
+<h3 id="preparing-the-ac-inlet">Preparing The AC Inlet</h3>
+<p>Your kit should include a pre-wired AC inlet. Double check that the wiring correct, the final layout should be as follows:</p>
+<p><img alt="" src="../../../_files/v01-wire-guide/inlet-layout.png"/></p>
+<p>Take the inlet cable included in the kit and attach the wires using the above layout as reference. When wired correctly, your live wire will be protected by a fuse, and the switch on the front side of the inlet will operate correctly (lights up when switched on). </p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/inlet-plugged.jpg"/></p>
+<h3 id="preparing-the-power-supply">Preparing the Power Supply</h3>
+<p>Your kit includes a compact 24V 200W power supply unit. Check for a switch on the side of the power supply to select between 115V or 230V. <strong>Flick the switch to the correct value</strong> before powering it on! Failing to do so can destroy the power supply! If you received a power supply with Power Factor Correction (PFC, model #LMF200-23B24), then there is no switch to worry about.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/psu-switch.jpg"/></p>
+<h3 id="placing-the-power-supply">Placing the Power Supply</h3>
+<p>Add a few strips of VHB tape to the underside of the 24V power supply. Place the power supply and wire duct in the location shown below while keeping mind of these points:</p>
+<ul>
+<li>Make sure to leave a small gap of about 20mm between the front extrusion and the deck panel - this is to provide clearance for a display.</li>
+<li>You still need leave a small gap of 5mm between the Z motor and Power Supply so that cables can be run between them.</li>
+<li>There will not be enough space for the wire duct to be placed between the power supply and Z motor, so you need to cut two 9cm segments and trim them diagonally at the ends as shown in the photo.</li>
+</ul>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s01-mapping.png"/></p>
+<h3 id="mains-wiring">Mains Wiring</h3>
+<p>We will now connect the AC inlet to the 24V power supply. Refer to the following diagram and table:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td><strong>Cable Label</strong></td>
+<td><strong>Cable Colour</strong></td>
+<td><strong>PSU Terminal</strong></td>
+</tr>
+<tr>
+<td>Live</td>
+<td>L</td>
+<td>Brown</td>
+<td>AC(L)</td>
+</tr>
+<tr>
+<td>Neutral</td>
+<td>N</td>
+<td>Blue</td>
+<td>AC(N)</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td>PE</td>
+<td>Green &amp; Yellow</td>
+<td>⏚</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s02-mapping.png"/></p>
+<p>After finishing, check your work by comparing it with the high resolution photo <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/blob/main/Images/WiringGuide/S1/s02_ac_wiring.jpg">here</a>. </p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s02-ac-wiring.jpg"/></p>
+<h3 id="check-point-1">Check Point #1</h3>
+<p>Before moving on to the next step, let us check the mains wiring. Incorrect wiring of AC/mains can be dangerous - therefore, always <strong>double check</strong> your work, and then <strong>triple check</strong> it once more:</p>
+<ol>
+<li>Remember to check everything without the power cable plugged into the inlet!</li>
+<li>Use the multimeter to check continuity between Live, Neutral, Earth - they should <em><strong>not be shorted</strong></em> with each other.</li>
+<li>Check again that the power supply voltage input switch (if applicable) is set to the correct value: 115V vs 230V</li>
+<li>After checking all of the above, plug in the power cable and switch on the inlet: The power supply should turn on and it's LED should light up.</li>
+<li>Switch off the inlet and remove the plug, we can now move on to the next step.</li>
+</ol>
+<h3 id="finishing-off-below-deck-wiring">Finishing Off Below Deck Wiring</h3>
+<p>In this step, we will finish wiring and routing the remaining cables below the deck panel. Follow the diagram below to route the cables.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s04-mapping.png"/></p>
+<p>Pay close attention to the polarity of the 24V power cables - <em><strong>incorrect polarity can damage your PCBs.</strong></em> Compare your work with the close up below:</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/24v-psu-closeup.jpg"/></p>
+<p>The heatbed cables can be alternatively routed from the right side of the stepper motor. As shown in the photo below.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s04-deck-z-out.jpg"/></p>
+<p>Once you are done, cover up the wire ducts. Now you have completed the deck panel wiring!</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s05-underdeck-finish.jpg"/></p>
+<h2 id="wiring-the-back-panel">Wiring the back Panel</h2>
+<h3 id="preparing-the-skr-pico">Preparing the SKR Pico</h3>
+<p>The SKR Pico has the same hole pattern as a full size Raspberry Pi, so use the printed Raspberry Pi mount on the Pico. If you plan to run <a class="is-external-link" href="https://docs.vorondesign.com/community/howto/clee/sensorless_xy_homing.html">sensorless homing</a>, then add a jumper to the corresponding <em>DIAG</em> header. Otherwise, remove any other jumper on the PCB. It is also good practice to mark the positive terminals on the PCB with red markers - this might help you avoid any polarity mistakes later when making connections. </p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/skr-pico-prep.jpg"/></p>
+<h3 id="preparing-the-raspberry-pi">Preparing the Raspberry Pi</h3>
+<p>If your kit includes a Raspberry Pi Zero 2W, it will have come with a USB expander PCB. Print <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron01/blob/main/STLs/RPi_Zero_USB_Expander_Mount.stl">this mount</a> designed specfically for the USB expander, there are two holes which accept M2x10 self tapping screws and two others that are screwed in using the brass standoffs (remove the nuts underneath).</p>
+<p>Install the Raspberry Pi onto the USB expander using the four M2.5x4 screws provided - the Rpi will automatically be connected to the USB expander via pogo pins. </p>
+<p>Stick the provided copper heatsink onto the main processor. Finally, add the input shaper pi hat to the Raspberry Pi header. Note that the positive power terminal on the pi hat is marked red.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/rpi-z2w-prep.jpg"/></p>
+<h3 id="preparing-the-picobilical">Preparing the Picobilical</h3>
+<p>The Picobilical Frame PCB has an RP2040 microcontroller that should be pre-flashed with klipper firmware. If your picobilical was not flashed, or needs to be re-flashed with newer firmware, check <a href="../../voron02/picobilical/index.html#compiling-and-uploading-firmware">here</a>. </p>
+<ul>
+<li>Install the fan voltage jumpers corresponding to the rated voltage of your hotend (HEF) and part fans (PCF). In the photo shown below, the hotend fan is set to 5V while the part fan is set to 24V.</li>
+<li>Note the 2 pin header circled in red - it should <strong>not</strong> be populated with a jumper unless you neeed to flash the board using the UF2 bootloader mode.</li>
+</ul>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/picobilical-hef-5v-usb-jumper-labelled.jpg"/></p>
+<h3 id="pcb-placement">PCB Placement</h3>
+<p>Now we can place the major components behind the back panel:</p>
+<ol>
+<li>First take the remaining length of wire duct and place it in the center of the back panel. Note that the length of the wire duct is not long enough to span the entire height of the panel - this is on purpose, you want to leave some clearance at the top and bottom of the wire ducts.</li>
+<li>Place the Raspberry Pi to the left of the wire duct. Note the clearances in the diagram below. If you have a full size Raspberry Pi rather than the Raspberry Pi Zero shown in the photo, make sure to orient the RPi so that the USB ports face downwards.</li>
+<li>Place the SKR Pico to the right of the wire duct. Again, note the clearances in the diagram.</li>
+</ol>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s06-mapping.png"/></p>
+<h3 id="skr-pico-connections-1">SKR Pico Connections #1</h3>
+<p>In this step we will start hooking up connections to the SKR Pico. We'll start by connecting the cables that were previously routed from the bottom. Check the port diagram of the SKR Pico <a class="is-external-link" href="https://github.com/bigtreetech/SKR-Pico/blob/master/Hardware/BTT%20SKR%20Pico%20V1.0-PIN.pdf">here</a>. </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cable</strong></td>
+<td><strong>SKR Pico Port Name</strong></td>
+<td><strong>Notes</strong></td>
+</tr>
+<tr>
+<td>BED TH</td>
+<td>THB</td>
+<td>The thermistor cable has no polarity</td>
+</tr>
+<tr>
+<td>BED RGB</td>
+<td>RGB</td>
+<td>Check how to install the plastic housing <a href="../kirigami-guide/index.html#installing-the-connector-housing">here</a></td>
+</tr>
+<tr>
+<td>BED HEAT</td>
+<td>HE</td>
+<td>The bed heat cable has no polarity</td>
+</tr>
+<tr>
+<td>24V IN</td>
+<td>POWER</td>
+<td>Double check the polarity! Red is the positive side.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s07-mapping.png"/></p>
+<p>The result looks like this.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s07-skr-wiring.jpg"/></p>
+<h3 id="skr-pico-connections-2">SKR Pico Connections #2</h3>
+<p>In this step, we will connect the stepper motors and endstops to the SKR Pico. Refer to the table and diagram below.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cable</strong></td>
+<td><strong>SKR Pico Port Name</strong></td>
+<td><strong>Notes</strong></td>
+</tr>
+<tr>
+<td>A STEPPER</td>
+<td>Y (STEPPER)</td>
+<td></td>
+</tr>
+<tr>
+<td>B STEPPER</td>
+<td>X (STEPPER)</td>
+<td></td>
+</tr>
+<tr>
+<td>Z STEPPER</td>
+<td>Z1 (STEPPER)</td>
+<td></td>
+</tr>
+<tr>
+<td>ENDSTOP Y</td>
+<td>Y-STOP</td>
+<td></td>
+</tr>
+<tr>
+<td>ENDSTOP Z</td>
+<td>Z-STOP</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s09-mapping.png"/></p>
+<p>The result looks like this.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s09-endstops.jpg"/></p>
+<h3 id="installing-the-picobilical">Installing the Picobilical</h3>
+<p>In this step, we will install and connect the Picobilical Frame PCB. Before installing the Picobilical Frame PCB, we recommend connecting the cables first as the screw terminals are harder to access after the PCB is installed. It is also easier to check for polarity mistakes before the PCB is installed. </p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/picobilical-prewire.jpg"/></p>
+<p>With the cables pre-attached, install the Picobilical Frame PCB where the acrylic motor panel usually goes. Don't forget to print and install the PCB <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDO-Picobilical/blob/master/STLs/frame_cover_plate.stl">cover plate</a>! Route the cables according to the diagram below.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s10-mapping.png"/></p>
+<p>The result looks like this.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s10-picobilical.jpg"/></p>
+<h3 id="installing-the-usb-cables">Installing The USB Cables</h3>
+<p>In this step we will, connect the USB data cables from the Picobilical and SKR Pico to the Raspberry Pi. If you chose to install the bottom PCB fan mount, we will now install the fan as well.</p>
+<ul>
+<li>The USB cables for both PCBs can be plugged into any USB port of the Raspberry Pi.</li>
+<li>If you use a 24V fan, plug it directly into FAN3. If you are using a 5V fan, plug the negative fan pin into the FAN3 port and the positive fan pin into one of the 5V pins of the SKR Pico (the 5pin connector beside FAN1 has two 5V pins).</li>
+<li>If you have a 5V fan from an old LDO V0.1 kit, it will already have a split two connector setup that will work, no modifications needed!</li>
+</ul>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s12-mapping.png"/></p>
+<p>The result looks like this.</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s12-usb.jpg"/></p>
+<h3 id="finish-line">Finish Line</h3>
+<p>Congratulations! Insert the Umbilical cable from the Toolhead PCB to the Picobilical Frame PCB, cover up the wire duct, and now you are done!</p>
+<p><img alt="" src="../../../_files/v0s1-wire-guide/s13-toolhead-final.jpg"/></p>
+</main></div></body>
+</html>

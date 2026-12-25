@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Picobilical PCB Kit - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron02/picobilical" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Picobilical PCB Kit" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron02/picobilical" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Picobilical PCB Kit</h1></header><h2 id="features">Features</h2>
+<p>The Picobilical by LDO is a mod designed specifically for the Voron 0 printers. The Picobilical is based on <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/tree/master/V0-Umbilical">V0-Umbilical</a> by timmit99 and retains its original advantages while introducing new features: </p>
+<blockquote>
+<p><strong>NOTE: Soft Reboots of the Raspberry Pi will cause the Picobilical to disconnect and only a hard reset/power cycle will restore the connection.</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>Do not mix up Klipper configuration files, doing so may cause unintentional damage to your PCB or 3D printer. Use the Picobilical configuration files</strong> <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDO-Picobilical/tree/master/Klipper_Configs"><strong>here</strong></a>.</p>
+</blockquote>
+<ul>
+<li>Rear mounted toolhead PCB simplifies toolhead wiring.</li>
+<li>The umbilical cable can be easily detatched from the toolhead - allowing the toolhead to be completely decoupled during maintenance.</li>
+<li>On-board RP2040 microcontroller frees up ports in the main controller while greatly simplifying wiring.</li>
+<li>Integrated 24V to 5V buck converter with max 5A output eliminates the need for an external 5V buck converter for the Raspberry Pi.</li>
+<li>Two independent neopixel ports.</li>
+<li>Selectable supply voltage (24V or 5V) for part fan and hotend fan.</li>
+<li>On-board thermistor for chamber temperature monitoring.</li>
+<li>Optional filament sensor input.</li>
+</ul>
+<h2 id="overview">Overview</h2>
+<p>The Picobilical is composed of the Toolhead PCB, Frame PCB, and Umbilical Cable - which connects the two PCBs. </p>
+<ul>
+<li>The Toolhead PCB is a simple PCB that receives all the electrical connections on the printer toolhead and combines them into a single 14pin umbilical connector.</li>
+<li>The Umbilical Cable connects the Toolhead PCB to the Frame PCB.</li>
+<li>The Frame PCB is a secondary controller that processes all the signals from the toolhead PCB and communicates directly with the Klipper Host on the Raspberry Pi. This design simplifies electrical wiring because no connections need to be made to the main controller (except for the extruder motor). An additional benefit is that many ports on the main controller are now freed up, and can be used for other mods.</li>
+<li>The Toolhead PCB connection to the <a href="../../../guides/adxl-tool/index.html">Input Shaper</a> uses the included ribbon cable (not shown in the diagram).  This connection is temporary when performing input shaping, the Umbilical Cable is not used for input shaping.</li>
+</ul>
+<p><img alt="" src="../../../_files/pico-umbilical/picobilical-block-diagram.png" width="400"/></p>
+<h2 id="compiling-and-uploading-firmware">Compiling and Uploading Firmware</h2>
+<p>The Frame PCB contains an RP2040 microcontroller that communicates directly with the klipper host on the Raspberry Pi. In order to acheive this, an appropriate firmware needs to be uploaded to the Frame PCB. </p>
+<h3 id="compiling-the-firmware">Compiling the firmware</h3>
+<ul>
+<li>Before compiling the firmware, you will need to have klipper already installed on your Raspberry Pi.</li>
+<li>Login to the Raspberry Pi and run the following commands to open the firmware configuration interface:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/klipper
+make menuconfig
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p> In the configurator, Enable extra low-level configuration options, choose Raspberry Pi RP2040, and USB Communication interface:</p>
+<p><img alt="" src="../../../_files/pico-umbilical/klipper-firmware-config.png"/></p>
+<ul>
+<li>Quit the configurator (by pressing Q, save when prompted). And Run the following to generate the firmware file:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">make clean
+make
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p> A firmware file called <code>klipper.uf2</code> will now be generated and can be located in the directory <code>~/klipper/out</code>.</p>
+<ul>
+<li>An easy way to access this file is to copy it to a directory that you can access via Fluidd/Mainsail: (if one doesn't work then try the other)</li>
+</ul>
+<pre class="codeblock hljs"><code class="language-plaintext">cp out/klipper.uf2 ../klipper_config/klipper.uf2
+</code></pre>
+<p>or</p>
+<pre class="codeblock hljs"><code class="language-plaintext"> cp out/klipper.uf2 ../printer_data/config/klipper.uf2
+</code></pre>
+<p>You can now download the file from the same interface used to access the config files:</p>
+<p><img alt="" src="../../../_files/pico-umbilical/fluidd-dl.png" width="700"/></p>
+<h3 id="uploading-firmware">Uploading firmware</h3>
+<p>There are two methods for uploading the firmware. Using the <em>UF2 Bootloader Mode</em>, and <em>Klipper Make Flash</em>.</p>
+<h4 id="uf2-bootloader-mode">UF2 Bootloader Mode</h4>
+<p>If your frame PCB has no klipper firmware previously installed, this is the most straighfoward way to upload the firmware. </p>
+<ul>
+<li>Make sure the USB power pins are shorted with a jumper on the frame PCB - this allows the mcu on this PCB to be powered from the USB port.</li>
+<li>Connect the frame PCB to any computer via the USB port. At this point, the power LED on the PCB should light up</li>
+<li>Simultaneously press down on the <strong>BootSel</strong> and <strong>Reset</strong> button, then release <strong>Reset</strong> first followed by <strong>BootSel</strong>.</li>
+<li>On your computer, the frame PCB should now show up as a removable drive. This indicates that the frame PCB successfully entered UF2 bootloader mode.</li>
+<li>Copy the klipper.uf2 firmware file into the removable drive. The removable drive will shortly disappear thereafter, indicating that the new firmware was successfully uploaded to the microcontroller.</li>
+<li>Remove the USB power jumper, as this can interfere with the normal operation of the frame PCB.</li>
+</ul>
+<h4 id="klipper-make">Klipper Make</h4>
+<p>When you update Klipper on your Raspberry Pi, you may be required to also update the firmware on your controllers from time to time. This method is therefore more convenient if your frame PCB already has Klipper firmware installed and is already wired to the rest of the printer. </p>
+<ul>
+<li>Login to Raspberry Pi and run <code>ls /dev/serial/by-id</code> to find the USB ID of your frame PCB. The USB ID should have a format similar to this: <code>usb-Klipper_rp2040_1234567890000000-if00</code>.</li>
+<li>Follow the steps from <a href="index.html#compiling-the-firmware">compiling the firmware</a> to make sure that the firmware configurator is setup correctly.</li>
+<li>Run the following commands, which will automatically compile, and then upload the firmware to the MCU directly:</li>
+</ul>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">cd ~/klipper
+make clean
+sudo service klipper stop
+make flash FLASH_DEVICE=/dev/serial/by-id/&lt;your USB ID&gt;
+sudo service klipper start
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p> If you encounter any connection issues after flashing the new firmware, reboot your printer. Your frame PCB should now have the newest firmware.</p>
+<h2 id="klipper-configuration">Klipper Configuration</h2>
+<p>Configuration settings for klipper can be found <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDO-Picobilical/tree/master/Klipper_Configs">here</a>. We've bundled the settings into a file which you can include at the end of printer.cfg. </p>
+<h2 id="port-definitions-and-pin-connections">Port Definitions and Pin Connections</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Device/Port</strong></th>
+<th><strong>PCB Label</strong></th>
+<th><strong>RP2040 Pin</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X Endstop</td>
+<td>XES - Toolhead</td>
+<td>gpio0</td>
+<td>Connects to the XES on the toolhead PCB</td>
+</tr>
+<tr>
+<td>Hotend Heater</td>
+<td>HE0 - Toolhead</td>
+<td>gpio4</td>
+<td>Connects to the HE0 on the toolhead PCB</td>
+</tr>
+<tr>
+<td>Hotend Thermistor</td>
+<td>TH0 - Toolhead</td>
+<td>gpio29</td>
+<td>Connects to the TH0 on the toolhead PCB. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>Part Fan</td>
+<td>PCF - Toolhead</td>
+<td>gpio2</td>
+<td>Connects to PCF on the toolhead PCB. The voltage level of the fan can be changed between 24V and 5V using jumpers on the PCB.</td>
+</tr>
+<tr>
+<td>Hotend Fan</td>
+<td>HEF - Toolhead</td>
+<td>gpio3</td>
+<td>Connects to HEF on the toolhead PCB. The voltage level of the fan can be changed between 24V and 5V using jumpers on the PCB.</td>
+</tr>
+<tr>
+<td>Chamber Thermistor</td>
+<td>CT - Frame</td>
+<td>gpio28</td>
+<td>On board thermistor, part number CMFB103F3950FANT. See <a class="is-external-link" href="https://docs.ldomotors.com/en/guides/klipper-thermistor#cmfb103f3950fant">here</a> for thermistor definition. Uses a 2.2kΩ pull up resistor.</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>MOTOR - Toolhead/Frame</td>
+<td>N/A</td>
+<td>A pass-through connection that connects the motor on the toolhead to the stepper driver on main controller.</td>
+</tr>
+<tr>
+<td>Neopixel 1</td>
+<td>Neopixel 1 - Frame</td>
+<td>gpio1</td>
+<td>Connects to the Neopixel 1 port on the frame PCB. Independent from Neopixel 2 port.</td>
+</tr>
+<tr>
+<td>Neopixel 2</td>
+<td>Neopixel 2 - Frame</td>
+<td>gpio7</td>
+<td>Connects to the Neopixel 2 port on the frame PCB. Independent from Neopixel 1 port.</td>
+</tr>
+<tr>
+<td>Beeper</td>
+<td>Beeper - Frame</td>
+<td>gpio5</td>
+<td>Controls a piezo buzzer on the frame PCB. The buzzer contains its own driver,  so simply control it be pulling the MCU pin up for down for the duration you want.</td>
+</tr>
+<tr>
+<td>Filament Sensor Input 1</td>
+<td>FS - Frame</td>
+<td>gpio6</td>
+<td>Connects to FU on the frame PCB. Filament sensor input 1.</td>
+</tr>
+<tr>
+<td>Filament Sensor Input 2</td>
+<td>SU - Frame</td>
+<td>gpio18</td>
+<td>Connects to FS on the frame PCB. Filament sensor input 2.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="electrical-specifications">Electrical Specifications</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Symbol</strong></th>
+<th><strong>Minimum</strong></th>
+<th><strong>Typical</strong></th>
+<th><strong>Maximum</strong></th>
+<th><strong>Unit</strong></th>
+<th><strong>Comments</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Supply Input</td>
+<td>V<sub>in</sub></td>
+<td>12</td>
+<td>24</td>
+<td>32</td>
+<td>V</td>
+<td>power input for the entire frame PCB</td>
+</tr>
+<tr>
+<td>5V Voltage</td>
+<td>V<sub>rpi</sub></td>
+<td></td>
+<td>5.1</td>
+<td></td>
+<td>V</td>
+<td>voltage output for the 5V buck converter. Used by the Raspberry Pi, neopixels, fans(5V).</td>
+</tr>
+<tr>
+<td>5V Current</td>
+<td>I<sub>rpi</sub></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>A</td>
+<td>current output for the 5V buck converter</td>
+</tr>
+<tr>
+<td>Fan Current(HEF, PCF)</td>
+<td>I<sub>fan</sub></td>
+<td></td>
+<td></td>
+<td>1.14</td>
+<td>A</td>
+<td>current rating for each fan mosfet. The two part fan ports share a single mosfet.</td>
+</tr>
+<tr>
+<td>Hotend Current</td>
+<td>I<sub>he</sub></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>A</td>
+<td>limited by max. continuous current of mosfet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="faq">FAQ</h2>
+<p><strong>What are the main differences between the Picobilical and the original V0 Umbilical mod?</strong></p>
+<ul>
+<li><em>The toolhead PCB uses a screw terminal for connecting the hotend heater instead of the original JST-XH connector. The polarity of the fan connectors are also reversed in the LDO toolheadPCB - This brings its polarity in-line with hartk's toolhead PCBs, as well as the default polarity of most fan connectors. The Frame PCB is heavily modified and features lots of extra electronics (see features)</em></li>
+</ul>
+<p><strong>I already have the original V0 umbilical mod, can I reuse it?</strong></p>
+<ul>
+<li><em>Yes, the 14pin connector and its pinout is 100% compatible with the original V0 umbilical mod. So in theory, you should be able to reuse the toolhead PCB and the 14pin umbilical cable.</em></li>
+</ul>
+<p><strong>What material is the umbilical cable made of?</strong></p>
+<ul>
+<li><em>The 14pin umbilical cable uses high strand count UL1332 FEP cabling, most of the wires are 24AWG gauge while some of the current carrying wires are 18AWG gauge.</em> </li>
+</ul>
+<p><strong>I use an Orbiter / LGX Lite / Sherpa Mini extruder instead of mini Afterburner, can I use this mod?</strong></p>
+<ul>
+<li><em>Yes, since the original Mini Afterburner, Orbiter, and LGX Lite extruders all use the same stepper motor (or at least the same form factor). This mod should be compatible with those extruders.</em> </li>
+</ul>
+<p><strong>The replaceable fuse on my Picobilical blew, what are the specs and where can I get a replacement?</strong></p>
+<ul>
+<li>The fuse used on our picobilical is a 7A slow blow type, you can get replacements <a class="is-external-link" href="https://www.digikey.com/en/products/detail/littelfuse-inc/0452007-MRL/2520241">here.</a> Other brands are also acceptable, as long as it has the same specifications and dimensions.</li>
+</ul>
+</main></div></body>
+</html>

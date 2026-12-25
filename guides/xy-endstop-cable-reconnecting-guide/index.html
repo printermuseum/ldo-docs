@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>XY Endstop Cable Repinning Guide - LDO Documentation</title>
+<meta content="A short guide for repining the XY endstop cable" name="description"/>
+<link href="https://docs.ldomotors.com/guides/xy-endstop-cable-reconnecting-guide" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="XY Endstop Cable Repinning Guide" property="og:title"/>
+<meta content="A short guide for repining the XY endstop cable" property="og:description"/>
+<meta content="https://docs.ldomotors.com/guides/xy-endstop-cable-reconnecting-guide" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>XY Endstop Cable Repinning Guide</h1><p>A short guide for repining the XY endstop cable</p></header><p>Some users in the initial batch of Voron 2.4 and Voron Trident Rev. D kits may have received endstop cables with the wrong pin connections. Connecting these incorrect cables to the Leviathan board will not damage the board, but X and Y endstops will not be working. Users who have received these incorrect cables can follow this guide to reconnect the pins. </p>
+<h2 id="identifying-incorrect-cables">Identifying Incorrect Cables</h2>
+<p>The first thing you need to do before you start wiring is identify whether the XY endstop cables you receive are incorrect. </p>
+<ul>
+<li>The <strong>incorrect cables</strong> come with labels as <strong>X STOP</strong> and <strong>Y STOP</strong>.</li>
+<li>The <strong>correct cables</strong> come with the lables as <strong>XES</strong> and <strong>YES.</strong></li>
+<li>Note the different pin positions between correct and incorrect cables**.** </li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../_files/incorrect-xy-endstop-cable-1.jpg"/><br/><br/><strong>Incorrect Cable</strong></td>
+<td><img alt="" src="../../_files/correct-xy-endstop-cable.jpg"/><br/><br/><strong>Correct Cable</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="repinning-the-x-endstop-connector">Repinning the X Endstop Connector</h2>
+<h4 id="step-1-geting-the-wires-out">Step 1: Geting the wires out</h4>
+<p>A tweezer is recommended to depin the wires in this guide. If you don't have a tweezer, you can use the slot head screwdriver we have provided in the kit. </p>
+<p>Let's start with the X endstop cable. We will need to remove the wire from position #3 (shown in the image below), the wire in position #1 does not need to be pulled out. </p>
+<ul>
+<li>Use the tweezer to poke into pin 3. Press firmly until you feel the retention tab being pressed down.</li>
+<li>Gently pull the wire out. Do not use excessive force when pulling out the pin, you should be able to pull out with light force as long as the retention tab is properly pressed down.</li>
+<li>If you feel resistance when pulling, the rentention tab is most likely not pressed down enough. keep trying and you will eventually be able to pull out the wire.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../_files/1-1.jpg"/></td>
+<td><img alt="" src="../../_files/retention-tab.jpg"/><br/><br/>The retension tab needs to be pressed down so the wire can be pulled out.</td>
+<td><img alt="" src="../../_files/1-3.jpg"/></td>
+</tr>
+</tbody>
+</table>
+<h4 id="step-2-restoring-the-rentention-tab">Step 2: Restoring the Rentention Tab</h4>
+<p>Before reinserting the wire, we need to restore the retention tab to its original state. Use the tweezer to slightly bend the tab up, as shown in the right image.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../_files/1-4.jpg"/></td>
+<td><img alt="" src="../../_files/1-5.jpg"/></td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-3-repining">Step 3: Repining</h3>
+<p>Insert the wire into pin 2. Note the orientation of the retention tab. After insertion, check the security of the pin by lightly pulling on the wire. The retention tab should prevent the wire from being pulled out. If not, repeat the previous step.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../_files/1-6.jpg"/></td>
+<td><img alt="" src="../../_files/1-7.jpg"/></td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparison">Comparison</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../_files/1-00.jpg"/><br/><br/><strong>Incorrect Connection</strong></td>
+<td><img alt="" src="../../_files/1-8.jpg"/><br/><br/><strong>Correct Connection</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="repinning-the-y-endstop-connector">Repinning the Y Endstop Connector</h2>
+<p>We now need to repin Y endstop cable. Using the same method as the X endstop cable, remove the wire from pin 2 and insert it into pin 3. </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../../_files/2-1.jpg"/><br/><br/><strong>Incorrect Connection</strong></td>
+<td><img alt="" src="../../_files/2-7.jpg"/><br/><br/><strong>Correct Connection</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="continuity-testing">Continuity testing</h2>
+<p>Finally, we recommend using a multimeter to check the continuity according to following diagram:</p>
+<ul>
+<li>Connect pin 4 on the JST-XH 4P connector with pin 2 on the X Stop.</li>
+<li>Connect pin 3 on the JST-XH 4P connector with pin 1 on the X Stop.</li>
+<li>Connect pin 2 on the JST-XH 4P connector with pin 1 on the Y Stop.</li>
+<li>Connect pin 1 on the JST-XH 4P connector with pin 3 on the Y Stop.</li>
+</ul>
+<p><img alt="" src="../../_files/2-8a.jpg"/></p>
+</main></div></body>
+</html>

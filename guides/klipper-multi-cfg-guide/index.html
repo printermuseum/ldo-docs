@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Organizing Klipper Configuration - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/guides/klipper-multi-cfg-guide" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Organizing Klipper Configuration" property="og:title"/>
+<meta content="https://docs.ldomotors.com/guides/klipper-multi-cfg-guide" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Organizing Klipper Configuration</h1></header><p>The following article gives a basic explanation for how configuration files are interpreted by Klipper and how we can organize these configuration settings more effectively. </p>
+<p>The most basic method of organizing Klipper configuration is copy pasting all the settings into <code>printer.cfg</code>. However, as your printer increases in complexity, your printer.cfg file will inevitably grow in size, making it hard to find relevant settings when making small changes. </p>
+<p>We propose a method of organization that seperates Klipper configurations into multiple files by taking advantage of <code>[include]</code>. By seperating your config files, you can: </p>
+<ul>
+<li>Organize your settings by physical location, or functionality.</li>
+<li>Mods can be stored in their own self contained config file.</li>
+<li>Share config files with others easily.</li>
+<li>Switch out config files as you switch out hardware.</li>
+<li>Find configs more easily.</li>
+</ul>
+<h2 id="klipper-configuration-rules">Klipper Configuration Rules</h2>
+<p>Before we start, it is beneficial to understand how Klipper reads your configuration settings. The following are some of the rules that Klipper follows:</p>
+<h3 id="entry-point">Entry point</h3>
+<p>Each time Klipper starts up or restarts, it will always look for a file named <code>printer.cfg</code> under the directory <code>~/klipper_config/</code> to obtain configuration data. All Other files in that directory are essentially ignored unless they are included using the <code>[include]</code> setting. </p>
+<h3 id="read-order">Read Order</h3>
+<p>Klipper will read configuration settings line by line by order of their appearance in a file.</p>
+
+<p>Lines that start with <code>#</code> are considered comments and ignored. Lines that start with <code>#*#</code> are <strong>NOT</strong> ignored, these are special config settings that are auto generated (more on this later)</p>
+<h3 id="external-includes">External Includes</h3>
+<p><code>[include xxxxx.cfg] </code>  instructs Klipper to read all the settings in an external file with the name “xxxx.cfg” before continuing onto the next line. You can imagine this as Klipper copying the entire content of an external configuration file and pasting it where the <code>[include]</code> line appeared.</p>
+<h3 id="duplicate-settings">Duplicate Settings</h3>
+<p>If there are multiple instances of the same configuration setting with different values, the instance that appears last is used. All earlier instances are essentially “discarded”. For example:</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">[heater_fan hotend_fan]
+pin: PE5
+heater: extruder
+heater_temp: 50.0
+pin: PA7
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>Here, the hotend fan is controlled by the pin PA7 because <code>pin: PA7</code> appears after <code>pin: PE5</code>.</p>
+<h2 id="how-to-do-it">How to do it</h2>
+<p>The basic idea here is to keep <code>printer.cfg</code> relatively clutter free. We'll do this by using <code>printer.cfg</code> as a top level configuration file that only contains <code>[include]</code> statements (mostly). Below is an example of a Voron 0.2-S1 <code>printer.cfg</code>:</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">[include fluidd.cfg]
+[include skr-pico.cfg]
+[include picobilical.cfg]
+[include v0_display.cfg]
+[include sensorless_homing.cfg]
+[include ldo_macros.cfg]
+
+#*# &lt;---------------------- SAVE_CONFIG ----------------------&gt;
+#*# DO NOT EDIT THIS BLOCK OR BELOW. The contents are auto-generated.
+#*#
+#*# [extruder]
+#*# control = pid
+#*# pid_kp = 34.413
+#*# pid_ki = 7.401
+#*# pid_kd = 40.004
+#*#
+#*# [heater_bed]
+#*# control = pid
+#*# pid_kp = 69.356
+#*# pid_ki = 1.233
+#*# pid_kd = 975.321
+#*#
+#*# [stepper_z]
+#*# position_endstop = 116.825
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>As you can see the contents of this printer.cfg is very short - aside from [include] statements, there are only auto-generated settings from klipper (lines that start with #*#). Let's take a look at each [include] statement:</p>
+<ol>
+<li><strong>fluidd.cfg</strong> - This config file contains settings specific to Fluidd's operation, if you use Mainsail then you would include <code>mainsail.cfg</code> instead.</li>
+<li><strong>skr-pico.cfg</strong> - This contains all the configs for the BigTreeTech SKR Pico. It contains pin configurations for both the heatbed <em>and</em> toolhead items.</li>
+<li><strong>picobilical.cfg</strong> - This contains configs for the LDO Picobilical board. Since it appears after <code>skr-pico.cfg</code>, certain pin configs in this file will override settings in <code>skr-pico.cfg</code>.</li>
+<li><strong>v0_display.cfg</strong> - This contains configs for the V0 display.</li>
+<li><strong>sensorless_homing.cfg</strong> - This contains settings to implement sensorless homing on the Voron0.2. Certain settings in this file override their counterparts in <code>skr-pico.cfg</code> and <code>picobilical.cfg</code>. Therefore it is included after those files.</li>
+<li><strong>ldo_macros.cfg</strong> - This file contains a number of commonly used macros. </li>
+</ol>
+<h2 id="auto-generated-configs">Auto-generated Configs</h2>
+<p>As you probably know lines that start with <code>#*#</code> are settings auto-generated by Klipper. Most commonly, you will see them show up after PID tuning and fine tuning the first layer height. These auto-generated configs <strong>must</strong> appear at the very end of the printer.cfg - and no other config settings can appear after them. When reorganizing your Klipper configurations, these auto-generated lines will often cause error messages if not dealt with properly. Below are common problems related to auto-generated configs:</p>
+<h3 id="missing-auto-generated-configs">Missing Auto-generated Configs</h3>
+<p>This usually occurs if you accidentally deleted your auto-generated settings. The klipper error message will typically say that you are missing some setting. When Klipper generates these settings, it will usually comment out it's counterpart in a config file. For example, when Klipper generates this after you fine tune your Z height</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">#*# [stepper_z]
+#*# position_endstop = 116.825
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>if will also comment out the same setting inside <code>skr-pico.cfg</code> (or whatever mainboard config file you are using)</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext"># [stepper_z]
+# position_endstop = 120
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>Simply look for the missing setting in your config file and remove the <code>#</code> at the beginning of the line. Then re-perform the corresponding tuning procedure. </p>
+<h3 id="auto-generated-configs-in-the-wrong-location"><strong>Auto-generated Configs in the wrong location</strong></h3>
+<p>This commonly occurs when you are reorganizing your old configuration setup to use our top level <code>printer.cfg</code> file structure. To fix the problem, look for auto-generated configs at the end of your config files. then cut and paste the settings at the end of your <code>printer.cfg</code>. Remember, you have to make sure that Klipper auto-generated settings <strong>only</strong> occur at the end of <code>printer.cfg</code> and nowhere else.</p>
+</main></div></body>
+</html>

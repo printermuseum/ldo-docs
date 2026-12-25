@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Rev. C Printed Parts Guide (Voron 2.4 Kit) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron2/printed-part-guide-rev-c" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Rev. C Printed Parts Guide (Voron 2.4 Kit)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron2/printed-part-guide-rev-c" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Rev. C Printed Parts Guide (Voron 2.4 Kit)</h1></header><p>Refer to the <strong>Part Printing Guidelines</strong> section of the official <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/Manual/Assembly_Manual_2.4r2.pdf">assembly manual</a> for general print settings. For the latest parts files, visit the Voron <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2">GitHub repository</a>. If you do not have the means to print your own parts in ABS, the <a class="is-external-link" href="https://pif.voron.dev/">Voron Print It Forward program</a> is a great option to obtain the parts at a very reasonable cost. If you do plan on printing the parts, refer to the following directions for LDO kit-specific options:</p>
+<h2 id="colour-coding">Colour Coding</h2>
+<ul>
+<li>🟣 <strong>Purple</strong> - These are not optional and must be printed for our kit to work.</li>
+<li>🔵 <strong>Blue</strong> - These are optional parts/changes that improve fit, appearance, or quality of life.</li>
+</ul>
+<h2 id="printed-parts">Printed Parts </h2>
+<ul>
+<li>🟣 <strong>Stealthburner Toolhead</strong> - Our kit ships with parts to make the Stealthburner + Clockwork 2 toolhead. Print the Stealthburner and Clockwork 2 parts <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Stealthburner/tree/main/STLs">here</a>. We also provide a two-piece toolhead PCB to aid in wiring; print the PCB spacer <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/blob/master/Stealthburner_Toolhead_PCB/STLs/pcb_spacer.stl">here</a> and use this <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/blob/master/Stealthburner_Toolhead_PCB/STLs/cable_cover_pcb_with_thermistor.stl">cable door</a> designed for an external chamber thermistor instead of the standard <em>cable_door</em>.</li>
+<li>🟣 <strong>Nozzle Probe</strong> - Our kit includes a Z endstop PCB for better modularity; use <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/nozzle_probe_ldo.stl">this part</a> instead.</li>
+<li>🟣 <strong>Cable Chain Parts</strong> - Our cable chain ends use the 2-hole configuration. When printing parts that interface with cable chains, always use the <strong>2hole</strong> version instead of <strong>3hole</strong> (e.g. <em>xy_joint_cable_bridge_2hole</em> instead of <em>xy_joint_cable_bridge_3hole</em>) or use our version with hole offsets for more flexibility with <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/cw2_offset_chain_anchor.stl">this part</a>.</li>
+<li>🟣 <strong>Plug Panel</strong> - Our kits ship with 1.2mm AC inlets with integrated switches. Use <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Skirts/power_inlet_IECGS_1.2mm.stl"><em>power_inlet_IECGS_1.2mm</em></a> instead of <em>power_inlet_filtered</em> or <em>power_inlet_IECGS_1mm</em>.</li>
+<li>🟣 <strong>XY Endstop</strong> - Our kit includes the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/tree/master/Microswitch_Endstop">XY microswitch PCB</a>; print <em>[a]_endstop_pod_D2F_switch</em> instead of <em>[a]_endstop_pod_hall_effect</em>.</li>
+<li>🟣 <strong>Breakout PCB Mount</strong> - This <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/toolhead_breakout_pcb_bracket.stl">part</a> works with the toolhead breakout PCB. Use 4 M2x10 self-tapping screws to attach the PCB to the part. Also print a <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Electronics_Bay/pcb_din_clip_x3.stl">DIN clip</a> to mount onto the DIN rail.</li>
+<li>🟣 <strong>Controller Mount</strong> - Our Rev. C kits ship with the BigTreeTech Octopus V1.1 controllers; the corresponding PCB mount can be found <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Electronics_Bay/Controller_Mounts/Octopus_bracket_set.stl">here</a>. Don't forget to also print two <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Electronics_Bay/pcb_din_clip_x3.stl">DIN clips</a>.</li>
+<li>🟣 <strong>Heatbed Wiring Mount</strong> - Print <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronTrident/blob/master/STLs/bed_wago_mount.stl">this part</a> to mount the WAGO terminals and PCB, which are used to break out the heatpad power and thermistor cables. Requires 2x M3x8 SHCS and 2x heatset inserts.</li>
+<li>🟣 <strong>Touch Screen Mount</strong> - For the BigTreeTech touchscreen, print the mount from <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoronTrident/tree/master/STLs/BTT%20Pi%20TFT4.3%20Mount">here</a>. Do not print the <em>mini12864</em> parts under <em>STLs/Skirt</em>.</li>
+<li>🔵 <strong>Beefy Raspberry Pi Mount</strong> - <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/beefy_raspberry_bracket.stl">This</a> optional Raspberry Pi mount uses two DIN clips instead of one for an extra secure grip on the DIN rails. <strong>Tip</strong>: If you find it difficult to insert the USB/Ethernet cables due to a lack of space, try rotating the RPi in relation to its mount.</li>
+<li>🔵 <strong>Deck Support Clips</strong> - Our kit ships with 4mm deck panels; using <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Panel_Mounting/deck_support_4mm_x8.stl">4mm deck support clips</a> will help prevent the deck from potential sagging.</li>
+<li>🟣 <strong>LED/Fan Splitter Spacer</strong> - Our kits ship with LED strips and an LED/Fan splitter PCB. Print 2x of this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/led_fan_pcb_spacer_x2.stl">part</a> to mount the splitter PCBs to a 2020 extrusion.</li>
+<li>🔵 <strong>LED Light Clip</strong> - The included LED light strips can be mounted using these <a class="is-external-link" href="https://github.com/VoronDesign/VoronUsers/blob/master/printer_mods/eddie/LED_Bar_Clip/LED_Bar_Clip_Misumi_version2.stl">bar clips</a> by eddie. In total, you will need 36 or 42 clips for V2-300 and V2-350 respectively.</li>
+<li>🔵 <strong>Handlebar Spacer</strong> - This optional <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/handlebar_spacer_x4.stl">part</a> offsets the top panel thickness and helps mount the included aluminum handlebar. Mount with M5x14 screws and M5 T-Nut Hammer Heads.</li>
+<li>🔵 <strong>Z stoppers</strong> - Totally optional <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/z_rail_stop_x4.stl">stoppers</a> that you can install at the top of the Z linear rails to prevent the carts from falling out.</li>
+<li>🔵 <strong>LDO Insert</strong> - Show some LDO love and print this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/ldo_bestagon_insert.stl">optional insert</a> that can be installed into the skirts on your machine.</li>
+<li>🔵 <strong>Exhaust Filter</strong> - The <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/tree/Voron2.4/STLs/Exhaust_Filter">exhaust filter</a> is optional since the kit includes only parts for the Nevermore filter.  The kit does NOT include the necessary fan for this assembly.</li>
+<li>🔵 <strong>Z Belt Cover A</strong> - This modified <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/z_belt_cover_a_led.stl">z-belt cover A</a> allows for the routing of the LED strips through the Z-belt opening as an alternate path.</li>
+</ul>
+<h2 id="mods">Mods</h2>
+<ul>
+<li><strong>LDO Door Handles/Hinges</strong> - The LDO alternative set of <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/tree/main/STLs/LDO%20Door">handles and hinges</a> has a special spot to display your unique LDO Voron Kit #.  You can use either M3x30, M3x35 or M3x40 SHCS screws for the hinges.  You will also need the standard door <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Panel_Mounting/Front_Doors/latch_x2.stl">latches</a>.</li>
+<li><strong>Klicky Probe</strong> - We include parts for the optional Klicky probe mod by jlas1; check out more info on the mod <a class="is-external-link" href="https://github.com/jlas1/Klicky-Probe">here</a>.</li>
+<li><strong>Nevermore Filter</strong> - Our kits include parts to build a <a class="is-external-link" href="https://github.com/nevermore3d/Nevermore_Micro">Nevermore Micro V5 Duo</a> by 0dsk4. Print the version which uses 3x6 magnets. If you decide to build the Nevermore filter, print this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/blob/main/STLs/exhaust_cover.stl">exhaust cover</a> with the stock <a class="is-external-link" href="https://github.com/VoronDesign/Voron-2/blob/Voron2.4/STLs/Exhaust_Filter/exhaust_filter_grill.stl">exhaust grill</a> to seal the back panel.</li>
+<li><strong>Steppy Keychain</strong> - Last but not least, your kit comes with the <a class="is-external-link" href="https://github.com/LDOMotors/steppy">Steppy mascot</a> keychain kit; you will need these printable parts.</li>
+<li><strong>Purge Bucket</strong> - Starting from Rev. B, our kit includes a brass brush which you can convert into an automated nozzle scrubber using this <a class="is-external-link" href="https://github.com/VoronDesign/VoronUsers/tree/main/orphaned_mods/edwardyeeks/Decontaminator_Purge_Bucket_%26_Nozzle_Scrubber">mod</a>. Our build plate is slightly taller than standard, so modified sheet stop files can be printed <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron2/tree/main/STLs/Purge%20Bucket">here</a>.</li>
+</ul>
+</main></div></body>
+</html>

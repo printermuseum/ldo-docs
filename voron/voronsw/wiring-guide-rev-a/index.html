@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO Switchwire Kit Wiring Guide (Rev. A) - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voronsw/wiring-guide-rev-a" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO Switchwire Kit Wiring Guide (Rev. A)" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voronsw/wiring-guide-rev-a" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO Switchwire Kit Wiring Guide (Rev. A)</h1></header><p>This guide contains directions for wiring a Voron Switchwire using the pre-cut, pre-terminated cables included in the LDO kit. <strong>Important!</strong> Mains wiring should only be performed by certified personnel trained in local regulations and safety standards. </p>
+<h2 id="pre-wired-items">Pre-Wired Items</h2>
+<p>The following items have been soldered to cables for your convenience. In theory, there is no need to solder or crimp anything:</p>
+<ul>
+<li>X Endstop</li>
+</ul>
+<p>The following items should have pre-cut lengths, labels, and crimped connectors:</p>
+<ul>
+<li>Heatbed Thermistor</li>
+<li>Print Cooling Fan</li>
+<li>Hotend Fan</li>
+<li>Hotend Cartridge</li>
+<li>Hotend Thermistor</li>
+<li>Z Probe</li>
+</ul>
+<p>Certain stepper motor cables are purposely left longer than needed for people with different setups. You may choose to cut them or leave them as is during wiring. </p>
+<h2 id="cable-routing-during-mechanical-assembly">Cable Routing during Mechanical Assembly</h2>
+<p>While much of the wiring can be done after the mechanical components of the printer are fully assembled, certain cables are much easier to route during assembly. We recommend reading this section before you begin assembling your printer in order to avoid any unnecessary disassembly.</p>
+<h3 id="abxz-motor-and-toolhead-cable-routing">A/B(X/Z) Motor and Toolhead Cable Routing</h3>
+<p>We recommend routing the XZ motor and toolhead cables at the same time you install the deck panels - the opening is too small to insert the connector directly through the deck opening. Note that the stepper motor cables have similar looking but <strong>different</strong> connectors on each end. The 6-pin PH connector should be situated <strong>above</strong> the deck panel while the 4-pin XH connector should be situated <strong>below</strong> the deck panel. There should be a single motor cable that is <strong>lengthier (70cm)</strong> than the others; route this cable through the left opening in the deck panel (when looking directly at the front of the printer). </p>
+<p><img alt="" src="../../../_files/sw-wire-guide/deck-pre-route.jpg" width="512"/></p>
+<p>Note the left motor cable is longer than the right motor cable.</p>
+<h3 id="y-carriage">Y Carriage</h3>
+<p>First let's prepare the Y cable chain: grab the shortest of the 3 cable chains (15 links, not including the end links). Fit the heatbed power cable and bed thermistor extension cable through the cable chain (keep in mind that you can open the links!). Make sure the following connectors are all <strong>on the same end of the cable chain</strong>: ring terminals (heatbed power), male JST XH (heatbed TH).</p>
+<p>You are now free to install the Y cable chain once the Y carriage is assembled. Make sure the end with the connectors mentioned previously is attached to the Y carriage. Refer to the following pictures:</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/y-cable-chain.jpg">/sw-wire-guide/y-cable-chain.jpg</a><br/>
+<a href="../../../_files/sw-wire-guide/y-cable-chain-layout.jpg">/sw-wire-guide/y-cable-chain-layout.jpg</a></block-gallery>
+<h3 id="heatbed">Heatbed</h3>
+<p>Before installing the heatbed onto its Y carriage, you will need to attach the bed thermistor to the underside of the heatbed PCB. Gather the following items:</p>
+<ul>
+<li><strong>Heatbed thermistor</strong>, this thermistor should have a bare glass bead tip instead of a metal barrel shroud (used in the hotend).</li>
+<li><strong>Polyimide Tape</strong>, the kit includes a few pieces of this clear yellow tape precut to a square shape.</li>
+<li><strong>Aluminium Tape</strong>, the kit includes a few pieces of aluminium tape precut to a square shape.</li>
+</ul>
+<p>Place the heatbed topside down. Look for a small circle just right of the center. Position the thermistor glass bead tip within this circle and orient the thermistor cable so that the connector is roughly around the top right corner of the heatbed. Apply a small amount of thermal paste to the thermistor tip (your hotend usually comes with a small bag of thermal paste) and then cover with a piece of aluminium tape and polyimide tape. Make sure that thermistor tip is in contact with the heatbed and also is not able to wiggle under the two layers of tape. Also take care not to cover over the hole at the center of the heatbed. Next use another piece of polyimide tape to fix the thermistor cable. Refer to the following picture for the final result:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/bed-pcb-wire-layout.jpg" width="512"/></p>
+<p>When attaching the power cables to the heatbed, check for signs of oxidation on the PCB pads. If the copper pads look tarnished or dull, use a piece of sandpaper and lightly sand the pads. To fasten each ring terminal to the pads, you will need an M3x8 screw and an M3 nyloc nut. <strong>Important!</strong> Make sure the ring terminal makes <strong>direct contact</strong> with the copper pad. If you plan on enclosing your printer, orient the ring terminals so that the cables face outwards. The final result should look like this:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/bed-terminal.jpg" width="512"/></p>
+<h3 id="toolheadx-carriage">Toolhead/X Carriage</h3>
+<p>As with the XZ cables, the 14-pin connector on the toolhead cable is too big to fit through the opening in the deck panel, so we recommend fitting one end of the toolhead cable through the deck panels as early as possible. Due to the size of this connector, you will also need to detach the end links when placing the toolhead cable through the X and Z cable chains.</p>
+<h4 id="x-endstop-routing">X Endstop Routing</h4>
+<p>The X endstop cable comes with the plastic housing removed. Do <strong>not</strong> install the plastic housing until after correctly routing the cable through the carriage frame! Refer to the following picture.</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/x-endstop-routing.jpg" width="512"/></p>
+<p>Once your endstop is routed like this, you can install the plastic connector housing. </p>
+<h4 id="insulating-the-z-probe">Insulating the Z Probe</h4>
+<p>Our kit comes with a small strip of fiberglass tape. This tape is used to help insulate the Z probe from radiative heat from the hotend. We recommend covering the front and sides of the probe with at least 2 layers of this tape. Optional: consider cutting an opening in the tape around the LED of the Z probe - this will allow you to see the LED light up when the Z probe is triggered.</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/probe-insulation.jpg" width="512"/></p>
+<h4 id="hotend-assembly">Hotend assembly</h4>
+<p>When assembling the hotend, attention should be paid to the orientation of the hotend cartridge and thermistor. Remember to apply thermal paste to the thermistor.</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/hotend-setup.jpg" width="512"/></p>
+<h4 id="toolhead-final-wiring">Toolhead Final Wiring</h4>
+<p>When you are done assembling the toolhead, toolhead wiring can be done straight away. Take the toolhead PCB from the cable kit and install it onto the side of the toolhead. Remember to use the printed spacer as a standoff between the PCB and the toolhead. Refer to the following diagram when making connections:</p>
+<p>&lt;IMAGE TBD&gt;</p>
+<p>The final PCB with all the connections made should look like this:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/toolhead-assembly.jpg" width="512"/></p>
+<h2 id="preparing-the-skr-controller">Preparing the SKR Controller</h2>
+<p>This step is optional but very useful for avoiding mistakes with polarity - which can be very damaging to electronics. If available, use a red marker or red paint to mark the positive terminals on the SKR controller. The polarity of the terminals is marked at the bottom side of the PCB - double check before marking the terminals!</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/skr-paint.jpg" width="512"/></p>
+<p>Additionally, we need to install a jumper on the Y DIAG pin; this will enable sensorless homing on the Y axis (bed). See <a href="../sensorless-cfg/index.html">here</a> for setting your Klipper configuration for sensorless homing. </p>
+<p><img alt="" src="../../../_files/sw-wire-guide/skr-y-diag-jumper.jpg" width="512"/></p>
+<h2 id="preparing-the-ac-inlet">Preparing The AC Inlet</h2>
+<p>Your kit should include a pre-wired AC inlet. Double check that the wiring is correct; the final layout should be as follows:</p>
+<p>Take the inlet cable included in the kit and attach the wires using the above layout as a reference. When wired correctly, your live wire will be protected by a fuse, and the switch on the front side of the inlet will operate correctly (lights up when turned on).</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/v01-wire-guide/inlet-layout.png">/v01-wire-guide/inlet-layout.png</a><br/>
+<a href="../../../_files/v01-wire-guide/inletcomplete.jpg">/v01-wire-guide/inletcomplete.jpg</a></block-gallery>
+<h2 id="wiring-the-electronics">Wiring The Electronics</h2>
+<h3 id="placing-the-electronics">Placing the Electronics</h3>
+<ol>
+<li>Follow the Voron manual for placement locations of the 24V, 5V, Controller, and Raspberry Pi.</li>
+<li>Cut the provided PVC wiring duct into two segments: a long segment that is the same width as the horizontal beams; and a remaining segment to place beside the mini SKR.</li>
+<li>Install the mount for the toolhead breakout PCB using four M2x10 self-tapping screws; then install the 14-pin toolhead cable into the toolhead breakout PCB. Use VHB tape to fix the breakout PCB onto the deck panel.</li>
+<li>Mount the 3x3 WAGO terminal across from the 24V power supply. Use two M5x10 screws for mounting.</li>
+</ol>
+<p>The final result should look like the following picture:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/elec-0-init-layout.jpg" width="512"/></p>
+<p>Note the extra dangling wires that were previously routed from the top.</p>
+<h3 id="connecting-the-power">Connecting the Power</h3>
+<h4 id="mains-connections">Mains connections</h4>
+<p>Let's connect the AC mains wires. Connect each of the live (L, brown), neutral (N, blue), earth (GND, yellow/green) ends of the AC inlet cable to a separate WAGO terminal. Then connect the respective live, neutral, earth ends of the PSU cables from the WAGO terminals to the 24V and 5V power supplies. Make sure that the inlet cable is attached to the AC inlet before installing it to the machine (doing so afterwards can be very difficult)!</p>
+<p>Check the following picture for what the connection at the WAGO terminals looks like. Make sure <strong>only wires of the same colour are connected to the same terminal</strong>. Double check, then triple check the connections. An incorrect connection will very likely damage or destroy your components.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec1-mapping.png">/sw-wire-guide/elec1-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/wagowiring.jpg">/sw-wire-guide/wagowiring.jpg</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-1-psu-final.jpg">/sw-wire-guide/elec-1-psu-final.jpg</a></block-gallery>
+<h4 id="dc-power">DC power</h4>
+<p>Double check all the mains connections and try powering up the power supplies. If everything is correct, the LEDs on both power supplies should turn on. Now we can wire up the DC power to the controller board and Raspberry Pi. Pay careful attention to the <strong>polarity</strong> of all the connections! Beware that inverting the 24V power can destroy your controller board!</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec-2-mapping.png">/sw-wire-guide/elec-2-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-2-dc-wired-cropped.jpg">/sw-wire-guide/elec-2-dc-wired-cropped.jpg</a></block-gallery>
+<h3 id="heatbed-fan-connections">Heatbed &amp; Fan Connections</h3>
+<p>In this step, we will connect the heatbed and controller fan to the controller. </p>
+<ul>
+<li>Connect the black and white cable labelled “BED TH” to the “THB” connector on the SKR.</li>
+<li>Connect the black and red cable labelled “BED HEAT” to the large screw terminal that is adjacent to the small screw terminal on the SKR.</li>
+<li>Connect the controller fan cable to the port on the breakout board labelled “CFAN”.</li>
+</ul>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec-3-mapping.png">/sw-wire-guide/elec-3-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-3-bed-fan-wired-cropped.jpg">/sw-wire-guide/elec-3-bed-fan-wired-cropped.jpg</a></block-gallery>
+<h3 id="connecting-the-xyz-motors">Connecting the X/Y/Z Motors</h3>
+<p>In this step, we will connect the X, Y and Z Stepper Motors. Note that the aluminium extrusions can be used as built-in wire ducts - simply tuck the wires into the slots of the extrusions. Note the Z Stepper wires are routed from underneath the controller board. Technically, the X/Z steppers should be called A/B steppers.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec-4-mapping.png">/sw-wire-guide/elec-4-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-4-stepper-wired-cropped.jpg">/sw-wire-guide/elec-4-stepper-wired-cropped.jpg</a></block-gallery>
+<h3 id="connecting-the-toolhead-breakout-board">Connecting the Toolhead Breakout Board</h3>
+<p>This step will be fairly lengthy - we will make all the connections between the toolhead breakout board and the controller. Attention! <strong>Triple check the polarity</strong> of the hotend at the controller! The <strong>24V line is shared</strong> between the hotend, fans, and Z probe on the breakout board! <strong>Incorrect polarity can cause a</strong> <em><strong>short circuit</strong></em>! The following connections will be made:</p>
+<ul>
+<li>E-MOTOR on the breakout PCB → EM on the controller</li>
+<li>TH0 on the breakout PCB → TH0 on the controller</li>
+<li>PCF on the breakout PCB → FAN0 on the controller</li>
+<li>HEF on the breakout PCB → FAN1 on the controller</li>
+<li>ABL on the breakout PCB → Z-STOP on the controller</li>
+<li>XES on the breakout PCB → X-STOP on the controller</li>
+<li>HE0 on the breakout PCB → HOTEND on the controller</li>
+<li>CFAN + LED on the breakout PCB → Z-PROBE and PWR-DET on the controller</li>
+</ul>
+<p><strong>Pay close attention to polarity when connecting the hotend cable</strong>. You <strong>must</strong> make sure the polarity of the screw terminal is correct; otherwise your <em><strong>toolhead will not work and you will likely damage the fans and/or Z probe</strong></em>.</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec-5-mapping.png">/sw-wire-guide/elec-5-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-5-breakout-wired-cropped.jpg">/sw-wire-guide/elec-5-breakout-wired-cropped.jpg</a></block-gallery>
+<h3 id="connecting-the-usb-data-cable">Connecting the USB Data Cable</h3>
+<p>Let's connect the USB data cable:</p>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec-6-mapping.png">/sw-wire-guide/elec-6-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-6-usb-wired-cropped.jpg">/sw-wire-guide/elec-6-usb-wired-cropped.jpg</a></block-gallery>
+<h3 id="connecting-the-lcd-and-led-cable">Connecting the LCD and LED Cable</h3>
+<p>In this step, we will connect the LCD panel and the LED strip cable. </p>
+<ul>
+<li>Install the display adapter PCB onto the SKR mini controller; the adapter should fit on both the EXP1 and SPI1 ports. <strong>Important!</strong> If you later have issues with the LCD, <a href="../kit-errata/index.html#display-adapter-incorrect-orientation">see here</a> for a possible fix.</li>
+<li>Use the two ribbon cables provided in the cable kit (these are longer than the original BTT cables) to make the connection between the LCD panel and the controller.</li>
+<li>Route the LED cable through the same hole as the X stepper cable and install it into the port labelled LED on the breakout PCB.</li>
+<li><strong>Note: The LCD adapter PCB may prevent flashing the firmware of the SKR; temporarily removing it should resolve the issue.</strong></li>
+</ul>
+<block-gallery thumbnailsize="384"><a href="../../../_files/sw-wire-guide/elec-7-mapping.png">/sw-wire-guide/elec-7-mapping.png</a><br/>
+<a href="../../../_files/sw-wire-guide/elec-7-lcd-led-wired-cropped.jpg">/sw-wire-guide/elec-7-lcd-led-wired-cropped.jpg</a></block-gallery>
+<h3 id="covering-the-wire-ducts">Covering the Wire Ducts</h3>
+<p>With all the connections completed, we can now cover the wire ducts:</p>
+<p><img alt="" src="../../../_files/sw-wire-guide/elec-8-covered-cropped.jpg" width="512"/></p>
+<p>Congratulations! You have now finished wiring your Switchwire!</p>
+</main></div></body>
+</html>

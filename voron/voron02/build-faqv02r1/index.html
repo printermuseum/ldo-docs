@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Build Notes/FAQ V0.2r1 Kit - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voron02/build-faqv02r1" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Build Notes/FAQ V0.2r1 Kit" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voron02/build-faqv02r1" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Build Notes/FAQ V0.2r1 Kit</h1></header><h2 id="build-notes-for-v02r1-kit">Build Notes for V0.2r1 Kit</h2>
+<p>This build note will help identify variations from the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-0/blob/9b13baa1806497ae7a028f273a8d9d4273fbc3ef/Manuals/VORON_V0.2r1_Assembly_Manual.pdf">Official Voron V0.2 Assembly Manual</a> as of Jan 2, 2024, to avoid issues changes to the official manual such as page number changes we recommend using our link to the correct version for these notes. We tried our best to capture all of the changes.  Please let us know of other changes you discover via our channel #ldo_motors on the <a class="is-external-link" href="https://discord.com/channels/460117602945990666/710952853514223617">Voron Discord Server</a>  </p>
+<p><strong>CAUTION: Do NOT use balldrivers for  M2 Screws there is a high probability of stripping the screwhead.</strong> </p>
+<p><strong>PAGE 12</strong> SKIP Extrusions are pre-drilled</p>
+<p><strong>PAGE 13-15</strong> Extrusions F &amp; G are not included since the Kirigami bed will be used. All extrusion ends are tapped for your convenience.  As a result, Extrusions A &amp; B are the same and Extrusions C &amp; H are also the same. (see <strong>Page 236</strong> for TopHat extrusions)</p>
+<p><strong>PAGE 18</strong> SKIP The kits include nut bars</p>
+<p><strong>PAGE 19</strong> The linear rails need to be cleaned and lubed - Please refer to the <a href="../../../guides/rail-grease-guide/index.html">Linear Rail Greasing Guide.</a>  Be extra careful unwrapping with the rail that does not have the rubber stoppers, this is the HiWin rail for the x-axis.</p>
+<p><strong>PAGE 20</strong> Insert the nuts bar rough side up, so there is more friction to keep the rail from slipping.</p>
+<p><strong>PAGE 23</strong> Highly recommended to print ~120 x <a class="is-external-link" href="https://github.com/VoronDesign/VoronUsers/tree/master/printer_mods/zruncho/V0_No_Drop_Nuts">V0 No-Drop Nuts</a> of the NoDropNut_12mm.stl and 2 x NoDropNut_Door_Latch_x2.stl.  The others are not needed/optional.  TIP: Preload ~110 nuts into the No-Drop mod, this will save time in the long run.</p>
+<p><strong>PAGE 36-46</strong> SKIP Please use our <a class="is-external-link" href="https://ldomotion.com/guides/kirigami-bed-for-voron-v02">Kirigami Bed Guide</a> for assembly</p>
+<p><strong>PAGE 52</strong> SKIP (Optional) “Preload 1 M3 Nut” on the top Z extrusion for the Cable Tie since it cannot not be used with the Picobilical.  (see page 218)</p>
+<p><strong>PAGE 81</strong> TIP: Insert your hex key into the holes thru the nut to pre-align the nuts into place.</p>
+<p><strong>PAGE 92</strong> For Kirigami please use the corresponding part.  The spring and top part of the backlash nut does not attach until later.</p>
+<p><strong>PAGE 93</strong> SKIP Not needed for Kirigami</p>
+<p><strong>PAGE 99</strong> OPTIONAL: We recommend <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Detachable_Spool_Holder">LDO detachable spool holder</a> uses 1 screw, so preload 3 nuts if you intend to use this.  </p>
+<p><strong>PAGE 107</strong> Do NOT apply any lubricant on the leadscrew, since it's Teflon coated.</p>
+<p><strong>PAGE 110</strong> Attach the top and spring on the backlash nut on this step, refer to the video on Page 108.  This can be a little tricky to get the part to properly mesh and spring into place, so take your time.  </p>
+<p><strong>PAGE 112</strong> This step is very critical, misalignment could cause permanent damage to the backlash nut or pre-mature excessive wear.</p>
+<p><strong>PAGE 134</strong> M3x8 BHCS instead of FHCS this works fine for most hotends including the LDO Voron Revo.</p>
+<p><strong>PAGE 145</strong> SKIP Metal thumbscrew are included in the kit</p>
+<p><strong>PAGE 146-148</strong> SKIP Kit bed and heater comes preassembled. Only thing to do is fasten the bed thermistor into the center hole on the bottom of the bed.</p>
+<p><strong>PAGE 150</strong> Use M3 lock nuts with the flat side up rather the the M3 hex nut and washer.  We recommend using an M3x30 or M3x35 screw for the Kirigami bed instead of the M3x40</p>
+<p><strong>PAGE 152</strong> Kirigami Bed wiring for the heater, thermistor, and neopixel.  Please use our <a class="is-external-link" href="https://ldomotion.com/guides/kirigami-bed-for-voron-v02">Kirigami Bed Guide</a> for wiring</p>
+<p><strong>PAGE 157</strong> SKIP Heat insert for printed spacer are not required, since the kit includes aluminum spacers.</p>
+<p><strong>PAGE 186-188</strong> SKIP Please follow our guide for the <a class="is-external-link" href="https://ldomotion.com/guides/ldo-picobilical">LDO Picobilical</a> setup. </p>
+<p><strong>PAGE 192-196</strong> The stock DIN cleats and mount will not work with Raspberry Pi Zero 2 W + USB Expansion board, since it will be too tall for the back panel to close.  LDO recommends the following two options.</p>
+<ol>
+<li>Use VHB table with this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/RPi_Zero_USB_Expander_Mount">RPi_Zero_USB_Expander_Mount</a> mount and use the stock mount for the SKR Pico. RPI Zero mount will use 2x M2x10 Self Tapping screws and opposite side of the standoff will screw directly into the plastic (do not over tighten)</li>
+<li>Use  the screw mounted DIN cleats <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/DIN_Mounts">DIN Screw Cleat_x2</a> with the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/DIN_Mounts">Pi Expansion Clips</a> mount, also a second cleat can be used for the SKR Pico with this <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/DIN_Mounts">SKR Pico Mount_x2</a> mount.  Both mounts uses M2x10 Self Tapping screws. Note: The cleats have 3 position holes, the center hole is recommended. Note: There will not be enough space for the cable raceway ducts with this option.</li>
+</ol>
+<p><strong>PAGE 197-198</strong> Please refer to the <a href="../wiring-guide-rev-a/index.html">LDO Wiring Guide</a> for all of the electrical steps</p>
+<p><strong>PAGE 203-206</strong> Please refer to the <a href="../wiring-guide-rev-a/index.html">LDO Wiring Guide</a> for all of the electrical steps</p>
+<p><strong>PAGE 214-218</strong> Partially thread the screws into the nuts first since the skirt can slide afterwards.</p>
+<p><strong>PAGE 224-225</strong> SKIP Cable  Tie will not fit with the Picobilical PCB in place and the motor panel is not needed.</p>
+<p><strong>PAGE 237</strong> OPTIONAL**:** If you would like to use the <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDOVoron0/tree/v02/STLs/Name_Plate">LDO Name Plate</a> part, for just ONE extrusion pre-load 4 hex nuts in each of the slots rather than 2 hex nuts.  This is be the front extrusion for mounting the name plate, the side with the screws for the cam locks.</p>
+<h2 id="faq">FAQ</h2>
+</main></div></body>
+</html>

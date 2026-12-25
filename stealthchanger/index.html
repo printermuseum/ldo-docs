@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>StealthChanger - LDO Documentation</title>
+<meta content="Open Source Toolchanger System for Voron Printers" name="description"/>
+<link href="https://docs.ldomotors.com/stealthchanger" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="StealthChanger" property="og:title"/>
+<meta content="Open Source Toolchanger System for Voron Printers" property="og:description"/>
+<meta content="https://docs.ldomotors.com/stealthchanger" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>StealthChanger</h1><p>Open Source Toolchanger System for Voron Printers</p></header><p>Welcome to the LDO StealthChanger Kit! Made in close cooperation with the team at <a class="is-external-link" href="https://github.com/DraftShift">DraftShift Design</a>. </p>
+<p><img alt="stealthchanger-sub-kits.jpg" src="../_files/stealthchanger/stealthchanger-sub-kits.jpg" width="700"/></p>
+<h2 id="sub-kits">Sub-Kits</h2>
+<p>The LDO StealthChanger kit is designed as three seperate sub-kits, and can be purchased seperately as needed.</p>
+<h3 id="stealthchanger-base-kit">StealthChanger Base Kit</h3>
+<p>The <strong>Base Kit</strong> includes the core components required to convert a Voron 2.4 into a toolchanging system. Key components of this kit include:</p>
+<ul>
+<li><strong>The CNC Shuttle</strong> is a precision-machined version of the StealthChanger shuttle. This part replaces the standard X-carriage printed part on the Voron 2.4 and serves as the backbone of the toolchanging mechanism.</li>
+<li><a href="../toolboard/nitehawk-hexa/index.html"><strong>Nitehawk Hexa</strong></a> is a 6+1 port USB adapter that allows the user to effortlessly wire 6 USB toolheads in a single printer. Traditionally, connecting multiple USB toolboards required a combination of power splitters, USB hubs, and individual USB adapter boards. The Hexa consolidates all of that into a single, plug-and-play board.</li>
+<li><strong>The Sexball probe</strong> (based on Hartk's original <a class="is-external-link" href="https://mods.vorondesign.com/details/t1DBVlcUBbdEK6habEsVzg">Sexbolt mod</a>) is a special probe that enables automatic offset calibration between the toolheads. This probe helps to accurately measure the X, Y, and Z offsets of each tool, ensuring consistent nozzle positioning during tool changes.</li>
+</ul>
+<p>A power supply is <strong>not</strong> provided in this kit. The addition of multiple toolheads increases overall power consumption: you may need to upgrade to a higher-capacity power supply depending on your configuration.</p>
+<h3 id="stealthchanger-tool-dock-kit">StealthChanger Tool &amp; Dock Kit</h3>
+<p>The Tool &amp; Dock kit contains many essential parts to build the toolhead and docking system for the Stealthchanger system. Due to the huge list (and growing) of toolheads that are compatible with Stealthchanger, this kit only contains essential components. You may need to purchase extra parts outside of this kit to complete your toolhead of choice. Key components of this kit include:</p>
+<ul>
+<li><strong>Backplate Pins</strong> included in the kit are installed in printed backplates, which install on the backs of toolheads and interface with the CNC Shuttle. Two types are included: 4x12 and 4x13. These two types of pins can be mixed and matched and allow users to tweak the fitment between the backplate and shuttle.</li>
+<li><strong>Fasteners and Hardware</strong>, a wide variety of fasteners and hardware (including magnets) are included for the Docking system and various toolheads.</li>
+<li><a class="is-external-link" href="https://docs.ldomotors.com/en/Toolboard/nitehawk-36"><strong>Nitehawk-36 toolboard</strong></a>, contained in this kit is a custom edition Nitehawk-36 kit which omits the USB Adapter PCB (Nitehawk Hexa is used in its place) and has a shorter length umbilical cable.</li>
+<li><strong>Fans</strong>, a 2510 axial fan and two high performance 4010 blower fans are included. This fan combination is ideal for toolheads such as Anthead, Yavoth, and Xol.</li>
+<li><a class="is-external-link" href="https://github.com/VoronDesign/Voron-Tap/tree/main/OptoTap"><strong>OptoTap PCB</strong></a>, is included along with necessary cables. This is required for the integrated tap functionality of the Stealthchanger system.</li>
+<li><strong>RGB</strong>, two types of RGB leds are included: the traditional 9x9 RGBW Mini Button PCB (used in Stealthburners, Dragonburner, Yavoth, Anthead, etc. ) and <a class="is-external-link" href="https://www.adafruit.com/product/1758?srsltid=AfmBOoqk0qTxKHg1eMIXYcvCuCyWhqboSw85a2ow36nCtxj8q0ui5PgA">Sequin</a> style RGB (used in Xol)</li>
+<li><strong>Custom Spring Steel Blocker</strong>, custom silicone overmoled spring steel blockers are included. This replaces the original Stealthchanger <a class="is-external-link" href="https://github.com/DraftShift/ModularDock/tree/main/STLs/Blockers">blocker</a> that required messy manual silicon RTV molding.</li>
+<li><strong>Cable Management</strong>, A number of parts included are used for cable management, including bowden tubing, cable glands (M12 strain relief type), and spring steel backers designed to work with <a class="is-external-link" href="https://github.com/N3MI-DG">N3MI-DG</a>'s <a class="is-external-link" href="https://github.com/DraftShift/CableManagement/tree/main/UserMods/N3MI-DG/Umbilical_plates_V2">backplate mod</a> (highly recommended for managing the umbilical cables).</li>
+</ul>
+<p>Parts in this kit builds a single toolhead and dock, multiple kits can be purchased depending on the number of toolheads needed. Extruders &amp; hotends are <strong>not</strong> included in the kit to allow users to choose their own preferred extruder and hotend combo. </p>
+<h3 id="stealthchanger-tophat-doorbuffer-kit">StealthChanger Tophat &amp; Doorbuffer Kit</h3>
+<p>Tophat &amp; Doorbuffer Kit, this sub-kit contains parts to build the Tophat, CrossBar (with or without the doorbuffer). The <a class="is-external-link" href="https://github.com/DraftShift/Tophat">Stealthchanger Tophat</a> is an extrusion frame tophat that is recommended for increasing the height of the printer. The extra overhead provides extra space for parked toolhead umbilicals. The Cross-beam is an extrusion beam that can be used to rigidly hold the toolhead docks. Key components of this kit include:</p>
+<ul>
+<li><strong>Extrusions</strong>, for the Tophat and cross-beam.</li>
+<li><strong>Fasteners and hardware</strong>, for the Tophat and <a class="is-external-link" href="https://github.com/DraftShift/DoorBuffer">Doorbuffer</a>.</li>
+<li><strong>Panels,</strong> for the sides of the tophat (reuse your current top panel)</li>
+</ul>
+<p>The Frame kit currently comes in two sizes: 300 and 350, corresponding to their respective Voron 2.4 printer sizes. </p>
+<h2 id="links-and-guides">Links and Guides</h2>
+<ul>
+<li>An <a href="planning-guide/index.html">LDO guide for planning and printing</a> for Stealthchanger, recommended for newcomers to the system.</li>
+<li>DraftShiftDesign server on Discord：<a class="is-external-link" href="https://discord.gg/jntPsPvJ">https://discord.gg/jntPsPvJ</a></li>
+<li>Official StealthChanger <a class="is-external-link" href="https://github.com/DraftShift/StealthChanger">github</a> and their <a class="is-external-link" href="https://github.com/DraftShift/StealthChanger/wiki">wiki guide</a>.</li>
+</ul>
+<h2 id="where-to-buy">Where to buy</h2>
+<h4 id="usa"><strong>USA</strong></h4>
+<ul>
+<li>Fabreeko,<a class="is-external-link" href="https://www.fabreeko.com/collections/ldo">https://www.fabreeko.com</a></li>
+<li>West3D, <a class="is-external-link" href="https://west3d.com/collections/ldo-motors">https://west3d.com</a></li>
+<li>KB3D, <a class="is-external-link" href="https://kb-3d.com/">https://kb-3d.com</a></li>
+<li>MatterHackers, <a class="is-external-link" href="https://www.matterhackers.com/s/store?q=LDO">https://www.matterhackers.com</a></li>
+</ul>
+<h4 id="uk"><strong>UK</strong></h4>
+<ul>
+<li>One Two Enterprises Ltd, <a class="is-external-link" href="https://www.onetwo3d.co.uk/?s=LDO&amp;post_type=product">https://www.onetwo3d.co.uk</a></li>
+<li>123-3D, <a class="is-external-link" href="https://www.123-3d.co.uk/">https://www.123-3d.co.uk/</a></li>
+</ul>
+<h4 id="australia"><strong>Australia</strong></h4>
+<ul>
+<li>DREMC, <a class="is-external-link" href="https://store.dremc.com.au/collections/vendors?q=LDO">https://store.dremc.com.au/</a></li>
+</ul>
+<h4 id="europe"><strong>Europe</strong></h4>
+<ul>
+<li>Hungary, Zen3D Laboratories Ltd, <a class="is-external-link" href="https://shop.zen3d.eu/toolchanger-parts">https://shop.zen3d.eu/toolchanger-parts</a></li>
+<li>Netherlands, Levendigs <a class="is-external-link" href="https://levendigs.com/collections/vendors?q=LDO%20Motors">https://levendigs.com</a></li>
+<li>Germany, 3D Partner, <a class="is-external-link" href="https://partner-3d.de/">https://partner-3d.de/</a></li>
+<li>France, MyRigs, <a class="is-external-link" href="https://www.myrigs3d.com/">www.myrigs3d.com</a></li>
+</ul>
+<h4 id="canada"><strong>Canada</strong></h4>
+<ul>
+<li>3DLabTech, <a class="is-external-link" href="https://www.3dlabtech.ca/?s=LDO&amp;post_type=product">https://www.3dlabtech.ca</a></li>
+</ul>
+</main></div></body>
+</html>

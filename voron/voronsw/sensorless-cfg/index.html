@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>Configuring Sensorless Homing - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/voronsw/sensorless-cfg" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="Configuring Sensorless Homing" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/voronsw/sensorless-cfg" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>Configuring Sensorless Homing</h1></header><h2 id="skr-mini-e3-v2">SKR mini E3 v2</h2>
+<p>Modifiy your printer.cfg with the following code to enable sensorless homing：</p>
+<pre class="codeblock hljs line-numbers"><code class="language-plaintext">[stepper_y]
+step_pin: PB10
+dir_pin: PB2
+enable_pin: !PB11
+rotation_distance: 40
+full_steps_per_rotation: 200
+microsteps: 32
+endstop_pin: tmc2209_stepper_y:virtual_endstop
+homing_retract_dist: 0
+position_endstop: 250
+position_min: 0
+position_max: 250
+homing_speed: 70
+homing_positive_dir: true
+
+[tmc2209 stepper_y]
+uart_pin: PC11
+tx_pin: PC10
+diag_pin: ^PC1
+uart_address: 2
+run_current: 0.5
+interpolate: False
+stealthchop_threshold: 0
+driver_SGTHRS: 120 # tune this once it's working.# tune this once it's working.
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>In addition, make sure the Y_DIAG jumper is installed on the SKR.</p>
+<p>The next step is tuning the your sensorless homing setup, please read this <a class="is-external-link" href="https://docs.vorondesign.com/community/howto/clee/sensorless_xy_homing.html">guide</a>.</p>
+</main></div></body>
+</html>

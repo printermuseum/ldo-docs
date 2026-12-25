@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+
+<meta content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>LDO Toolhead Wiring Kit - LDO Documentation</title>
+<link href="https://docs.ldomotors.com/voron/toolhead-harness" rel="canonical"/>
+<meta content="article" property="og:type"/>
+
+<meta content="LDO Toolhead Wiring Kit" property="og:title"/>
+<meta content="https://docs.ldomotors.com/voron/toolhead-harness" property="og:url"/>
+<meta content="https://docs.ldomotors.com/_site/current/logo" property="og:image"/>
+
+
+</head>
+<body class="wiki-root">
+<div class="init-loading"></div>
+<div id="app"></div>
+<div id="wiki-prerender"><header><a href="https://docs.ldomotors.com/"><img alt="" src="https://docs.ldomotors.com/_site/current/logo"/><span>LDO Documentation</span></a></header><main dir="ltr" lang="en"><header><h1>LDO Toolhead Wiring Kit</h1></header><p>The LDO toolhead wiring kit is a three part system designed to simpify wiring of Voron toolheads (afterburner and stealthburner). It is composed of the toolhead PCB, toolhead cable, and breakout PCB. The circuit drawings and CAD files for the PCBs can be found <a class="is-external-link" href="https://github.com/MotorDynamicsLab/LDO-Voron-Hardware">here</a>.</p>
+<p><img alt="" src="../../_files/toolhead-wiring-kit/dsc-3963.jpg"/></p>
+<h2 id="the-toolhead-pcb-afterburner-version">The Toolhead PCB (Afterburner Version)</h2>
+<p>The toolhead PCB is based on hartk's <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/tree/master/Afterburner_Toolhead_PCB">toolhead PCB</a> design. The main purpose of the toolhead PCB is to combine all the signals and wires (e.g. thermistors, fans, hotend) on the toolhead PCB into a single cable. Compared to the orignal hartk design, the LDO PCB has a few minor differences:</p>
+<ol>
+<li>The hotend cartridge connector is screw terminal instead of a microfit 3 connector.</li>
+<li>The onboard thermistors use NTC10K thermistor, more info <a class="is-external-link" href="https://docs.ldomotors.com/en/guides/klipper-thermistor#cmfb103f3950fant">here</a>.</li>
+</ol>
+<p>Apart from the above mentioned differences our PCB has the same shape and mounting hole positions, and the 14 pin microfit pinout is 100% compatible with the original hartk PCB. </p>
+<h3 id="pinout">Pinout</h3>
+<p>The table below briefly describes the purpose of each port located on the toolhead PCB. </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCB Label</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Connector</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>HEF</td>
+<td>Hotend Fan*</td>
+<td>JST-XH-2P</td>
+<td>Fan port for cooling the hotend heatsink. Note that only 24V fans are compatible</td>
+</tr>
+<tr>
+<td>PCF</td>
+<td>Part Cooling Fan*</td>
+<td>JST-XH-2P</td>
+<td>Port for part cooling fan. Note that only 24V fans are compatible</td>
+</tr>
+<tr>
+<td>HE0</td>
+<td>Hotend Heater*</td>
+<td>E0508 Ferrule</td>
+<td>Port for hotend heater cartridge.</td>
+</tr>
+<tr>
+<td>TH0</td>
+<td>Hotend Thermistor</td>
+<td>JST-XH-2P</td>
+<td>Thermistor port for hotend</td>
+</tr>
+<tr>
+<td>XES</td>
+<td>X Endstop</td>
+<td>JST-XH-2P</td>
+<td>X endstop port. Only used in Switchwire builds, unused in V2 and Trident.</td>
+</tr>
+<tr>
+<td>PROBE</td>
+<td>Probe</td>
+<td>JST-XH-3P</td>
+<td>Probe port. Accepts 24V inductive probes, also compatible with <a class="is-external-link" href="https://github.com/jlas1/Klicky-Probe">klicky</a> probes.</td>
+</tr>
+<tr>
+<td>E-STEP</td>
+<td>E Stepper Motor</td>
+<td>JST-XH-4P</td>
+<td>Extruder stepper motor port</td>
+</tr>
+<tr>
+<td></td>
+<td>Toolhead Cable</td>
+<td>Microfit3-14P</td>
+<td>This port connects to the 14pin toolhead cable.</td>
+</tr>
+</tbody>
+</table>
+<p>*Note that the hotend fan, part fan, and hotend heater all share the same 24V rail on their positive terminals, PWM switching is controlled by their respective negative terminals.</p>
+<p><img alt="" src="../../_files/toolhead-wiring-kit/ab-pcb-pinout.png"/></p>
+<h2 id="the-toolhead-pcb-stealthburner-version">The Toolhead PCB (Stealthburner Version)</h2>
+<p>Starting from Rev. C, our Voron2.4 and Trident kits will ship with the Stealthburner PCB. The Stealthburner PCB is based on hartk's <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/tree/master/Stealthburner_Toolhead_PCB">two piece toolhead PCB</a> design. The design consists of:</p>
+<ol>
+<li>The main toolhead PCB - which installs into the wiring enclose in the side of the Clockwork 2 extruder.</li>
+<li>The fan adapter PCB - which installs onto the back of the 5015 fan in the Stealthburner main body.</li>
+</ol>
+<p>While the LDO stealthburner PCB uses the same PCB outline as the hartk's design, it uses a different circuit design. The LDO version is designed to be completely compatible with the original LDO breakout PCB (see <a href="index.html#the-breakout-pcb">below</a>) while requiring only a small number of cable modifications for those upgrading from the old LDO afterburner PCB.</p>
+<h3 id="pinout-main-toolhead-pcb">Pinout: Main Toolhead PCB</h3>
+<p>The table below briefly describes the purpose of each port located on the toolhead PCB. </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCB Label</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Connector</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>HE0</td>
+<td>Hotend Heater</td>
+<td>E0508 Ferrule</td>
+<td>Port for hotend heater cartridge.</td>
+</tr>
+<tr>
+<td>TH0</td>
+<td>Hotend Thermistor</td>
+<td>JST-XH-2P</td>
+<td>Thermistor port for hotend</td>
+</tr>
+<tr>
+<td>XES</td>
+<td>X Endstop</td>
+<td>JST-XH-2P</td>
+<td>X endstop port. Only used in Switchwire builds, unused in V2 and Trident.</td>
+</tr>
+<tr>
+<td>PROBE</td>
+<td>Probe</td>
+<td>JST-XH-3P</td>
+<td>Probe port. Accepts 24V inductive probes, also compatible with <a class="is-external-link" href="https://github.com/jlas1/Klicky-Probe">klicky</a> probes.</td>
+</tr>
+<tr>
+<td>E-STEP</td>
+<td>E Stepper Motor</td>
+<td>JST-XH-4P</td>
+<td>Extruder stepper motor port</td>
+</tr>
+<tr>
+<td>CT</td>
+<td>Chamber Thermistor</td>
+<td>JST-XH-2P</td>
+<td>Connects to an external thermistor for more accurate chamber temperature readings.</td>
+</tr>
+<tr>
+<td></td>
+<td>Fan Adapter Header</td>
+<td>2x8 M-Header</td>
+<td>Plugs into the female header on the Fan Adapter PCB</td>
+</tr>
+<tr>
+<td></td>
+<td>Toolhead Cable</td>
+<td>Microfit3-14P</td>
+<td>This port connects to the 14pin toolhead cable.</td>
+</tr>
+<tr>
+<td></td>
+<td>Neopixel Cable</td>
+<td>Microfit3-2P</td>
+<td>This port connects to the 2pin neopixel cable.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../../_files/toolhead-wiring-kit/sb-pcb-pinout.png"/></p>
+<h3 id="pinout-fan-adapter-pcb">Pinout: Fan Adapter PCB</h3>
+<p>The table below briefly describes the purpose of each port located on the toolhead PCB. </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCB Label</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Connector</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>HEF+/A1/HEF-</td>
+<td>Hotend Fan*</td>
+<td>JST-PH-3P</td>
+<td>Fan port for cooling the hotend heatsink. 24V/5V selectable, defaults to 24V.</td>
+</tr>
+<tr>
+<td>PCF+/A2/PCF-</td>
+<td>Part Cooling Fan*</td>
+<td>JST-PH-3P</td>
+<td>Port for part cooling fan. 24V/5V selectable, defaults to 24V.</td>
+</tr>
+<tr>
+<td>5V/GND/LED</td>
+<td>Neopixel</td>
+<td>JST-PH-3P</td>
+<td>For connecting to the neopixel chain on the stealthburner.</td>
+</tr>
+<tr>
+<td></td>
+<td>Toolhead Cable</td>
+<td>2x8 F-Header</td>
+<td>Plugs into the male header on the main toolhead PCB</td>
+</tr>
+</tbody>
+</table>
+<p>*The hotend fan and part fan can be independently changed to 5V in two steps: </p>
+<ol>
+<li>Severe the 24V connection by cutting the trace between the 24V pad and V_HEF/V_PCF pad</li>
+<li>Make a soldered bridge connection between the 5V pad and V_HEF/V_PCF pad</li>
+</ol>
+<p><img alt="" src="../../_files/toolhead-wiring-kit/sb-fan-adapter-pinout.png"/></p>
+<h2 id="the-toolhead-cable">The Toolhead Cable</h2>
+<p>The toolhead cable is a cable designed to be carried through the gantry cable chains within Voron printers. All individual wires within the cable are UL1332 high strand count cables. UL1332 wires have durable FEP insulation to reduce friction between the wires and cable chain. The high strand count helps prevent breakage with repeated bending cycles.</p>
+<p>Caution! The <strong>zipties that come with the cable must be removed</strong> prior to installation into the cable chains. These zipties are used to prevent tangling during shipping, however, they can get caught within the cable chain and can cause damage if not removed. </p>
+<h2 id="the-breakout-pcb">The Breakout PCB</h2>
+<p>The breakout PCB serves the opposite purpose of the toolhead PCB - it breaks out the 14pin toolhead cable into individual ports that can then be connected to the mainboard. The breakout PCB have ports that correspond to their counterparts in the toolhead PCB. The breakout PCB also accepts the 4 pin endstop cable included in LDO kits. </p>
+<h3 id="pinout-1">Pinout</h3>
+<p>The table below briefly describes the purpose of each port located on the breakout PCB. </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCB Label</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Connector</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>HEF/24V</td>
+<td>Hotend Fan*</td>
+<td>JST-XH-2P</td>
+<td>Fan port for cooling the hotend heatsink. HEF denotes the <strong>negative</strong> pin.</td>
+</tr>
+<tr>
+<td>PCF/24V</td>
+<td>Part Cooling Fan*</td>
+<td>JST-XH-2P</td>
+<td>Port for part cooling fan. PCF denotes the <strong>negative</strong> pin.</td>
+</tr>
+<tr>
+<td>HE0/24V</td>
+<td>Hotend Heater*</td>
+<td>Microfit3-2P</td>
+<td>Port for hotend heater cartridge. HE0 denotes the <strong>negative</strong> pin.</td>
+</tr>
+<tr>
+<td>TH0/GND</td>
+<td>Hotend Thermistor</td>
+<td>JST-XH-2P</td>
+<td>Thermistor port for hotend. TH0 denotes the <strong>signal</strong> pin.</td>
+</tr>
+<tr>
+<td>CT/GND</td>
+<td>Chamber Thermistor</td>
+<td>JST-XH-2P</td>
+<td>Thermistor port for the onboard thermistor on the toolhead PCB. CT denotes the <strong>signal</strong> pin.</td>
+</tr>
+<tr>
+<td>XES/GND</td>
+<td>X Endstop</td>
+<td>JST-XH-2P</td>
+<td>X endstop port. XES denotes the <strong>signal</strong> pin</td>
+</tr>
+<tr>
+<td>YES/GND</td>
+<td>Y Endstop</td>
+<td>JST-XH-2P</td>
+<td>Y endstop port. YES denotes the <strong>signal</strong> pin</td>
+</tr>
+<tr>
+<td>Vin/X/Y/GND</td>
+<td>Input for the Endstop PCB</td>
+<td>JST-XH-4P</td>
+<td>The input port from the endstop PCB used in V2.4 or Trident. If a hall endstop PCB is used, extra circuit on the PCB needs to be populated to generate 5V at Vin. This port is not used in Switchwire builds.</td>
+</tr>
+<tr>
+<td>24V/ABL/GND</td>
+<td>Probe</td>
+<td>JST-XH-3P</td>
+<td>Probe port.</td>
+</tr>
+<tr>
+<td>E-MOTOR</td>
+<td>E Stepper Motor</td>
+<td>JST-XH-4P</td>
+<td>Extruder stepper motor port</td>
+</tr>
+<tr>
+<td>CFAN/24V</td>
+<td>Chamber Fan**</td>
+<td>JST-XH-2P</td>
+<td>Connects to the electronics chamber fan in the switchwire. CFAN denotes the <strong>negative</strong> pin.</td>
+</tr>
+<tr>
+<td>LED/24V</td>
+<td>LED**</td>
+<td>JST-XH-2P</td>
+<td>Connects to the LED strip in the switchwire. LED denotes the <strong>negative</strong> pin.</td>
+</tr>
+<tr>
+<td>CFAN/LED</td>
+<td>Chamber Fan + LED Control Signal**</td>
+<td>JST-XH-2P</td>
+<td>Connects to the LED/CFAN control signals on the mainboard. Only used in Switchwire.</td>
+</tr>
+</tbody>
+</table>
+<p>*Caution! Note that <strong>polarity matters</strong> when making connections between the breakout PCB and your mainboard. <strong>Incorrect polarity can cause a short circuit</strong> and destroy your mainboard! The hotend fan, part fan, and hotend heater all share the same</p>
+<p>**Only used in Switchwire builds.</p>
+<p><img alt="" src="../../_files/toolhead-wiring-kit/breakout-pcb-pinout.png"/></p>
+<h3 id="unpopulated-circuitry-on-the-breakout-pcb">Unpopulated Circuitry on the Breakout PCB</h3>
+<p>The breakout PCB contains two circuits that may or may not be populated:</p>
+<ol>
+<li>Mosfet circuit for CFAN/LED. This circuit is only populated for breakout boards supplied in Switchwire kits.</li>
+<li>5V power supply circuit. This circuit generates a small 5V supply the Vin pin for those that wish to use the <a class="is-external-link" href="https://github.com/VoronDesign/Voron-Hardware/tree/master/Hall_Effect_XY_Endstop">Hall Endstop PCB</a>. If you wish to solder this circuit yourself, check the circuit below. Note that this circuit is not designed for high current loads and should only be used to power the hall endstop PCB.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breakout Board 5V circuit</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ref</td>
+<td>Item</td>
+<td>Form Factor</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>7805 Voltage Regulator</td>
+<td>SOT-89</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>330NF, 50V Capacitor</td>
+<td>0603</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>100NF, 50V Capacitor</td>
+<td>0603</td>
+</tr>
+</tbody>
+</table>
+</main></div></body>
+</html>
